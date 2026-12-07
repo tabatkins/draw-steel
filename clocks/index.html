@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Respite Clocks — Draw Steel Director Tool</title>
+  <title>Respite Clocks — Draw Steel Director Tools</title>
   <meta name="description" content="Local-only Director tool to create, track, and synchronize respite-based countdown clocks with per-tick escalation reminders and completion notes.">
   <script>
     try {
@@ -200,8 +200,27 @@
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
+      line-height: 1.3;
       color: var(--bronze);
       margin: 0;
+    }
+
+    .brand-eyebrow a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 120ms ease;
+    }
+
+    .brand-eyebrow a:hover {
+      color: var(--bronze-ink);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .brand-eyebrow a:focus-visible {
+      outline: 2px solid var(--bronze);
+      outline-offset: 2px;
+      border-radius: 2px;
     }
 
     .brand-title {
@@ -1608,7 +1627,7 @@
     <aside class="sidebar" aria-label="Clocks overview and tools">
       <header class="brand">
         <div class="brand-top">
-          <p class="brand-eyebrow">Draw Steel Director Tool</p>
+          <p class="brand-eyebrow"><a href="../" title="Back to all Draw Steel Director Tools">Draw Steel Director Tools</a></p>
           <button type="button" id="btn-theme-toggle" class="theme-toggle-btn" title="Switch light / dark theme" aria-label="Switch light / dark theme">◐ Theme</button>
         </div>
         <h1 class="brand-title">Respite Clocks</h1>
