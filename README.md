@@ -2,6 +2,8 @@
 
 A local-only, zero-dependency web app for *Draw Steel* Directors to create, save, and run NPC negotiations at the table.
 
+Live, fully-usable version at <https://tabatkins.github.io/ds-negotiation/> - no need to download or install anything yourself.
+
 ## Features
 
 - **Interest & Patience Trackers** — Live 0–5 pip tracks with quick steppers, starting attitude presets (Hostile through Trusting), native-language Patience bonuses (`+0` / `+1` / `+2`), and automatic end-state detection (Hostile Breakdown at Interest 0, Best Final Offer at Interest 5, or Out of Patience at Patience 0).
