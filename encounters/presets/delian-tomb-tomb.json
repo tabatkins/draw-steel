@@ -1,0 +1,1195 @@
+{
+  "title": "Delian Tomb — Tomb Levels 2 & 3",
+  "presets": [
+    {
+      "name": "Encounter D5 — Sarcophagus Chamber",
+      "subtitle": "Delian Tomb · Level 2",
+      "notes": "Ambush near the Level 2 entrance (5 armored soulwights hidden in armor, 5 spindlegoths on the ceiling). Noticing enemies (moderate Intuition test): ≤11 oblivious; 12–16 both sides notice at once; 17+ heroes spot them and can surprise them. Hazard — False Sarcophagus Trap (center, 1 burst, 3 uses, hard Agility test: ≤11 7 fire, 12–16 5 fire, 17+ 3 fire; monsters know and avoid its radius). Tactics: Ambush timed with the trap triggering or being disarmed; spindlegoths isolate and restrain prey while armored soulwights surround the highest-Stamina hero. Note: Each Group 1–5 pairs 1 Armored Soulwight + 1 Spindlegoth acting on the same turn. Adjustments (5 heroes): 6 heroes: +2 spindlegoths; 4 heroes: -1 spindlegoth, -1 armored soulwight; 3 heroes: -2 spindlegoths, -2 armored soulwights. Ending: Enemies fight to 0 Stamina. Award 1 Victory each.",
+      "maliceMoves": [
+        {
+          "name": "Paranormal Fling",
+          "cost": "3",
+          "effect": "Up to three unattended objects on the map rise 1 square off the ground, then each is pulled 5 squares toward the nearest enemy within 3 squares of the object."
+        },
+        {
+          "name": "The Grasping, the Hungry",
+          "cost": "5",
+          "effect": "Undead arms burst from 9 connected squares of a vertical or horizontal surface. Any creature ending their turn adjacent makes an Agility test: ≤11 5 dmg, restrained (save ends); 12–16 5 dmg, restrained (EoT); 17+ 5 dmg. While restrained this way, a creature takes 1d6 dmg at the start of each turn."
+        },
+        {
+          "name": "Dread March",
+          "cost": "2–7+",
+          "effect": "Up to four undead move up to their speed and can make a free strike (+1 undead per additional Malice spent). Undead reduced to 0 Stamina during the march don't die until it resolves."
+        }
+      ],
+      "groups": [
+        {
+          "id": "d5-g1-soulwight",
+          "kind": "normal",
+          "name": "Armored Soulwight (Group 1)",
+          "count": 1,
+          "stamina": 13,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 1's turn with Spindlegoth (Group 1). Level 1 Horde Hexer · Undead (EV 3) | Size 1M, Speed 5, Stability 0, Free Strike 1 | Imm: Corruption 1, poison 1 | M+2 A+1 R0 I0 P+1 | Soulstealer Longsword (Main, Melee 1, 2d10+2): 3 / 4 (M<1 slowed SE) / 5 (M<2 slowed & weakened SE) corruption dmg; target rapidly ages per hit until soulwight is destroyed. | Stolen Vitality (3 Malice, Maneuver, Ranged 5, 1 ally): Target regains 10 Stamina; can't reuse until after striking with Soulstealer Longsword. | Arise: First time reduced to 0 Stamina by non-fire/non-holy dmg (body intact), instead has 1 Stamina and falls prone."
+        },
+        {
+          "id": "d5-g1-spindlegoth",
+          "kind": "normal",
+          "name": "Spindlegoth (Group 1)",
+          "count": 1,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 1's turn with Armored Soulwight (Group 1). Level 1 Horde Ambusher · Beast, Ruinborn (EV 3) | Size 1S, Speed 7 (Climb), Stability 1, Free Strike 2 | Imm: Poison 2 | M-1 A+2 R0 I0 P-2 | Choking Thread (Main, Ranged 5, 2d10+2): 14 [printed; likely 4] / 6 (M<1 restrained SE) / 7 (M<2 restrained SE) dmg; restrained target is suffocating; if it fails to restrain, shift up to 2 and can attempt to hide. | Thread Whip (3 Malice, Maneuver, 1 burst, each enemy, 2d10+2): Vertical slide 1/2/3. | Tightwire (Maneuver, Self): Shift up to speed (can rise vertically, must end on solid surface). | Needlefoot: Ignores difficult terrain; while climbing, each surface square entered takes 1 dmg."
+        },
+        {
+          "id": "d5-g2-soulwight",
+          "kind": "normal",
+          "name": "Armored Soulwight (Group 2)",
+          "count": 1,
+          "stamina": 13,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 2's turn with Spindlegoth (Group 2). Level 1 Horde Hexer · Undead (EV 3) | Size 1M, Speed 5, Stability 0, Free Strike 1 | Imm: Corruption 1, poison 1 | M+2 A+1 R0 I0 P+1 | Soulstealer Longsword (Main, Melee 1, 2d10+2): 3 / 4 (M<1 slowed SE) / 5 (M<2 slowed & weakened SE) corruption dmg; target rapidly ages per hit until soulwight is destroyed. | Stolen Vitality (3 Malice, Maneuver, Ranged 5, 1 ally): Target regains 10 Stamina; can't reuse until after striking with Soulstealer Longsword. | Arise: First time reduced to 0 Stamina by non-fire/non-holy dmg (body intact), instead has 1 Stamina and falls prone."
+        },
+        {
+          "id": "d5-g2-spindlegoth",
+          "kind": "normal",
+          "name": "Spindlegoth (Group 2)",
+          "count": 1,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 2's turn with Armored Soulwight (Group 2). Level 1 Horde Ambusher · Beast, Ruinborn (EV 3) | Size 1S, Speed 7 (Climb), Stability 1, Free Strike 2 | Imm: Poison 2 | M-1 A+2 R0 I0 P-2 | Choking Thread (Main, Ranged 5, 2d10+2): 14 [printed; likely 4] / 6 (M<1 restrained SE) / 7 (M<2 restrained SE) dmg; restrained target is suffocating; if it fails to restrain, shift up to 2 and can attempt to hide. | Thread Whip (3 Malice, Maneuver, 1 burst, each enemy, 2d10+2): Vertical slide 1/2/3. | Tightwire (Maneuver, Self): Shift up to speed (can rise vertically, must end on solid surface). | Needlefoot: Ignores difficult terrain; while climbing, each surface square entered takes 1 dmg."
+        },
+        {
+          "id": "d5-g3-soulwight",
+          "kind": "normal",
+          "name": "Armored Soulwight (Group 3)",
+          "count": 1,
+          "stamina": 13,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 3's turn with Spindlegoth (Group 3). Level 1 Horde Hexer · Undead (EV 3) | Size 1M, Speed 5, Stability 0, Free Strike 1 | Imm: Corruption 1, poison 1 | M+2 A+1 R0 I0 P+1 | Soulstealer Longsword (Main, Melee 1, 2d10+2): 3 / 4 (M<1 slowed SE) / 5 (M<2 slowed & weakened SE) corruption dmg; target rapidly ages per hit until soulwight is destroyed. | Stolen Vitality (3 Malice, Maneuver, Ranged 5, 1 ally): Target regains 10 Stamina; can't reuse until after striking with Soulstealer Longsword. | Arise: First time reduced to 0 Stamina by non-fire/non-holy dmg (body intact), instead has 1 Stamina and falls prone."
+        },
+        {
+          "id": "d5-g3-spindlegoth",
+          "kind": "normal",
+          "name": "Spindlegoth (Group 3)",
+          "count": 1,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 3's turn with Armored Soulwight (Group 3). Level 1 Horde Ambusher · Beast, Ruinborn (EV 3) | Size 1S, Speed 7 (Climb), Stability 1, Free Strike 2 | Imm: Poison 2 | M-1 A+2 R0 I0 P-2 | Choking Thread (Main, Ranged 5, 2d10+2): 14 [printed; likely 4] / 6 (M<1 restrained SE) / 7 (M<2 restrained SE) dmg; restrained target is suffocating; if it fails to restrain, shift up to 2 and can attempt to hide. | Thread Whip (3 Malice, Maneuver, 1 burst, each enemy, 2d10+2): Vertical slide 1/2/3. | Tightwire (Maneuver, Self): Shift up to speed (can rise vertically, must end on solid surface). | Needlefoot: Ignores difficult terrain; while climbing, each surface square entered takes 1 dmg."
+        },
+        {
+          "id": "d5-g4-soulwight",
+          "kind": "normal",
+          "name": "Armored Soulwight (Group 4)",
+          "count": 1,
+          "stamina": 13,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 4's turn with Spindlegoth (Group 4). Level 1 Horde Hexer · Undead (EV 3) | Size 1M, Speed 5, Stability 0, Free Strike 1 | Imm: Corruption 1, poison 1 | M+2 A+1 R0 I0 P+1 | Soulstealer Longsword (Main, Melee 1, 2d10+2): 3 / 4 (M<1 slowed SE) / 5 (M<2 slowed & weakened SE) corruption dmg; target rapidly ages per hit until soulwight is destroyed. | Stolen Vitality (3 Malice, Maneuver, Ranged 5, 1 ally): Target regains 10 Stamina; can't reuse until after striking with Soulstealer Longsword. | Arise: First time reduced to 0 Stamina by non-fire/non-holy dmg (body intact), instead has 1 Stamina and falls prone.",
+          "minHeroes": 4
+        },
+        {
+          "id": "d5-g4-spindlegoth",
+          "kind": "normal",
+          "name": "Spindlegoth (Group 4)",
+          "count": 1,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 4's turn with Armored Soulwight (Group 4). Level 1 Horde Ambusher · Beast, Ruinborn (EV 3) | Size 1S, Speed 7 (Climb), Stability 1, Free Strike 2 | Imm: Poison 2 | M-1 A+2 R0 I0 P-2 | Choking Thread (Main, Ranged 5, 2d10+2): 14 [printed; likely 4] / 6 (M<1 restrained SE) / 7 (M<2 restrained SE) dmg; restrained target is suffocating; if it fails to restrain, shift up to 2 and can attempt to hide. | Thread Whip (3 Malice, Maneuver, 1 burst, each enemy, 2d10+2): Vertical slide 1/2/3. | Tightwire (Maneuver, Self): Shift up to speed (can rise vertically, must end on solid surface). | Needlefoot: Ignores difficult terrain; while climbing, each surface square entered takes 1 dmg.",
+          "minHeroes": 4
+        },
+        {
+          "id": "d5-g5-soulwight",
+          "kind": "normal",
+          "name": "Armored Soulwight (Group 5)",
+          "count": 1,
+          "stamina": 13,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 5's turn with Spindlegoth (Group 5). Level 1 Horde Hexer · Undead (EV 3) | Size 1M, Speed 5, Stability 0, Free Strike 1 | Imm: Corruption 1, poison 1 | M+2 A+1 R0 I0 P+1 | Soulstealer Longsword (Main, Melee 1, 2d10+2): 3 / 4 (M<1 slowed SE) / 5 (M<2 slowed & weakened SE) corruption dmg; target rapidly ages per hit until soulwight is destroyed. | Stolen Vitality (3 Malice, Maneuver, Ranged 5, 1 ally): Target regains 10 Stamina; can't reuse until after striking with Soulstealer Longsword. | Arise: First time reduced to 0 Stamina by non-fire/non-holy dmg (body intact), instead has 1 Stamina and falls prone.",
+          "minHeroes": 5
+        },
+        {
+          "id": "d5-g5-spindlegoth",
+          "kind": "normal",
+          "name": "Spindlegoth (Group 5)",
+          "count": 1,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 5's turn with Armored Soulwight (Group 5). Level 1 Horde Ambusher · Beast, Ruinborn (EV 3) | Size 1S, Speed 7 (Climb), Stability 1, Free Strike 2 | Imm: Poison 2 | M-1 A+2 R0 I0 P-2 | Choking Thread (Main, Ranged 5, 2d10+2): 14 [printed; likely 4] / 6 (M<1 restrained SE) / 7 (M<2 restrained SE) dmg; restrained target is suffocating; if it fails to restrain, shift up to 2 and can attempt to hide. | Thread Whip (3 Malice, Maneuver, 1 burst, each enemy, 2d10+2): Vertical slide 1/2/3. | Tightwire (Maneuver, Self): Shift up to speed (can rise vertically, must end on solid surface). | Needlefoot: Ignores difficult terrain; while climbing, each surface square entered takes 1 dmg.",
+          "minHeroes": 5
+        },
+        {
+          "id": "d5-spindlegoths-6p",
+          "kind": "normal",
+          "name": "Spindlegoth (6+ Heroes)",
+          "count": 2,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 1's turn with Armored Soulwight (Group 1). Level 1 Horde Ambusher · Beast, Ruinborn (EV 3) | Size 1S, Speed 7 (Climb), Stability 1, Free Strike 2 | Imm: Poison 2 | M-1 A+2 R0 I0 P-2 | Choking Thread (Main, Ranged 5, 2d10+2): 14 [printed; likely 4] / 6 (M<1 restrained SE) / 7 (M<2 restrained SE) dmg; restrained target is suffocating; if it fails to restrain, shift up to 2 and can attempt to hide. | Thread Whip (3 Malice, Maneuver, 1 burst, each enemy, 2d10+2): Vertical slide 1/2/3. | Tightwire (Maneuver, Self): Shift up to speed (can rise vertically, must end on solid surface). | Needlefoot: Ignores difficult terrain; while climbing, each surface square entered takes 1 dmg.",
+          "minHeroes": 6
+        }
+      ]
+    },
+    {
+      "name": "Encounter D6 — Hall of Triumph",
+      "subtitle": "Delian Tomb · Level 2",
+      "notes": "Triggered if the heroes solve the Hall of Triumph statue puzzle incorrectly (1–2 mistakes: Ghost + 4 specters; 3–4 mistakes: +8 shades; 5+ mistakes: +2 specters & +8 shades; optional Groups 4–7 are flagged as reinforcements so you can add them as needed). Tactics: Ghost stays at range using Heat Death and uses Haunt each round on self/allies to maximize Corruptive Phasing dmg. Specters split onto different heroes in melee, using Decaying Touch round 1 and phasing through foes on later rounds. Shades spread across targets and phase through foes to avoid opportunity attacks. Save Malice for Dread March and Ghost's Shriek. Adjustments (5 heroes): 6 heroes: +2 specters; 4 heroes: -2 specters; 3 heroes: -4 specters. Ending: Destroying the ghost and all enemies opens the plaque compartment (left half of Delian Shield + 2 Healing Potions). Award 1 Victory each.",
+      "maliceMoves": [
+        {
+          "name": "Paranormal Fling",
+          "cost": "3",
+          "effect": "Up to three unattended objects on the map rise 1 square off the ground, then each is pulled 5 squares toward the nearest enemy within 3 squares of the object."
+        },
+        {
+          "name": "The Grasping, the Hungry",
+          "cost": "5",
+          "effect": "Undead arms burst from 9 connected squares of a vertical or horizontal surface. Any creature ending their turn adjacent makes an Agility test: ≤11 5 dmg, restrained (save ends); 12–16 5 dmg, restrained (EoT); 17+ 5 dmg. While restrained this way, a creature takes 1d6 dmg at the start of each turn."
+        },
+        {
+          "name": "Dread March",
+          "cost": "2–7+",
+          "effect": "Up to four undead move up to their speed and can make a free strike (+1 undead per additional Malice spent). Undead reduced to 0 Stamina during the march don't die until it resolves."
+        }
+      ],
+      "groups": [
+        {
+          "id": "d6-ghost",
+          "kind": "single",
+          "name": "Ghost",
+          "role": "Level 1 Leader · Undead",
+          "stamina": 80,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [
+            {
+              "name": "Shriek (1 Malice)",
+              "trigger": "A creature within Melee 1 targets the ghost with a strike.",
+              "effect": "The ghost halves the damage from the strike and the triggering creature takes 2 sonic damage."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "Shriek",
+              "cost": "1",
+              "effect": "Triggered action (Melee 1) when targeted by a strike: halve the strike's damage and deal 2 sonic damage to the attacker."
+            },
+            {
+              "name": "Haunt (Additional Target)",
+              "cost": "2",
+              "effect": "When using Haunt (Maneuver, Ranged 8, target shifts up to speed), choose one additional target with a Phasing trait."
+            }
+          ],
+          "villainActions": [
+            {
+              "order": 1,
+              "name": "Paranormal Activity",
+              "effect": "Area, Magic (5 burst, each size 3 or smaller object): Each target rises 1 square into the air and is pulled up to 5 squares toward the nearest enemy within 3 squares of the target."
+            },
+            {
+              "order": 2,
+              "name": "Spirited Away",
+              "effect": "Area, Magic (5 burst, each enemy, 2d10+3): ≤11 P<1 levitated (EoT); 12–16 P<2 levitated (EoT); 17+ P<3 levitated until end of encounter. Levitated target floats 1 square up and rises 1 square at end of each turn; if unable to fly, can fly while slowed and weakened."
+            },
+            {
+              "order": 3,
+              "name": "Awful Wail",
+              "effect": "Area, Magic (5 burst, each enemy, 2d10+3): 3 / 5 / 8 sonic dmg. A target with P<2 is reduced to 1 Stamina if winded after taking this damage."
+            }
+          ],
+          "notes": "EV 12 | Size 1M, Speed 6 (Fly, hover), Stability 1, Free Strike 4 | Imm: Corruption 3, poison 3 | M-2 A+2 R0 I0 P+3 | Heat Death (Signature, Main, Ranged 5, 2 creatures, 2d10+3): 7 (P<1) / 10 (P<2) / 13 (P<3) cold dmg + slowed (save ends); next strike against target gains an edge. | Haunt (Maneuver, Ranged 8, self or 1 Phasing ally): Target shifts up to speed (2 Malice: +1 target). | Phantom Flow: Undead with a Phasing trait within 10 squares can't be slowed or weakened. | Corruptive Phasing: Move through creatures/objects at usual speed (can't end turn inside); first time/round moving through a creature deals 2 corruption dmg; no forced-move object dmg."
+        },
+        {
+          "id": "d6-specters-2",
+          "kind": "normal",
+          "name": "Specter (Group 2)",
+          "count": 2,
+          "stamina": 10,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Hexer · Undead (EV 3) | Size 1M, Speed 5 (Fly, hover), Stability 1, Free Strike 1 | Imm: Corruption 1, poison 1 | M-5 A+1 R0 I0 P+2 | Decaying Touch (Main, Melee 1, 1 creature, 2d10+2): 3 (P<0) / 4 (P<1) / 5 (P<2) corruption dmg + weakened (save ends). 2 Malice: +1 potency; any living creature killed rises at start of next round in its space as a specter under Director control. | Hidden Movement (Maneuver, Self): Turn invisible, move up to speed, become visible again. | Corruptive Phasing: Move through creatures/objects (can't end turn inside); first time/round moving through a creature deals 2 corruption dmg; no forced-move object dmg.",
+          "minHeroes": 4
+        },
+        {
+          "id": "d6-specters-3",
+          "kind": "normal",
+          "name": "Specter (Group 3)",
+          "count": 2,
+          "stamina": 10,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Hexer · Undead (EV 3) | Size 1M, Speed 5 (Fly, hover), Stability 1, Free Strike 1 | Imm: Corruption 1, poison 1 | M-5 A+1 R0 I0 P+2 | Decaying Touch (Main, Melee 1, 1 creature, 2d10+2): 3 (P<0) / 4 (P<1) / 5 (P<2) corruption dmg + weakened (save ends). 2 Malice: +1 potency; any living creature killed rises at start of next round in its space as a specter under Director control. | Hidden Movement (Maneuver, Self): Turn invisible, move up to speed, become visible again. | Corruptive Phasing: Move through creatures/objects (can't end turn inside); first time/round moving through a creature deals 2 corruption dmg; no forced-move object dmg.",
+          "minHeroes": 5
+        },
+        {
+          "id": "d6-specters-4",
+          "kind": "normal",
+          "name": "Specter (Group 4, Optional)",
+          "count": 2,
+          "stamina": 10,
+          "isReinforcement": true,
+          "reinforcementNote": "Optional group (e.g., 5+ puzzle mistakes or 6-hero adjustment).",
+          "notes": "Level 1 Horde Hexer · Undead (EV 3) | Size 1M, Speed 5 (Fly, hover), Stability 1, Free Strike 1 | Imm: Corruption 1, poison 1 | M-5 A+1 R0 I0 P+2 | Decaying Touch (Main, Melee 1, 1 creature, 2d10+2): 3 (P<0) / 4 (P<1) / 5 (P<2) corruption dmg + weakened (save ends). 2 Malice: +1 potency; any living creature killed rises at start of next round in its space as a specter under Director control. | Hidden Movement (Maneuver, Self): Turn invisible, move up to speed, become visible again. | Corruptive Phasing: Move through creatures/objects (can't end turn inside); first time/round moving through a creature deals 2 corruption dmg; no forced-move object dmg."
+        },
+        {
+          "id": "d6-specters-5",
+          "kind": "normal",
+          "name": "Specter (Group 5, Optional)",
+          "count": 2,
+          "stamina": 10,
+          "isReinforcement": true,
+          "reinforcementNote": "Optional group from D6 Groups table.",
+          "notes": "Level 1 Horde Hexer · Undead (EV 3) | Size 1M, Speed 5 (Fly, hover), Stability 1, Free Strike 1 | Imm: Corruption 1, poison 1 | M-5 A+1 R0 I0 P+2 | Decaying Touch (Main, Melee 1, 1 creature, 2d10+2): 3 (P<0) / 4 (P<1) / 5 (P<2) corruption dmg + weakened (save ends). 2 Malice: +1 potency; any living creature killed rises at start of next round in its space as a specter under Director control. | Hidden Movement (Maneuver, Self): Turn invisible, move up to speed, become visible again. | Corruptive Phasing: Move through creatures/objects (can't end turn inside); first time/round moving through a creature deals 2 corruption dmg; no forced-move object dmg."
+        },
+        {
+          "id": "d6-shades-6",
+          "kind": "minion",
+          "name": "Shade (Group 6, Optional)",
+          "count": 8,
+          "perMinionStamina": 4,
+          "withCaptain": "+2 bonus to speed",
+          "isReinforcement": true,
+          "reinforcementNote": "Optional minion squad (3+ puzzle mistakes).",
+          "notes": "Level 1 Minion Ambusher · Undead (EV 3 for 4) | Size 1M, Speed 5 (Fly, hover), Stability 1, Free Strike 2 | Imm: Corruption 1, poison 1 | M-5 A+1 R0 I0 P+2 | Life Drain (Main, Melee 1, 1 target/minion, 2d10+2): 2 / 4 / 5 corruption dmg; Tier 3 target must move up to their speed and can't end that movement closer to any shade. | Shadow Phasing: Move through creatures/objects at usual speed (can't end turn inside); first time/round moving through a creature deals 1 corruption dmg; no forced-move object dmg."
+        },
+        {
+          "id": "d6-specters-7",
+          "kind": "normal",
+          "name": "Specter (Group 7, Optional)",
+          "count": 2,
+          "stamina": 10,
+          "isReinforcement": true,
+          "reinforcementNote": "Optional group from D6 Groups table.",
+          "notes": "Level 1 Horde Hexer · Undead (EV 3) | Size 1M, Speed 5 (Fly, hover), Stability 1, Free Strike 1 | Imm: Corruption 1, poison 1 | M-5 A+1 R0 I0 P+2 | Decaying Touch (Main, Melee 1, 1 creature, 2d10+2): 3 (P<0) / 4 (P<1) / 5 (P<2) corruption dmg + weakened (save ends). 2 Malice: +1 potency; any living creature killed rises at start of next round in its space as a specter under Director control. | Hidden Movement (Maneuver, Self): Turn invisible, move up to speed, become visible again. | Corruptive Phasing: Move through creatures/objects (can't end turn inside); first time/round moving through a creature deals 2 corruption dmg; no forced-move object dmg."
+        },
+        {
+          "id": "d6-specters-6p",
+          "kind": "normal",
+          "name": "Specter (6+ Heroes)",
+          "count": 2,
+          "stamina": 10,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Hexer · Undead (EV 3) | Size 1M, Speed 5 (Fly, hover), Stability 1, Free Strike 1 | Imm: Corruption 1, poison 1 | M-5 A+1 R0 I0 P+2 | Decaying Touch (Main, Melee 1, 1 creature, 2d10+2): 3 (P<0) / 4 (P<1) / 5 (P<2) corruption dmg + weakened (save ends). 2 Malice: +1 potency; any living creature killed rises at start of next round in its space as a specter under Director control. | Hidden Movement (Maneuver, Self): Turn invisible, move up to speed, become visible again. | Corruptive Phasing: Move through creatures/objects (can't end turn inside); first time/round moving through a creature deals 2 corruption dmg; no forced-move object dmg.",
+          "minHeroes": 6
+        }
+      ]
+    },
+    {
+      "name": "Encounter D7 — Hall of Regret",
+      "subtitle": "Delian Tomb · Level 2",
+      "notes": "Ambush when heroes approach the altar holding the right half of the Delian Shield. Tactics: Wallmaster opens the walls and reshapes the room each round with Living Labyrinth; skeletons pepper heroes with arrows to bait them into the niches where the wallmaster traps them away from the party. Both soulwights guard the exit door; if heroes try to flee with the shield half, the wallmaster moves to block the exit ASAP. Adjustments (5 heroes): 6 heroes: +2 skeletons; 4 heroes: -2 skeletons; 3 heroes: remove all 4 skeletons. Ending: If the wallmaster and both soulwights are defeated, remaining creatures crumble. Alternatively, monsters don't pursue if all heroes exit. Leaving with the right half of the Delian Shield awards 1 Victory each.",
+      "maliceMoves": [
+        {
+          "name": "Paranormal Fling",
+          "cost": "3",
+          "effect": "Up to three unattended objects on the map rise 1 square off the ground, then each is pulled 5 squares toward the nearest enemy within 3 squares of the object."
+        },
+        {
+          "name": "The Grasping, the Hungry",
+          "cost": "5",
+          "effect": "Undead arms burst from 9 connected squares of a vertical or horizontal surface. Any creature ending their turn adjacent makes an Agility test: ≤11 5 dmg, restrained (save ends); 12–16 5 dmg, restrained (EoT); 17+ 5 dmg. While restrained this way, a creature takes 1d6 dmg at the start of each turn."
+        },
+        {
+          "name": "Dread March",
+          "cost": "2–7+",
+          "effect": "Up to four undead move up to their speed and can make a free strike (+1 undead per additional Malice spent). Undead reduced to 0 Stamina during the march don't die until it resolves."
+        }
+      ],
+      "groups": [
+        {
+          "id": "d7-wallmaster",
+          "kind": "single",
+          "name": "Wallmaster",
+          "role": "Level 1 Elite Defender · Construct, Ruinborn",
+          "stamina": 80,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [
+            {
+              "name": "Wall Redirect",
+              "trigger": "A creature damages a wall created by the wallmaster's Living Labyrinth trait with a strike.",
+              "effect": "Melee 1, one ally: The target ally becomes the target of the triggering strike."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "Wall Slam (Extra Wall)",
+              "cost": "3+",
+              "effect": "Target one additional target with an additional square of Living Labyrinth wall for each 3 Malice spent."
+            },
+            {
+              "name": "The Wall Sees All",
+              "cost": "5",
+              "effect": "Maneuver (Self): The wallmaster teleports to a wall within 10 squares and affixes themself to it."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 12 | Size 1L, Speed 0, Stability 3, Free Strike 4 | Imm: Holy 1 | Weak: Acid 3 | M+2 A-5 R-3 I+2 P-3 | Wall Slam (Signature, Main, Melee 1 from 2 Living Labyrinth wall squares within 10 sq, 2 targets, 2d10+2): 6 / 9 (A<1 prone) / 12 (A<2 prone & can't stand EoT) dmg; each chosen wall square detaches, topples, and is destroyed (3+ Malice: +1 target & wall square per 3 Malice). | Dead End (Maneuver, Melee 1 from 1 Living Labyrinth wall square within 10 sq, 1 target, 2d10+2): Push 2/4/5; wall square shifts into spaces left behind. | Living Labyrinth: Starts affixed to a wall; at start of each round while affixed, can create a 20 wall of stone within 10 squares (destroys/replaces previous round's wall)."
+        },
+        {
+          "id": "d7-soulwight-2",
+          "kind": "single",
+          "name": "Soulwight (Captain, Group 2)",
+          "role": "Level 1 Horde Hexer · Undead",
+          "stamina": 10,
+          "isSolo": false,
+          "isCaptain": true,
+          "attachedToGroupId": "d7-decrepit-skeletons-2",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [],
+          "maliceMoves": [
+            {
+              "name": "Stolen Vitality",
+              "cost": "3",
+              "effect": "Maneuver (Ranged 5, one ally): Target regains 10 Stamina. Can't reuse until after striking a creature with Soulstealer Longsword."
+            }
+          ],
+          "villainActions": [],
+          "notes": "Captain of Decrepit Skeleton (Group 2) — grants them 'Gain an edge on strikes'. EV 3 | Size 1M, Speed 5, Stability 0, Free Strike 1 | Imm: Corruption 1, poison 1 | M+2 A+1 R0 I0 P+1 | Soulstealer Longsword (Main, Melee 1, 2d10+2): 3 / 4 (M<1 slowed SE) / 5 (M<2 slowed & weakened SE) corruption dmg; target rapidly ages until soulwight dies. | Arise: First time reduced to 0 Stamina by non-fire/non-holy dmg (body intact), instead has 1 Stamina and falls prone."
+        },
+        {
+          "id": "d7-decrepit-skeletons-2",
+          "kind": "minion",
+          "name": "Decrepit Skeleton (Group 2)",
+          "count": 4,
+          "perMinionStamina": 3,
+          "withCaptain": "Gain an edge on strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Artillery · Undead, Soulless (EV 3 for 4) | Size 1M, Speed 5, Stability 0, Free Strike 2 | Imm: Corruption 1, poison 1 | M0 A+2 R-2 I0 P-2 | Bone Bow (Main, Ranged 10, 1 target/minion, 2d10+2): 2 / 4 / 5 dmg, plus one other target within distance takes 1 dmg. | Bonetrops: When reduced to 0 Stamina, space becomes difficult terrain; first enemy entering takes 1 dmg and effect ends."
+        },
+        {
+          "id": "d7-soulwight-3",
+          "kind": "single",
+          "name": "Soulwight (Captain, Group 3)",
+          "role": "Level 1 Horde Hexer · Undead",
+          "stamina": 10,
+          "isSolo": false,
+          "isCaptain": true,
+          "attachedToGroupId": "d7-decrepit-skeletons-3",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [],
+          "maliceMoves": [
+            {
+              "name": "Stolen Vitality",
+              "cost": "3",
+              "effect": "Maneuver (Ranged 5, one ally): Target regains 10 Stamina. Can't reuse until after striking a creature with Soulstealer Longsword."
+            }
+          ],
+          "villainActions": [],
+          "notes": "Captain of Decrepit Skeleton (Group 3) — grants them 'Gain an edge on strikes'. EV 3 | Size 1M, Speed 5, Stability 0, Free Strike 1 | Imm: Corruption 1, poison 1 | M+2 A+1 R0 I0 P+1 | Soulstealer Longsword (Main, Melee 1, 2d10+2): 3 / 4 (M<1 slowed SE) / 5 (M<2 slowed & weakened SE) corruption dmg; target rapidly ages until soulwight dies. | Arise: First time reduced to 0 Stamina by non-fire/non-holy dmg (body intact), instead has 1 Stamina and falls prone."
+        },
+        {
+          "id": "d7-decrepit-skeletons-3",
+          "kind": "minion",
+          "name": "Decrepit Skeleton (Group 3)",
+          "count": 4,
+          "perMinionStamina": 3,
+          "withCaptain": "Gain an edge on strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Artillery · Undead, Soulless (EV 3 for 4) | Size 1M, Speed 5, Stability 0, Free Strike 2 | Imm: Corruption 1, poison 1 | M0 A+2 R-2 I0 P-2 | Bone Bow (Main, Ranged 10, 1 target/minion, 2d10+2): 2 / 4 / 5 dmg, plus one other target within distance takes 1 dmg. | Bonetrops: When reduced to 0 Stamina, space becomes difficult terrain; first enemy entering takes 1 dmg and effect ends."
+        },
+        {
+          "id": "d7-skeletons-4",
+          "kind": "normal",
+          "name": "Skeleton (Group 4)",
+          "count": 2,
+          "stamina": 10,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Artillery · Undead, Soulless (EV 3) | Size 1M, Speed 5, Stability 0, Free Strike 2 | Imm: Corruption 1, poison 1 | M0 A+2 R+1 I0 P-1 | Bone Shards (Main, Melee 1 or Ranged 10, 2d10+2): 4 / 6 / 7 dmg; until start of skeleton's next turn, target takes 2 dmg the first time they willingly move on their turn. | Bone Spur (2 Malice, Maneuver, 1 burst, each enemy, 2d10+2): 1 (M<0) / 2 (M<1) / 3 (M<2) dmg + bleeding (save ends); each target takes a bane on their next strike. | Arise: First time reduced to 0 Stamina by non-fire/non-holy dmg (body intact), instead has 1 Stamina and falls prone.",
+          "minHeroes": 4
+        },
+        {
+          "id": "d7-skeletons-5",
+          "kind": "normal",
+          "name": "Skeleton (Group 5)",
+          "count": 2,
+          "stamina": 10,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Artillery · Undead, Soulless (EV 3) | Size 1M, Speed 5, Stability 0, Free Strike 2 | Imm: Corruption 1, poison 1 | M0 A+2 R+1 I0 P-1 | Bone Shards (Main, Melee 1 or Ranged 10, 2d10+2): 4 / 6 / 7 dmg; until start of skeleton's next turn, target takes 2 dmg the first time they willingly move on their turn. | Bone Spur (2 Malice, Maneuver, 1 burst, each enemy, 2d10+2): 1 (M<0) / 2 (M<1) / 3 (M<2) dmg + bleeding (save ends); each target takes a bane on their next strike. | Arise: First time reduced to 0 Stamina by non-fire/non-holy dmg (body intact), instead has 1 Stamina and falls prone.",
+          "minHeroes": 5
+        },
+        {
+          "id": "d7-skeletons-6p",
+          "kind": "normal",
+          "name": "Skeleton (6+ Heroes)",
+          "count": 2,
+          "stamina": 10,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Artillery · Undead, Soulless (EV 3) | Size 1M, Speed 5, Stability 0, Free Strike 2 | Imm: Corruption 1, poison 1 | M0 A+2 R+1 I0 P-1 | Bone Shards (Main, Melee 1 or Ranged 10, 2d10+2): 4 / 6 / 7 dmg; until start of skeleton's next turn, target takes 2 dmg the first time they willingly move on their turn. | Bone Spur (2 Malice, Maneuver, 1 burst, each enemy, 2d10+2): 1 (M<0) / 2 (M<1) / 3 (M<2) dmg + bleeding (save ends); each target takes a bane on their next strike. | Arise: First time reduced to 0 Stamina by non-fire/non-holy dmg (body intact), instead has 1 Stamina and falls prone.",
+          "minHeroes": 6
+        }
+      ]
+    },
+    {
+      "name": "Encounter D8 — Obelisk Chamber",
+      "subtitle": "Delian Tomb · Level 2",
+      "notes": "Terrain: Ceiling 6 sq high. Horseshoe Balcony 2 sq high (stairs on south); N/W/E sides each have 6 pillars — destroying 3+ collapses that side (Collapse! Agility test — on balcony: ≤11 9 dmg + M<2 restrained SE & prone; 12–16 5 dmg + M<2 prone; 17+ shift 2 then 2 dmg, or 5 dmg if remaining in area; under balcony: same + 3 extra dmg; collapsed N balcony becomes difficult terrain rubble up to N exit). Tangled Roots: 6×6 center is difficult terrain (enemies ignore it). Reinforcements: Round 2 start, 2 ghouls + 8 rotting zombies emerge from tangled roots. Tactics: Tomb horror holds center, pulling foes into roots (and can use a main action to tear down the N balcony if a hero rushes through); memorial ivies spread on balcony pulling foes; ghouls/zombies intercept balcony attackers, then protect tomb horror. Adjustments (5 heroes): 6 heroes: +4 memorial ivies at start, +4 rotting zombies to reinforcements; 4 heroes: -4 memorial ivies at start, -4 rotting zombies & -1 ghoul from reinforcements; 3 heroes: remove reinforcements. Ending: When tomb horror and at least half the other creatures are dispatched, remaining monsters crumble. Award 1 Victory each.",
+      "maliceMoves": [
+        {
+          "name": "Passwall",
+          "cost": "2",
+          "effect": "One non-minion ruinborn acting this turn can move through the tiniest cracks in any wall or object. If it ends its turn inside an object, it is shunted out into the space from which it entered."
+        },
+        {
+          "name": "Quake",
+          "cost": "5",
+          "effect": "The map trembles. Each enemy on the ground makes a Might test: ≤11 prone and can't stand (save ends); 12–16 prone; 17+ no effect."
+        },
+        {
+          "name": "Creeping Darkness",
+          "cost": "7",
+          "effect": "Each ruinborn in the encounter who has concealment from darkness is invisible until the end of the round."
+        }
+      ],
+      "groups": [
+        {
+          "id": "d8-tomb-horror",
+          "kind": "single",
+          "name": "Tomb Horror",
+          "role": "Level 2 Elite Brute · Plant, Ruinborn, Undead",
+          "stamina": 100,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [
+            {
+              "name": "Curse for the Defilers",
+              "trigger": "A creature or object deals damage to the tomb horror or a casket or relic within Ranged 5 that the tomb horror was feeding on.",
+              "effect": "Ranged 5 (triggering creature/object): If target has P<2, slowed (save ends). The tomb horror then moves up to its speed toward the target."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "Vine Horrors",
+              "cost": "5",
+              "effect": "Main action, Area, Weapon (3 burst, each enemy & object, 2d10+2): 4 (M<0) / 7 (M<1) / 10 (M<2) dmg + restrained (save ends). Targets restrained this way have damage weakness 2."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 16 | Size 2, Speed 5 (Climb), Stability 0, Free Strike 5 | Imm: Corruption 2 | Weak: Fire 3 | M+2 A-2 R-3 I+2 P-3 | Ruinous Grasp (Signature, Main, Melee 5, 2 targets, 2d10+2): 7 (pull 2) / 11 (pull 4) / 14 (pull 6) corruption dmg; target pulled adjacent with A<2 is grabbed (up to 3 grabbed at once). | Latch Hook (Maneuver, Self): Shift up to speed (can rise vertically, must end on solid surface). | Enervating Horror: Any creature starting turn adjacent takes 5 corruption dmg, and if I<1 is frightened until end of its next turn."
+        },
+        {
+          "id": "d8-soulwight-2",
+          "kind": "single",
+          "name": "Soulwight (Captain, Group 2)",
+          "role": "Level 1 Horde Hexer · Undead",
+          "stamina": 10,
+          "isSolo": false,
+          "isCaptain": true,
+          "attachedToGroupId": "d8-memorial-ivies-2",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [],
+          "maliceMoves": [
+            {
+              "name": "Stolen Vitality",
+              "cost": "3",
+              "effect": "Maneuver (Ranged 5, one ally): Target regains 10 Stamina. Can't reuse until after striking a creature with Soulstealer Longsword."
+            }
+          ],
+          "villainActions": [],
+          "notes": "Captain of Memorial Ivy (Group 2) — grants them 'Gain an edge on strikes'. EV 3 | Size 1M, Speed 5, Stability 0, Free Strike 1 | Imm: Corruption 1, poison 1 | M+2 A+1 R0 I0 P+1 | Soulstealer Longsword (Main, Melee 1, 2d10+2): 3 / 4 (M<1 slowed SE) / 5 (M<2 slowed & weakened SE) corruption dmg; target rapidly ages until soulwight dies. | Arise: First time reduced to 0 Stamina by non-fire/non-holy dmg (body intact), instead has 1 Stamina and falls prone."
+        },
+        {
+          "id": "d8-memorial-ivies-2",
+          "kind": "minion",
+          "name": "Memorial Ivy (Group 2)",
+          "count": 4,
+          "perMinionStamina": 4,
+          "withCaptain": "Gain an edge on strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 2 Minion Artillery · Plant, Ruinborn, Undead (EV 4 for 4) | Size 1S, Speed 5 (Climb), Stability 0, Free Strike 3 | Imm: Poison 2 | Weak: Fire 3 | M0 A+2 R0 I0 P0 | Grasping Ivy (Main, Ranged 8, 1 target/minion, 2d10+2): 3 (pull 2) / 4 (pull 4) / 6 (pull 5) dmg. | Creeper: If climbing a willing ally or an enemy with I<1, can compel that creature to move up to its speed."
+        },
+        {
+          "id": "d8-soulwight-3",
+          "kind": "single",
+          "name": "Soulwight (Captain, Group 3)",
+          "role": "Level 1 Horde Hexer · Undead",
+          "stamina": 10,
+          "isSolo": false,
+          "isCaptain": true,
+          "attachedToGroupId": "d8-memorial-ivies-3",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [],
+          "maliceMoves": [
+            {
+              "name": "Stolen Vitality",
+              "cost": "3",
+              "effect": "Maneuver (Ranged 5, one ally): Target regains 10 Stamina. Can't reuse until after striking a creature with Soulstealer Longsword."
+            }
+          ],
+          "villainActions": [],
+          "notes": "Captain of Memorial Ivy (Group 3) — grants them 'Gain an edge on strikes'. EV 3 | Size 1M, Speed 5, Stability 0, Free Strike 1 | Imm: Corruption 1, poison 1 | M+2 A+1 R0 I0 P+1 | Soulstealer Longsword (Main, Melee 1, 2d10+2): 3 / 4 (M<1 slowed SE) / 5 (M<2 slowed & weakened SE) corruption dmg; target rapidly ages until soulwight dies. | Arise: First time reduced to 0 Stamina by non-fire/non-holy dmg (body intact), instead has 1 Stamina and falls prone."
+        },
+        {
+          "id": "d8-memorial-ivies-3",
+          "kind": "minion",
+          "name": "Memorial Ivy (Group 3)",
+          "count": 4,
+          "perMinionStamina": 4,
+          "withCaptain": "Gain an edge on strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 2 Minion Artillery · Plant, Ruinborn, Undead (EV 4 for 4) | Size 1S, Speed 5 (Climb), Stability 0, Free Strike 3 | Imm: Poison 2 | Weak: Fire 3 | M0 A+2 R0 I0 P0 | Grasping Ivy (Main, Ranged 8, 1 target/minion, 2d10+2): 3 (pull 2) / 4 (pull 4) / 6 (pull 5) dmg. | Creeper: If climbing a willing ally or an enemy with I<1, can compel that creature to move up to its speed.",
+          "minHeroes": 5
+        },
+        {
+          "id": "d8-ghoul-4",
+          "kind": "single",
+          "name": "Ghoul (Captain, Group 4)",
+          "role": "Level 1 Horde Harrier · Undead",
+          "stamina": 15,
+          "isSolo": false,
+          "isCaptain": true,
+          "attachedToGroupId": "d8-rotting-zombies-4",
+          "isReinforcement": true,
+          "reinforcementNote": "Start of Round 2: emerges from the tangled roots in the center of the room.",
+          "reactions": [],
+          "maliceMoves": [],
+          "villainActions": [],
+          "notes": "Captain of Rotting Zombie (Group 4) — grants them '+1 damage bonus to strikes'. EV 3 | Size 1M, Speed 7, Stability 0, Free Strike 1 | Imm: Corruption 1, poison 1 | M0 A+2 R-2 I0 P-1 | Razor Claws (Main, Charge, Melee 1, 2d10+2): 3 / 4 / 5 (M<2 bleeding SE) dmg. | Leap (Maneuver, Self): Jump up to 3 squares; landing on a size 1 enemy knocks them prone and grants a free strike against them. | Arise: First time reduced to 0 Stamina by non-fire/non-holy dmg (body intact), instead has 1 Stamina and falls prone. | Hunger: +2 bonus to speed until end of turn when using Charge main action.",
+          "minHeroes": 4
+        },
+        {
+          "id": "d8-rotting-zombies-4",
+          "kind": "minion",
+          "name": "Rotting Zombie (Group 4)",
+          "count": 4,
+          "perMinionStamina": 5,
+          "withCaptain": "+1 damage bonus to strikes",
+          "isReinforcement": true,
+          "reinforcementNote": "Start of Round 2: emerges from the tangled roots in the center of the room.",
+          "notes": "Level 1 Minion Brute · Undead, Soulless (EV 3 for 4) | Size 1M, Speed 4, Stability 0, Free Strike 2 | Imm: Corruption 1, poison 1 | M+2 A-2 R-5 I-2 P-3 | Rotting Fist (Main, Melee 1, 1 target/minion, 2d10+2): 2 / 4 / 5 dmg; Tier 3 M<2 prone if size 1, or slowed (save ends) otherwise. | Death Grasp: When reduced to 0 Stamina, space becomes difficult terrain; first enemy with M<2 entering is slowed (save ends) and effect ends.",
+          "minHeroes": 4
+        },
+        {
+          "id": "d8-ghoul-5",
+          "kind": "single",
+          "name": "Ghoul (Captain, Group 5)",
+          "role": "Level 1 Horde Harrier · Undead",
+          "stamina": 15,
+          "isSolo": false,
+          "isCaptain": true,
+          "attachedToGroupId": "d8-rotting-zombies-5",
+          "isReinforcement": true,
+          "reinforcementNote": "Start of Round 2: emerges from the tangled roots in the center of the room.",
+          "reactions": [],
+          "maliceMoves": [],
+          "villainActions": [],
+          "notes": "Captain of Rotting Zombie (Group 5) — grants them '+1 damage bonus to strikes'. EV 3 | Size 1M, Speed 7, Stability 0, Free Strike 1 | Imm: Corruption 1, poison 1 | M0 A+2 R-2 I0 P-1 | Razor Claws (Main, Charge, Melee 1, 2d10+2): 3 / 4 / 5 (M<2 bleeding SE) dmg. | Leap (Maneuver, Self): Jump up to 3 squares; landing on a size 1 enemy knocks them prone and grants a free strike against them. | Arise: First time reduced to 0 Stamina by non-fire/non-holy dmg (body intact), instead has 1 Stamina and falls prone. | Hunger: +2 bonus to speed until end of turn when using Charge main action.",
+          "minHeroes": 5
+        },
+        {
+          "id": "d8-rotting-zombies-5",
+          "kind": "minion",
+          "name": "Rotting Zombie (Group 5)",
+          "count": 4,
+          "perMinionStamina": 5,
+          "withCaptain": "+1 damage bonus to strikes",
+          "isReinforcement": true,
+          "reinforcementNote": "Start of Round 2: emerges from the tangled roots in the center of the room.",
+          "notes": "Level 1 Minion Brute · Undead, Soulless (EV 3 for 4) | Size 1M, Speed 4, Stability 0, Free Strike 2 | Imm: Corruption 1, poison 1 | M+2 A-2 R-5 I-2 P-3 | Rotting Fist (Main, Melee 1, 1 target/minion, 2d10+2): 2 / 4 / 5 dmg; Tier 3 M<2 prone if size 1, or slowed (save ends) otherwise. | Death Grasp: When reduced to 0 Stamina, space becomes difficult terrain; first enemy with M<2 entering is slowed (save ends) and effect ends.",
+          "minHeroes": 5
+        },
+        {
+          "id": "d8-memorial-ivies-6p",
+          "kind": "minion",
+          "name": "Memorial Ivy (6+ Heroes)",
+          "count": 4,
+          "perMinionStamina": 4,
+          "withCaptain": "Gain an edge on strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 2 Minion Artillery · Plant, Ruinborn, Undead (EV 4 for 4) | Size 1S, Speed 5 (Climb), Stability 0, Free Strike 3 | Imm: Poison 2 | Weak: Fire 3 | M0 A+2 R0 I0 P0 | Grasping Ivy (Main, Ranged 8, 1 target/minion, 2d10+2): 3 (pull 2) / 4 (pull 4) / 6 (pull 5) dmg. | Creeper: If climbing a willing ally or an enemy with I<1, can compel that creature to move up to its speed.",
+          "minHeroes": 6
+        },
+        {
+          "id": "d8-rotting-zombies-6p",
+          "kind": "minion",
+          "name": "Rotting Zombie (6+ Heroes · Reinforcements)",
+          "count": 4,
+          "perMinionStamina": 5,
+          "withCaptain": "+1 damage bonus to strikes",
+          "isReinforcement": true,
+          "reinforcementNote": "Start of Round 2 (6+ heroes): emerges from tangled roots.",
+          "notes": "Level 1 Minion Brute · Undead, Soulless (EV 3 for 4) | Size 1M, Speed 4, Stability 0, Free Strike 2 | Imm: Corruption 1, poison 1 | M+2 A-2 R-5 I-2 P-3 | Rotting Fist (Main, Melee 1, 1 target/minion, 2d10+2): 2 / 4 / 5 dmg; Tier 3 M<2 prone if size 1, or slowed (save ends) otherwise. | Death Grasp: When reduced to 0 Stamina, space becomes difficult terrain; first enemy with M<2 entering is slowed (save ends) and effect ends.",
+          "minHeroes": 6
+        }
+      ]
+    },
+    {
+      "name": "Encounter D10 — The First Trick",
+      "subtitle": "Delian Tomb · Level 3",
+      "notes": "Entrance to Level 3 (slide trap on stairs leading into a pit; 2 creeping sludges wait at the pit bottom, 4 creeping sludges and 6 imit putties cling to the ceiling). Tactics: Pit sludges can reach the top and try to pull ledge-hanging heroes into the pit; ceiling oozes drop onto nearest targets. If the pit is shut with only oozes inside, pit sludges climb out when combat starts. Spend Malice on Imit Putties' Uncanny Impression to mimic strong melee warriors, and Creeping Sludges' Oozen Grasp when positioned to hit multiple targets. Adjustments (5 heroes): 6 heroes: +2 creeping sludges; 4 heroes: -2 imit putties; 3 heroes: -2 creeping sludges (from ceiling), -2 imit putties. Ending: When heroes outnumber oozes 2-to-1, remaining oozes flee. Award 1 Victory each.",
+      "maliceMoves": [
+        {
+          "name": "Liquefy",
+          "cost": "3",
+          "effect": "One ooze deforms and loses its color, becoming invisible and hidden until the start of its next turn (ends early if it takes damage or uses an ability)."
+        },
+        {
+          "name": "Congeal",
+          "cost": "5",
+          "effect": "Two adjacent oozes combine into one larger ooze: the remaining ooze gains +1 size, +1 speed, +1 potency on potency effects (all to max +2), and temporary Stamina equal to the absorbed ooze's remaining Stamina."
+        },
+        {
+          "name": "Gush",
+          "cost": "5+",
+          "effect": "One ooze makes a free strike against each enemy and object in a 1 burst (+1 burst size per 2 additional Malice). Until end of encounter, the ground in the area is difficult terrain for enemies, and enemies entering for the first time in a round or starting their turn there take 3 acid damage."
+        }
+      ],
+      "groups": [
+        {
+          "id": "d10-sludges-1",
+          "kind": "normal",
+          "name": "Creeping Sludge (Group 1)",
+          "count": 2,
+          "stamina": 25,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 2 Horde Brute · Ooze (EV 4) | Size 1L, Speed 5 (Climb), Stability 2, Free Strike 3 | Imm: Acid 2, corruption 2 | M+2 A-2 R-3 I0 P-2 | Corrode (Main, Melee 2, 2d10+2): 3 / 4 (vertical pull 1) / 5 (vertical pull 2) corruption dmg; target gains damage weakness 2 and -1 potency (save ends; each failed save stacks +2 weakness and -1 potency). | Oozen Grasp (2 Malice, Maneuver, 2 burst, each enemy/object): A<0 grabbed / A<1 grabbed + vertical pull 1 / A<2 grabbed + vertical pull 2; unlimited size 1 grabs. | Split (Free triggered, trigger: takes dmg): Splits into two sludges each with half current Stamina (new sludge has no effects/conditions). | Gelatinous: Move through spaces as size 1T."
+        },
+        {
+          "id": "d10-sludges-2",
+          "kind": "normal",
+          "name": "Creeping Sludge (Group 2)",
+          "count": 2,
+          "stamina": 25,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 2 Horde Brute · Ooze (EV 4) | Size 1L, Speed 5 (Climb), Stability 2, Free Strike 3 | Imm: Acid 2, corruption 2 | M+2 A-2 R-3 I0 P-2 | Corrode (Main, Melee 2, 2d10+2): 3 / 4 (vertical pull 1) / 5 (vertical pull 2) corruption dmg; target gains damage weakness 2 and -1 potency (save ends; each failed save stacks +2 weakness and -1 potency). | Oozen Grasp (2 Malice, Maneuver, 2 burst, each enemy/object): A<0 grabbed / A<1 grabbed + vertical pull 1 / A<2 grabbed + vertical pull 2; unlimited size 1 grabs. | Split (Free triggered, trigger: takes dmg): Splits into two sludges each with half current Stamina (new sludge has no effects/conditions). | Gelatinous: Move through spaces as size 1T."
+        },
+        {
+          "id": "d10-sludges-3",
+          "kind": "normal",
+          "name": "Creeping Sludge (Group 3)",
+          "count": 2,
+          "stamina": 25,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 2 Horde Brute · Ooze (EV 4) | Size 1L, Speed 5 (Climb), Stability 2, Free Strike 3 | Imm: Acid 2, corruption 2 | M+2 A-2 R-3 I0 P-2 | Corrode (Main, Melee 2, 2d10+2): 3 / 4 (vertical pull 1) / 5 (vertical pull 2) corruption dmg; target gains damage weakness 2 and -1 potency (save ends; each failed save stacks +2 weakness and -1 potency). | Oozen Grasp (2 Malice, Maneuver, 2 burst, each enemy/object): A<0 grabbed / A<1 grabbed + vertical pull 1 / A<2 grabbed + vertical pull 2; unlimited size 1 grabs. | Split (Free triggered, trigger: takes dmg): Splits into two sludges each with half current Stamina (new sludge has no effects/conditions). | Gelatinous: Move through spaces as size 1T.",
+          "minHeroes": 4
+        },
+        {
+          "id": "d10-putties-4",
+          "kind": "normal",
+          "name": "Imit Putty (Group 4)",
+          "count": 2,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Ambusher · Ooze (EV 3) | Size 1M, Speed 5 (Climb), Stability 0, Free Strike 2 | Imm: Acid 2 | M-2 A+2 R-1 I-1 P-2 | Sputter (Main, Melee 1, 2d10+2): 4 / 6 (shift 1) / 7 (shift 2) dmg. | Uncanny Impression (5 Malice, Maneuver, Ranged 10, 1 creature): Until end of encounter or reused, changes size to match target and replaces signature ability with one of target's signature abilities (uses putty's highest characteristic for power rolls). | Split (Free triggered, trigger: takes dmg): Splits into two putties each with half current Stamina (new putty has no effects/conditions). | Gelatinous: Move through spaces as size 1T."
+        },
+        {
+          "id": "d10-putties-5",
+          "kind": "normal",
+          "name": "Imit Putty (Group 5)",
+          "count": 2,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Ambusher · Ooze (EV 3) | Size 1M, Speed 5 (Climb), Stability 0, Free Strike 2 | Imm: Acid 2 | M-2 A+2 R-1 I-1 P-2 | Sputter (Main, Melee 1, 2d10+2): 4 / 6 (shift 1) / 7 (shift 2) dmg. | Uncanny Impression (5 Malice, Maneuver, Ranged 10, 1 creature): Until end of encounter or reused, changes size to match target and replaces signature ability with one of target's signature abilities (uses putty's highest characteristic for power rolls). | Split (Free triggered, trigger: takes dmg): Splits into two putties each with half current Stamina (new putty has no effects/conditions). | Gelatinous: Move through spaces as size 1T."
+        },
+        {
+          "id": "d10-putties-6",
+          "kind": "normal",
+          "name": "Imit Putty (Group 6)",
+          "count": 2,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Ambusher · Ooze (EV 3) | Size 1M, Speed 5 (Climb), Stability 0, Free Strike 2 | Imm: Acid 2 | M-2 A+2 R-1 I-1 P-2 | Sputter (Main, Melee 1, 2d10+2): 4 / 6 (shift 1) / 7 (shift 2) dmg. | Uncanny Impression (5 Malice, Maneuver, Ranged 10, 1 creature): Until end of encounter or reused, changes size to match target and replaces signature ability with one of target's signature abilities (uses putty's highest characteristic for power rolls). | Split (Free triggered, trigger: takes dmg): Splits into two putties each with half current Stamina (new putty has no effects/conditions). | Gelatinous: Move through spaces as size 1T.",
+          "minHeroes": 5
+        },
+        {
+          "id": "d10-sludges-6p",
+          "kind": "normal",
+          "name": "Creeping Sludge (6+ Heroes)",
+          "count": 2,
+          "stamina": 25,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 2 Horde Brute · Ooze (EV 4) | Size 1L, Speed 5 (Climb), Stability 2, Free Strike 3 | Imm: Acid 2, corruption 2 | M+2 A-2 R-3 I0 P-2 | Corrode (Main, Melee 2, 2d10+2): 3 / 4 (vertical pull 1) / 5 (vertical pull 2) corruption dmg; target gains damage weakness 2 and -1 potency (save ends; each failed save stacks +2 weakness and -1 potency). | Oozen Grasp (2 Malice, Maneuver, 2 burst, each enemy/object): A<0 grabbed / A<1 grabbed + vertical pull 1 / A<2 grabbed + vertical pull 2; unlimited size 1 grabs. | Split (Free triggered, trigger: takes dmg): Splits into two sludges each with half current Stamina (new sludge has no effects/conditions). | Gelatinous: Move through spaces as size 1T.",
+          "minHeroes": 6
+        }
+      ]
+    },
+    {
+      "name": "Encounter D12 — Kill Room",
+      "subtitle": "Delian Tomb · Level 3",
+      "notes": "Hazards: (1) Pushed Into the Gauntlet — creatures starting their turn in D11 or entering it for the first time on their turn take 5 dmg. (2) Hand on the Reins — crawling claw works the control panel down a narrow south tunnel (ranged attacks against it are nearly impossible). On its turn, claw fires dart traps at 2 creatures in the main room (Agility test: ≤11 9 poison + M<3 weakened SE; 12–16 7 poison + M<2 weakened EoT; 17+ 5 poison). Squeezing through tunnel (size 1S+): Agility test on enter/start of turn (≤11 2 dmg/sq & half speed; 12–16 half speed; 17+ full speed); strikes against squeezing creatures gain a double edge. Removing the claw lets an adjacent hero use an action to fire controls at monsters or disable the gauntlet. Tactics: Oozes push heroes back into the gauntlet; amorphous oozes chase heroes into the tunnel while creeping sludges pull them back out. Remember Black Ichors' Malice Emitter (+1 Malice at start of each round while any lives). Adjustments (5 heroes): 6 heroes: +2 creeping sludges as own group; 4 heroes: -1 creeping sludge, -4 black ichors; 3 heroes: -1 creeping sludge, -4 black ichors, -2 gummy balls. Ending: Securing the control room causes oozes to flee. Award 1 Victory each.",
+      "maliceMoves": [
+        {
+          "name": "Liquefy",
+          "cost": "3",
+          "effect": "One ooze deforms and loses its color, becoming invisible and hidden until the start of its next turn (ends early if it takes damage or uses an ability)."
+        },
+        {
+          "name": "Congeal",
+          "cost": "5",
+          "effect": "Two adjacent oozes combine into one larger ooze: the remaining ooze gains +1 size, +1 speed, +1 potency on potency effects (all to max +2), and temporary Stamina equal to the absorbed ooze's remaining Stamina."
+        },
+        {
+          "name": "Gush",
+          "cost": "5+",
+          "effect": "One ooze makes a free strike against each enemy and object in a 1 burst (+1 burst size per 2 additional Malice). Until end of encounter, the ground in the area is difficult terrain for enemies, and enemies entering for the first time in a round or starting their turn there take 3 acid damage."
+        }
+      ],
+      "groups": [
+        {
+          "id": "d12-gummy-balls-1",
+          "kind": "normal",
+          "name": "Gummy Ball",
+          "count": 2,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Harrier · Ooze (EV 3) | Size 1L, Speed 20 (Climb), Stability 0, Free Strike 1 | Imm: Acid 2, corruption 2 | M+1 A+2 R-3 I0 P-2 | Bowl (Main, Charge, Melee 1, 2d10+2): 3 (slide 1) / 4 (slide 2) / 5 (slide 3) dmg. 2 Malice: Instead of forced move, size 1L or smaller target with A<1 is restrained (save ends) and moves with gummy ball (moves to nearest adjacent unoccupied space when free). | Split (Free triggered, trigger: takes dmg): Splits into two gummy balls each with half current Stamina (new ball has no effects/conditions). | Gelatinous: Move through spaces as size 1T. | Rolling: Move actions and horizontal forced movement must go in a straight line to speed limit or until blocked by size 2+ creature/object.",
+          "minHeroes": 4
+        },
+        {
+          "id": "d12-sludge-2",
+          "kind": "single",
+          "name": "Creeping Sludge (Captain, Group 2)",
+          "role": "Level 2 Horde Brute · Ooze",
+          "stamina": 25,
+          "isSolo": false,
+          "isCaptain": true,
+          "attachedToGroupId": "d12-black-ichors-2",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [
+            {
+              "name": "Split (Free Triggered)",
+              "trigger": "The creeping sludge takes damage.",
+              "effect": "Splits to create another creeping sludge, each with half its current Stamina before splitting. The new sludge has none of the original's benefits, effects, or conditions."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "Oozen Grasp",
+              "cost": "2",
+              "effect": "Maneuver, Area (2 burst, each enemy & object): A<0 grabbed; A<1 grabbed + vertical pull 1; A<2 grabbed + vertical pull 2. Can grab an unlimited number of size 1 creatures."
+            }
+          ],
+          "villainActions": [],
+          "notes": "Captain of Black Ichor (Group 2) — grants them 'Gain an edge on strikes'. EV 4 | Size 1L, Speed 5 (Climb), Stability 2, Free Strike 3 | Imm: Acid 2, corruption 2 | M+2 A-2 R-3 I0 P-2 | Corrode (Main, Melee 2, 2d10+2): 3 / 4 (vertical pull 1) / 5 (vertical pull 2) corruption dmg; target gains damage weakness 2 and -1 potency (save ends; each failed save stacks +2 weakness & -1 potency). | Gelatinous: Move through spaces as size 1T."
+        },
+        {
+          "id": "d12-black-ichors-2",
+          "kind": "minion",
+          "name": "Black Ichor (Group 2)",
+          "count": 4,
+          "perMinionStamina": 7,
+          "withCaptain": "Gain an edge on strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 2 Minion Defender · Ooze (EV 4 for 4) | Size 1M, Speed 5 (Climb), Stability 0, Free Strike 2 | Imm: Acid 1, corruption 1 | M0 A+2 R-3 I0 P-2 | Burning Spray (Main, Melee 1, 1 target/minion, 2d10+2): 2 / 4 / 5 corruption dmg; Tier 3 target's next strike has any damage halved. | Amorphous: Move through spaces as size 1T and occupy another creature/object's space; enemy/object starting turn in same space takes 2 acid dmg. | Malice Emitter: At start of each round while any black ichor is alive on map, Director gains +1 Malice."
+        },
+        {
+          "id": "d12-sludge-3",
+          "kind": "single",
+          "name": "Creeping Sludge (Captain, Group 3)",
+          "role": "Level 2 Horde Brute · Ooze",
+          "stamina": 25,
+          "isSolo": false,
+          "isCaptain": true,
+          "attachedToGroupId": "d12-black-ichors-3",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [
+            {
+              "name": "Split (Free Triggered)",
+              "trigger": "The creeping sludge takes damage.",
+              "effect": "Splits to create another creeping sludge, each with half its current Stamina before splitting. The new sludge has none of the original's benefits, effects, or conditions."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "Oozen Grasp",
+              "cost": "2",
+              "effect": "Maneuver, Area (2 burst, each enemy & object): A<0 grabbed; A<1 grabbed + vertical pull 1; A<2 grabbed + vertical pull 2. Can grab an unlimited number of size 1 creatures."
+            }
+          ],
+          "villainActions": [],
+          "notes": "Captain of Black Ichor (Group 3) — grants them 'Gain an edge on strikes'. EV 4 | Size 1L, Speed 5 (Climb), Stability 2, Free Strike 3 | Imm: Acid 2, corruption 2 | M+2 A-2 R-3 I0 P-2 | Corrode (Main, Melee 2, 2d10+2): 3 / 4 (vertical pull 1) / 5 (vertical pull 2) corruption dmg; target gains damage weakness 2 and -1 potency (save ends; each failed save stacks +2 weakness & -1 potency). | Gelatinous: Move through spaces as size 1T.",
+          "minHeroes": 5
+        },
+        {
+          "id": "d12-black-ichors-3",
+          "kind": "minion",
+          "name": "Black Ichor (Group 3)",
+          "count": 4,
+          "perMinionStamina": 7,
+          "withCaptain": "Gain an edge on strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 2 Minion Defender · Ooze (EV 4 for 4) | Size 1M, Speed 5 (Climb), Stability 0, Free Strike 2 | Imm: Acid 1, corruption 1 | M0 A+2 R-3 I0 P-2 | Burning Spray (Main, Melee 1, 1 target/minion, 2d10+2): 2 / 4 / 5 corruption dmg; Tier 3 target's next strike has any damage halved. | Amorphous: Move through spaces as size 1T and occupy another creature/object's space; enemy/object starting turn in same space takes 2 acid dmg. | Malice Emitter: At start of each round while any black ichor is alive on map, Director gains +1 Malice.",
+          "minHeroes": 5
+        },
+        {
+          "id": "d12-crawling-claw-4",
+          "kind": "minion",
+          "name": "Crawling Claw",
+          "count": 1,
+          "perMinionStamina": 4,
+          "withCaptain": "+2 bonus to speed",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Works the control panel (Hand on the Reins): on its turn triggers dart traps targeting 2 creatures in the main room (Agility test: ≤11 9 poison + M<3 weakened SE; 12–16 7 poison + M<2 weakened EoT; 17+ 5 poison). | Level 1 Minion Harrier · Undead, Soulless (EV 3 for 4) | Size 1T, Speed 6 (Climb), Stability 0, Free Strike 1 | Imm: Corruption 1, poison 1 | M0 A+2 R-5 I-1 P-1 | Fingernails (Main, Melee 1, 2d10+2): 1 / 2 / 3 dmg; shifts up to squares equal to damage dealt. | Disorganized: Allies can't flank with the crawling claw."
+        },
+        {
+          "id": "d12-sludges-6p",
+          "kind": "normal",
+          "name": "Creeping Sludge (6+ Heroes)",
+          "count": 2,
+          "stamina": 25,
+          "minHeroes": 6,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Captain of Black Ichor (Group 2) — grants them 'Gain an edge on strikes'. EV 4 | Size 1L, Speed 5 (Climb), Stability 2, Free Strike 3 | Imm: Acid 2, corruption 2 | M+2 A-2 R-3 I0 P-2 | Corrode (Main, Melee 2, 2d10+2): 3 / 4 (vertical pull 1) / 5 (vertical pull 2) corruption dmg; target gains damage weakness 2 and -1 potency (save ends; each failed save stacks +2 weakness & -1 potency). | Gelatinous: Move through spaces as size 1T."
+        }
+      ]
+    },
+    {
+      "name": "Encounter D14.1 — Cup Room Untouched",
+      "subtitle": "Delian Tomb · Level 3",
+      "notes": "Use if the heroes reach the Cup of Iulius before the Gilded Hand. Hazards: Braziers — touching a heavy iron brazier or starting a turn touching it deals 2 fire dmg. Stairs — creatures force moved down the stairs end movement prone. Tactics: Dame Cornelia, soulwights, and zombies hold the top of the stairs, using forced movement and Knockback to push heroes down the stairs while decrepit skeletons fire from range. Adjustments (5 heroes): 6 heroes: +2 soulwights; 4 heroes: -2 soulwights; 3 heroes: remove all 4 soulwights. Ending: When Dame Cornelia is destroyed, OR heroes grab the Cup of Iulius and leave the chamber, remaining undead crumble to dust. Award 1 Victory each.",
+      "maliceMoves": [
+        {
+          "name": "Paranormal Fling",
+          "cost": "3",
+          "effect": "Up to three unattended objects on the map rise 1 square off the ground, then each is pulled 5 squares toward the nearest enemy within 3 squares of the object."
+        },
+        {
+          "name": "The Grasping, the Hungry",
+          "cost": "5",
+          "effect": "Undead arms burst from 9 connected squares of a vertical or horizontal surface. Any creature ending their turn adjacent makes an Agility test: ≤11 5 dmg, restrained (save ends); 12–16 5 dmg, restrained (EoT); 17+ 5 dmg. While restrained this way, a creature takes 1d6 dmg at the start of each turn."
+        },
+        {
+          "name": "Dread March",
+          "cost": "2–7+",
+          "effect": "Up to four undead move up to their speed and can make a free strike (+1 undead per additional Malice spent). Undead reduced to 0 Stamina during the march don't die until it resolves."
+        }
+      ],
+      "groups": [
+        {
+          "id": "d14-1-dame-cornelia",
+          "kind": "single",
+          "name": "Dame Cornelia",
+          "role": "Level 1 Leader · Undead",
+          "stamina": 80,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [
+            {
+              "name": "Parry!",
+              "trigger": "A creature makes a strike against Cornelia or an ally adjacent to her (Melee 1).",
+              "effect": "The damage is halved."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "Glaive Swing (Ally Signature)",
+              "cost": "1",
+              "effect": "When using Glaive Swing, one ally within 10 squares can use their signature ability instead of making a free strike."
+            }
+          ],
+          "villainActions": [
+            {
+              "order": 1,
+              "name": "Advance!",
+              "effect": "Self: Cornelia shifts up to her speed. During or after this movement, she can use her Glaive Swing twice."
+            },
+            {
+              "order": 2,
+              "name": "Back!",
+              "effect": "Area, Magic (5 burst, each enemy): Cornelia slides each target up to 5 squares."
+            },
+            {
+              "order": 3,
+              "name": "I Can Throw My Blade and So Should You!",
+              "effect": "Area, Magic, Ranged, Weapon (3 cube within 5, each enemy): Cornelia uses Glaive Swing against each target. Each ally within 5 squares of the area can then make a free strike against a target (one target per ally)."
+            }
+          ],
+          "notes": "EV 12 | Size 1M, Speed 5, Stability 2, Free Strike 4 | Imm: Corruption 2, psychic 2 | M+3 A+2 R+2 I0 P+2 | Glaive Swing (Signature, Main, 1 burst, each enemy, 2d10+2): 3 (M<1) / 6 (M<2) / 8 (M<3) dmg + slowed (save ends); 1 ally within 10 sq makes a free strike (1 Malice: uses signature ability instead). | You! (Maneuver, Ranged 10, 1 enemy): Target marked until start of Cornelia's next turn; Cornelia & allies gain an edge on abilities against marked targets. | End Effect: At end of turn, may take 5 unpreventable dmg to end one save-ends effect. | Death Void: When reduced to 0 Stamina, each enemy within 2 squares takes 5 corruption dmg.",
+          "endEffectDamage": 5
+        },
+        {
+          "id": "d14-1-zombie-2",
+          "kind": "single",
+          "name": "Zombie (Captain, Group 2)",
+          "role": "Level 1 Horde Brute · Undead, Soulless",
+          "stamina": 20,
+          "isSolo": false,
+          "isCaptain": true,
+          "attachedToGroupId": "d14-1-decrepit-skeletons-2",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [],
+          "maliceMoves": [
+            {
+              "name": "Zombie Dust",
+              "cost": "3",
+              "effect": "Maneuver, Area (2 burst, each enemy, 2d10+2): Zombie falls prone, expelling rot and dust — 2 / 3 (M<1 weakened SE) / 4 (M<2 dazed SE) corruption dmg."
+            }
+          ],
+          "villainActions": [],
+          "notes": "Captain of Decrepit Skeleton (Group 2) — grants them 'Gain an edge on strikes'. EV 3 | Size 1M, Speed 5, Stability 1, Free Strike 2 | Imm: Corruption 1, poison 1 | M+2 A+1 R-5 I-2 P+1 | Clobber and Clutch (Main, Melee 1, 2d10+2): 4 / 6 / 7 (grabbed) dmg; target starting turn grabbed takes 2 corruption dmg (5+ total corruption dmg this way causes insatiable flesh hunger requiring Find a Cure downtime project). | Endless Knight: First time reduced to 0 Stamina by non-fire/non-holy dmg (body intact), instead has 10 Stamina and falls prone."
+        },
+        {
+          "id": "d14-1-decrepit-skeletons-2",
+          "kind": "minion",
+          "name": "Decrepit Skeleton (Group 2)",
+          "count": 4,
+          "perMinionStamina": 3,
+          "withCaptain": "Gain an edge on strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Artillery · Undead, Soulless (EV 3 for 4) | Size 1M, Speed 5, Stability 0, Free Strike 2 | Imm: Corruption 1, poison 1 | M0 A+2 R-2 I0 P-2 | Bone Bow (Main, Ranged 10, 1 target/minion, 2d10+2): 2 / 4 / 5 dmg, plus one other target within distance takes 1 dmg. | Bonetrops: When reduced to 0 Stamina, space becomes difficult terrain; first enemy entering takes 1 dmg and effect ends."
+        },
+        {
+          "id": "d14-1-zombie-3",
+          "kind": "single",
+          "name": "Zombie (Captain, Group 3)",
+          "role": "Level 1 Horde Brute · Undead, Soulless",
+          "stamina": 20,
+          "isSolo": false,
+          "isCaptain": true,
+          "attachedToGroupId": "d14-1-decrepit-skeletons-3",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [],
+          "maliceMoves": [
+            {
+              "name": "Zombie Dust",
+              "cost": "3",
+              "effect": "Maneuver, Area (2 burst, each enemy, 2d10+2): Zombie falls prone, expelling rot and dust — 2 / 3 (M<1 weakened SE) / 4 (M<2 dazed SE) corruption dmg."
+            }
+          ],
+          "villainActions": [],
+          "notes": "Captain of Decrepit Skeleton (Group 3) — grants them 'Gain an edge on strikes'. EV 3 | Size 1M, Speed 5, Stability 1, Free Strike 2 | Imm: Corruption 1, poison 1 | M+2 A+1 R-5 I-2 P+1 | Clobber and Clutch (Main, Melee 1, 2d10+2): 4 / 6 / 7 (grabbed) dmg; target starting turn grabbed takes 2 corruption dmg (5+ total corruption dmg this way causes insatiable flesh hunger requiring Find a Cure downtime project). | Endless Knight: First time reduced to 0 Stamina by non-fire/non-holy dmg (body intact), instead has 10 Stamina and falls prone."
+        },
+        {
+          "id": "d14-1-decrepit-skeletons-3",
+          "kind": "minion",
+          "name": "Decrepit Skeleton (Group 3)",
+          "count": 4,
+          "perMinionStamina": 3,
+          "withCaptain": "Gain an edge on strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Artillery · Undead, Soulless (EV 3 for 4) | Size 1M, Speed 5, Stability 0, Free Strike 2 | Imm: Corruption 1, poison 1 | M0 A+2 R-2 I0 P-2 | Bone Bow (Main, Ranged 10, 1 target/minion, 2d10+2): 2 / 4 / 5 dmg, plus one other target within distance takes 1 dmg. | Bonetrops: When reduced to 0 Stamina, space becomes difficult terrain; first enemy entering takes 1 dmg and effect ends."
+        },
+        {
+          "id": "d14-1-zombie-4",
+          "kind": "single",
+          "name": "Zombie (Captain, Group 4)",
+          "role": "Level 1 Horde Brute · Undead, Soulless",
+          "stamina": 20,
+          "isSolo": false,
+          "isCaptain": true,
+          "attachedToGroupId": "d14-1-decrepit-skeletons-4",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [],
+          "maliceMoves": [
+            {
+              "name": "Zombie Dust",
+              "cost": "3",
+              "effect": "Maneuver, Area (2 burst, each enemy, 2d10+2): Zombie falls prone, expelling rot and dust — 2 / 3 (M<1 weakened SE) / 4 (M<2 dazed SE) corruption dmg."
+            }
+          ],
+          "villainActions": [],
+          "notes": "Captain of Decrepit Skeleton (Group 4) — grants them 'Gain an edge on strikes'. EV 3 | Size 1M, Speed 5, Stability 1, Free Strike 2 | Imm: Corruption 1, poison 1 | M+2 A+1 R-5 I-2 P+1 | Clobber and Clutch (Main, Melee 1, 2d10+2): 4 / 6 / 7 (grabbed) dmg; target starting turn grabbed takes 2 corruption dmg (5+ total corruption dmg this way causes insatiable flesh hunger requiring Find a Cure downtime project). | Endless Knight: First time reduced to 0 Stamina by non-fire/non-holy dmg (body intact), instead has 10 Stamina and falls prone."
+        },
+        {
+          "id": "d14-1-decrepit-skeletons-4",
+          "kind": "minion",
+          "name": "Decrepit Skeleton (Group 4)",
+          "count": 4,
+          "perMinionStamina": 3,
+          "withCaptain": "Gain an edge on strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Artillery · Undead, Soulless (EV 3 for 4) | Size 1M, Speed 5, Stability 0, Free Strike 2 | Imm: Corruption 1, poison 1 | M0 A+2 R-2 I0 P-2 | Bone Bow (Main, Ranged 10, 1 target/minion, 2d10+2): 2 / 4 / 5 dmg, plus one other target within distance takes 1 dmg. | Bonetrops: When reduced to 0 Stamina, space becomes difficult terrain; first enemy entering takes 1 dmg and effect ends."
+        },
+        {
+          "id": "d14-1-soulwights-5",
+          "kind": "normal",
+          "name": "Soulwight (Group 5)",
+          "count": 2,
+          "stamina": 10,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Hexer · Undead (EV 3) | Size 1M, Speed 5, Stability 0, Free Strike 1 | Imm: Corruption 1, poison 1 | M+2 A+1 R0 I0 P+1 | Soulstealer Longsword (Main, Melee 1, 2d10+2): 3 / 4 (M<1 slowed SE) / 5 (M<2 slowed & weakened SE) corruption dmg; target rapidly ages per hit until soulwight is destroyed. | Stolen Vitality (3 Malice, Maneuver, Ranged 5, 1 ally): Target regains 10 Stamina; can't reuse until after striking with Soulstealer Longsword. | Arise: First time reduced to 0 Stamina by non-fire/non-holy dmg (body intact), instead has 1 Stamina and falls prone.",
+          "minHeroes": 4
+        },
+        {
+          "id": "d14-1-soulwights-6",
+          "kind": "normal",
+          "name": "Soulwight (Group 6)",
+          "count": 2,
+          "stamina": 10,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Hexer · Undead (EV 3) | Size 1M, Speed 5, Stability 0, Free Strike 1 | Imm: Corruption 1, poison 1 | M+2 A+1 R0 I0 P+1 | Soulstealer Longsword (Main, Melee 1, 2d10+2): 3 / 4 (M<1 slowed SE) / 5 (M<2 slowed & weakened SE) corruption dmg; target rapidly ages per hit until soulwight is destroyed. | Stolen Vitality (3 Malice, Maneuver, Ranged 5, 1 ally): Target regains 10 Stamina; can't reuse until after striking with Soulstealer Longsword. | Arise: First time reduced to 0 Stamina by non-fire/non-holy dmg (body intact), instead has 1 Stamina and falls prone.",
+          "minHeroes": 5
+        },
+        {
+          "id": "d14-1-soulwights-6p",
+          "kind": "normal",
+          "name": "Soulwight (6+ Heroes)",
+          "count": 2,
+          "stamina": 10,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Hexer · Undead (EV 3) | Size 1M, Speed 5, Stability 0, Free Strike 1 | Imm: Corruption 1, poison 1 | M+2 A+1 R0 I0 P+1 | Soulstealer Longsword (Main, Melee 1, 2d10+2): 3 / 4 (M<1 slowed SE) / 5 (M<2 slowed & weakened SE) corruption dmg; target rapidly ages per hit until soulwight is destroyed. | Stolen Vitality (3 Malice, Maneuver, Ranged 5, 1 ally): Target regains 10 Stamina; can't reuse until after striking with Soulstealer Longsword. | Arise: First time reduced to 0 Stamina by non-fire/non-holy dmg (body intact), instead has 1 Stamina and falls prone.",
+          "minHeroes": 6
+        }
+      ]
+    },
+    {
+      "name": "Encounter D14.2 — Cup Room Raided",
+      "subtitle": "Delian Tomb · Level 3",
+      "notes": "Use if the Gilded Hand reached the Cup of Iulius first. Hazards: Braziers — touching a heavy iron brazier or starting a turn touching it deals 2 fire dmg. Stairs — creatures force moved down the stairs end movement prone. Tactics: Gorek plays 'King of the Hill' at the top of the stairs using Knockback and Brutal Impact to shove heroes back down; Boddorff stays well back buffing Gorek with Imbue with Might and throwing holy dmg/heals; Mara stays back using ranged and area abilities against clustered heroes. At encounter start, each rival picks a Rivalry target (mutual +1d3 on power rolls). Adjustments: 4 heroes: remove Boddorff Buckfeather from start; 3 heroes: remove Boddorff Buckfeather, reduce Gorek's Stamina to 80 and Mara's Stamina to 40. Ending: When only one member of the Gilded Hand remains, they surrender and reveal everything they know (including Queen Bargnot's location in the ruins of Castle Andreas). Award 1 Victory each.",
+      "maliceMoves": [
+        {
+          "name": "Work as One",
+          "cost": "3",
+          "effect": "Until end of round, each rival can impose a bane on a strike made against an adjacent rival as a free triggered action."
+        },
+        {
+          "name": "We Just Do It Better",
+          "cost": "3",
+          "effect": "Until end of round, whenever any rival makes a power roll against the target of their Rivalry trait, they roll a d3 and add it to the power roll."
+        },
+        {
+          "name": "Check Out Our Loot",
+          "cost": "5",
+          "effect": "One rival hurls a magic consumable (5×1 line within 1 or 3 cube within 10); each enemy makes an Agility test. Rival chooses pair (sonic + dazed, poison + weakened, or fire + frightened): ≤11 11 dmg + condition (save ends); 12–16 8 dmg + condition (EoT); 17+ 5 dmg."
+        },
+        {
+          "name": "Calling the Shots",
+          "cost": "7",
+          "effect": "Each rival regains 10 Stamina. Until end of round, whenever a rival uses an ability against an enemy, each other rival adjacent to that enemy can make a free strike against them."
+        },
+        {
+          "name": "Coordinated Takedown",
+          "cost": "10",
+          "effect": "Each rival moves up to their speed and uses a main action or maneuver that doesn't cost Malice."
+        }
+      ],
+      "groups": [
+        {
+          "id": "d14-2-boddorff",
+          "kind": "single",
+          "name": "Boddorff Buckfeather",
+          "role": "Level 2 Elite Support · Humanoid, Rival",
+          "stamina": 80,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [],
+          "maliceMoves": [
+            {
+              "name": "Imbue with Might",
+              "cost": "2",
+              "effect": "Maneuver, Magic, Ranged 10 (self and five allies): Each target gains an edge on their next strike."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 16 | Size 1M, Speed 5, Stability 1, Free Strike 5 | Imm/Weak: — | M+1 A0 R0 I+2 P0 | Thunder of Heavens (Signature, Main, Melee 1 or Ranged 10, 2 targets, 2d10+2): 7 / 10 / 13 holy dmg; Boddorff or 1 ally within distance regains Stamina equal to half damage dealt. | Nimblestep: Ignores difficult terrain and moves at full speed while sneaking. | Rivalry: At encounter start, chooses 1 creature in line of effect; both add +1d3 to power rolls against each other. | Stalwart Guardian: Strikes against any ally adjacent to Boddorff take a bane.",
+          "minHeroes": 5
+        },
+        {
+          "id": "d14-2-gorek",
+          "kind": "single",
+          "name": "Gorek",
+          "role": "Level 2 Elite Brute · Humanoid, Rival",
+          "stamina": 100,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [],
+          "maliceMoves": [
+            {
+              "name": "Brutal Impact (Slow)",
+              "cost": "2",
+              "effect": "When using Brutal Impact, each target who has M<1 is slowed (save ends)."
+            },
+            {
+              "name": "Let's Tussle",
+              "cost": "2",
+              "effect": "Main action, Melee 1 (1 creature, 2d10+2): 8 (M<0) / 13 (M<1) / 16 (M<2) dmg + grabbed (target must be Gorek's size or smaller; Gorek gains an edge on strikes against target while grabbed this way)."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 16 | Size 1M, Speed 5, Stability 3, Free Strike 5 | Imm/Weak: — | M+2 A+1 R0 I0 P0 | Brutal Impact (Signature, Main, Melee 1, 2 targets, 2d10+2): 7 (push 1) / 11 (push 2) / 14 (push 3) dmg (2 Malice: M<1 slowed SE). | Great Fortitude: Can't be made weakened. | Overwhelm: Once per turn, when Gorek force moves a creature/object or shifts adjacent to one, he can make a free strike against it. | Rivalry: At encounter start, chooses 1 creature in line of effect; both add +1d3 to power rolls against each other."
+        },
+        {
+          "id": "d14-2-mara",
+          "kind": "single",
+          "name": "Mara",
+          "role": "Level 2 Elite Controller · Humanoid, Rival",
+          "stamina": 60,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [
+            {
+              "name": "Jaws of the Void",
+              "trigger": "Mara takes damage.",
+              "effect": "Mara can teleport up to 2 squares. Each creature adjacent to the space she leaves takes 2 corruption damage."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "The Earth Devours",
+              "cost": "3",
+              "effect": "Main action, Area, Green, Magic, Ranged (3 cube within 10, each enemy, 2d10+2): 3 / 5 (restrained EoT) / 8 (restrained save ends) dmg. Area is difficult terrain for enemies until end of encounter; enemies in area have acid weakness 2."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 16 | Size 1M, Speed 5, Stability 1, Free Strike 5 | Imm/Weak: — | M0 A0 R+2 I+1 P0 | The Writhing Green (Signature, Main, Ranged 10, 2 targets, 2d10+2): 7 (slide 1) / 10 (slide 2) / 13 (slide 3) dmg. | Determination (Maneuver, Self): Ends frightened, slowed, or weakened on herself. | Rivalry: At encounter start, chooses 1 creature in line of effect; both add +1d3 to power rolls against each other."
+        }
+      ]
+    }
+  ]
+}

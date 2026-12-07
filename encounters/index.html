@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Encounter Ledger — Draw Steel Director Tool</title>
+  <meta name="description" content="Local-only Director tool to set up your adventuring party and run Draw Steel RPG encounters with alternating initiative, Malice, Minion squads, Captains, Solos, Villain Actions, and Reinforcements.">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try {
+      var t = localStorage.getItem("draw-steel-encounter-theme");
+      if (t === "dark" || t === "light") document.documentElement.classList.add("theme-" + t);
+    } catch (e) {}
+  </script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Encounter navigation and presets">
+      <header class="brand">
+        <div class="brand-top">
+          <p class="brand-eyebrow">Draw Steel Director Tool</p>
+          <button type="button" id="btn-theme-toggle" class="theme-toggle-btn" title="Switch light / dark theme" aria-label="Switch light / dark theme">◐ Theme</button>
+        </div>
+        <h1 class="brand-title">Encounter Ledger</h1>
+      </header>
+
+      <div class="rail-primary-actions">
+        <button type="button" id="btn-new-encounter" class="btn btn-primary btn-block">
+          + New Encounter
+        </button>
+        <button type="button" id="btn-open-party" class="btn btn-block party-nav-btn">
+          <span>Party Roster</span>
+          <span id="party-count-badge" class="count-pill">0</span>
+        </button>
+      </div>
+
+      <div class="rail-running-wrap" id="running-encounters-section" hidden>
+        <div class="rail-section-header">
+          <h2 class="rail-label rail-label-running">Running Encounters</h2>
+          <span id="running-encounter-count" class="rail-label">0</span>
+        </div>
+        <ul id="running-encounter-list" class="encounter-list encounter-list-compact" role="listbox" aria-label="Running encounters"></ul>
+      </div>
+
+      <div class="rail-roster-wrap">
+        <div class="rail-section-header">
+          <h2 class="rail-label">Saved Encounters</h2>
+          <span id="encounter-count" class="rail-label">0</span>
+        </div>
+        <div id="encounter-list" class="encounter-list" aria-label="Saved encounters"></div>
+      </div>
+
+      <details class="presets-box" id="presets-disclosure" open>
+        <summary>Presets <span id="preset-pack-count" class="preset-count"></span></summary>
+        <div id="preset-list" class="preset-list"></div>
+        <input type="file" id="preset-file-input" accept="application/json,.json" multiple hidden>
+      </details>
+
+      <footer class="rail-footer">
+        <button type="button" id="btn-export-json" class="btn btn-sm" title="Export party and all saved encounters as JSON">Export</button>
+        <button type="button" id="btn-import-json" class="btn btn-sm" title="Import party and encounters from JSON">Import</button>
+        <input type="file" id="import-file-input" accept="application/json,.json" hidden>
+      </footer>
+    </aside>
+
+    <main id="workspace" class="workspace" aria-live="polite"></main>
+  </div>
+
+  <!-- Enemy Detail & Combat Action Modal -->
+  <dialog id="enemy-dialog" class="ledger-dialog ledger-dialog-wide" aria-labelledby="enemy-dialog-title">
+    <div id="enemy-dialog-content"></div>
+  </dialog>
+
+  <!-- PC Quick Reference Modal -->
+  <dialog id="pc-dialog" class="ledger-dialog" aria-labelledby="pc-dialog-title">
+    <div id="pc-dialog-content"></div>
+  </dialog>
+
+  <!-- Variable Malice Spend Modal -->
+  <dialog id="malice-dialog" class="ledger-dialog ledger-dialog-sm" aria-labelledby="malice-dialog-title">
+    <div id="malice-dialog-content"></div>
+  </dialog>
+
+  <!-- Merge Encounters Modal -->
+  <dialog id="merge-dialog" class="ledger-dialog" aria-labelledby="merge-dialog-title">
+    <div id="merge-dialog-content"></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

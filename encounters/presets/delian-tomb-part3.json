@@ -1,0 +1,1382 @@
+{
+  "title": "Delian Tomb — Part 3: The Jagged Edge",
+  "presets": [
+    {
+      "name": "Burning Square",
+      "subtitle": "Part 3 · Attack on Broadhurst",
+      "notes": "Jagged Edge invaders and spreading fires in Broadhurst's village square.\n• Buildings on Fire: Blacksmith, butcher, and cobbler start burning. Each round on the snipers' turn, 4 snipers target one building to ignite it (requires ≥4 snipers remaining). Adjacent to the well: free maneuver to pull up a bucket of water; maneuver to hurl up to 10 sq to douse a burning building. End of each round: roll 1d6 + rounds burning (including current) per burning building; 6+ collapses it. Collapse: creatures within 2 sq make an Agility test (≤11: 7 fire; 12–16: 5 fire; 17+: 3 fire); collapsed footprint becomes difficult terrain dealing 1 fire damage on first entry per turn or start of turn.\n• Well: Center of town, 4 squares deep, <1 square of water.\n• Tactics: Underbosses, spinecleavers, and warriors surround heroes, block access to the well/buildings, focus fire on bucket-carriers, and spend Malice on Tiny Stabs. Four snipers ignite buildings; remaining snipers target furthest foes. Cursespitters weaken frontliners with Eye of Surlach.\n• Adjustments (base 5 heroes): 6 heroes: +2 goblin warriors. 4 heroes: -2 goblin warriors. 3 heroes: -2 goblin warriors and -1 group of goblin underboss + 4 spinecleavers.\n• Ending & Victory: Goblins flee when outnumbered 2:1. Heroes earn 1 Victory each if ≤2 buildings collapsed.",
+      "maliceMoves": [
+        {
+          "name": "Goblin Mode",
+          "cost": "3",
+          "effect": "Start of any goblin's turn: Each goblin in the encounter gains a +2 bonus to speed until the end of the round."
+        },
+        {
+          "name": "Tiny Stabs",
+          "cost": "5",
+          "effect": "Start of any goblin's turn: Each enemy in the encounter takes 1 damage for each goblin adjacent to them."
+        },
+        {
+          "name": "Swamp Stink",
+          "cost": "7",
+          "effect": "Start of any goblin's turn: Green mist covers the map until end of round (can't be dispersed by wind). All areas are difficult terrain for non-goblins, and each non-goblin makes a Might test — ≤11: 5 poison damage & weakened until mist disappears; 12–16: weakened until mist disappears; 17+: no effect."
+        }
+      ],
+      "groups": [
+        {
+          "id": "bs-warriors-1",
+          "kind": "normal",
+          "name": "Goblin Warrior (Group 1)",
+          "count": 2,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Harrier (Goblin, Humanoid) · EV 3. Size 1S, Speed 6 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -1. Signature — Spear Charge (2d10+2, Main, Charge, Melee 1, 1 target): 3/4/5 damage. Malice — Bury the Point (2 Malice, Main, 2d10+2, Melee 1, 1 creature): 5 dmg (M<0 bleeding, save ends) / 6 dmg (M<1 bleeding, save ends) / 7 dmg (M<3 bleeding, save ends). Trait — Crafty: Doesn't provoke opportunity attacks by moving."
+        },
+        {
+          "id": "bs-warriors-2",
+          "kind": "normal",
+          "name": "Goblin Warrior (Group 2)",
+          "count": 2,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Harrier (Goblin, Humanoid) · EV 3. Size 1S, Speed 6 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -1. Signature — Spear Charge (2d10+2, Main, Charge, Melee 1, 1 target): 3/4/5 damage. Malice — Bury the Point (2 Malice, Main, 2d10+2, Melee 1, 1 creature): 5 dmg (M<0 bleeding, save ends) / 6 dmg (M<1 bleeding, save ends) / 7 dmg (M<3 bleeding, save ends). Trait — Crafty: Doesn't provoke opportunity attacks by moving.",
+          "minHeroes": 5
+        },
+        {
+          "id": "bs-spinecleavers-1",
+          "kind": "minion",
+          "name": "Goblin Spinecleaver (Group 3)",
+          "count": 4,
+          "perMinionStamina": 5,
+          "withCaptain": "+1 damage bonus to strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Brute (Goblin, Humanoid) · EV 3/4. Size 1S, Speed 5 (Climb), Stability 0, Free Strike 2, Imm/Weak —. Stats: M +2, A 0, R 0, I 0, P -1. Signature — Axe (2d10+2, Main, Melee 1, 1 target/minion): 2 dmg + push 1 / 4 dmg + push 3 / 5 dmg + push 4. Trait — Crafty: Doesn't provoke opportunity attacks by moving."
+        },
+        {
+          "id": "bs-underboss-1",
+          "kind": "single",
+          "name": "Goblin Underboss (Group 3 Captain)",
+          "role": "Level 1 Horde Support · Goblin, Humanoid",
+          "stamina": 15,
+          "isSolo": false,
+          "isCaptain": true,
+          "attachedToGroupId": "bs-spinecleavers-1",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [],
+          "maliceMoves": [
+            {
+              "name": "Get Reckless! (No Downside)",
+              "cost": "2",
+              "effect": "When using Get Reckless! (Maneuver, 5 burst: allies gain edge on strikes until start of underboss's next turn), strikes made against those targets no longer gain an edge."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 3. Size 1S, Speed 5 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -1, A +2, R 0, I 0, P +1. Signature — Swordplay (2d10+2, Main, Melee 1, 1 target): 3/4/5 damage; one ally adjacent to target can make a free strike against them. Maneuver — Get Reckless! (5 burst, each ally): Until start of underboss's next turn, targets gain edge on strikes and strikes against them gain edge (2 Malice: strikes against targets no longer gain edge). Trait — Crafty: Doesn't provoke opportunity attacks by moving."
+        },
+        {
+          "id": "bs-spinecleavers-2",
+          "kind": "minion",
+          "name": "Goblin Spinecleaver (Group 4)",
+          "count": 4,
+          "perMinionStamina": 5,
+          "withCaptain": "+1 damage bonus to strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Brute (Goblin, Humanoid) · EV 3/4. Size 1S, Speed 5 (Climb), Stability 0, Free Strike 2, Imm/Weak —. Stats: M +2, A 0, R 0, I 0, P -1. Signature — Axe (2d10+2, Main, Melee 1, 1 target/minion): 2 dmg + push 1 / 4 dmg + push 3 / 5 dmg + push 4. Trait — Crafty: Doesn't provoke opportunity attacks by moving.",
+          "minHeroes": 4
+        },
+        {
+          "id": "bs-underboss-2",
+          "kind": "single",
+          "name": "Goblin Underboss (Group 4 Captain)",
+          "role": "Level 1 Horde Support · Goblin, Humanoid",
+          "stamina": 15,
+          "isSolo": false,
+          "isCaptain": true,
+          "attachedToGroupId": "bs-spinecleavers-2",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [],
+          "maliceMoves": [
+            {
+              "name": "Get Reckless! (No Downside)",
+              "cost": "2",
+              "effect": "When using Get Reckless! (Maneuver, 5 burst: allies gain edge on strikes until start of underboss's next turn), strikes made against those targets no longer gain an edge."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 3. Size 1S, Speed 5 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -1, A +2, R 0, I 0, P +1. Signature — Swordplay (2d10+2, Main, Melee 1, 1 target): 3/4/5 damage; one ally adjacent to target can make a free strike against them. Maneuver — Get Reckless! (5 burst, each ally): Until start of underboss's next turn, targets gain edge on strikes and strikes against them gain edge (2 Malice: strikes against targets no longer gain edge). Trait — Crafty: Doesn't provoke opportunity attacks by moving.",
+          "minHeroes": 4
+        },
+        {
+          "id": "bs-snipers",
+          "kind": "minion",
+          "name": "Goblin Sniper (Group 5)",
+          "count": 8,
+          "perMinionStamina": 3,
+          "withCaptain": "+5 bonus to ranged distance",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Artillery (Goblin, Humanoid) · EV 3/4. Size 1S, Speed 5 (Climb), Stability 0, Free Strike 2, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -1. Signature — Bow (2d10+2, Main, Ranged 10, 1 target/minion): 2/4/5 damage; gains an edge if the sniper doesn't use a move action this turn. Trait — Crafty: Doesn't provoke opportunity attacks by moving."
+        },
+        {
+          "id": "bs-cursespitters",
+          "kind": "normal",
+          "name": "Goblin Cursespitter (Group 6)",
+          "count": 2,
+          "stamina": 10,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Hexer (Goblin, Humanoid) · EV 3. Size 1S, Speed 5 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +1, R 0, I +2, P 0. Signature — Eye of Surlach (2d10+2, Main, Magic, Ranged 15, 1 creature): 3 corruption (I<0 weakened, save ends) / 4 corruption (I<1 weakened, save ends) / 5 corruption (I<2 weakened, save ends). Malice — Dizzying Hex (1 Malice, Maneuver, 2d10+2, Magic, Ranged 10, 1 creature): I<0 prone / I<1 prone & can't stand (EoT) / prone & I<2 can't stand (save ends). Trait — Crafty: Doesn't provoke opportunity attacks by moving."
+        },
+        {
+          "id": "bs-warriors-6p",
+          "kind": "normal",
+          "name": "Goblin Warrior (6+ Heroes)",
+          "count": 2,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Harrier (Goblin, Humanoid) · EV 3. Size 1S, Speed 6 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -1. Signature — Spear Charge (2d10+2, Main, Charge, Melee 1, 1 target): 3/4/5 damage. Malice — Bury the Point (2 Malice, Main, 2d10+2, Melee 1, 1 creature): 5 dmg (M<0 bleeding, save ends) / 6 dmg (M<1 bleeding, save ends) / 7 dmg (M<3 bleeding, save ends). Trait — Crafty: Doesn't provoke opportunity attacks by moving.",
+          "minHeroes": 6
+        }
+      ]
+    },
+    {
+      "name": "The Cavalry",
+      "subtitle": "Part 3 · Attack on Broadhurst",
+      "notes": "Free 8 villagers captured by worg-riding goblins raiding Broadhurst.\n• Mounted Pairs: Each of Groups 1–8 consists of 1 goblin rider + 1 worg mount acting together on one turn (listed separately below to track individual Stamina).\n• Freeing the Captives: Each rider carries 1 restrained Civilian (Humanoid or Animal; Size 1M, Speed 5, Stamina 8, Stability 0, Free Strike 1, Imm/Weak —, all stats 0; shares the goblin/worg's space). Riders with captives try to exit the south edge of the map; losing their captive makes them turn and fight. An adjacent hero can use a maneuver to pull a captive into an unoccupied adjacent square and end restrained; forced movement also frees them. Freed captives act at the end of the round, moving toward the nearest safe map edge to escape. Goblins prioritize heroes over freed captives (though captives can be caught in crossfire).\n• Well: Center of town, 4 squares deep, <1 square of water.\n• Tactics: Assassins and warriors skirmish in and out of melee with worgs; stinkers circle the edge to keep heroes away from remaining captives.\n• Adjustments (base 5 heroes): 6 heroes: +1 goblin warrior on 1 worg with 1 civilian. 4 heroes: -1 goblin warrior, -1 worg, -1 civilian. 3 heroes: -2 goblin warriors, -2 worgs, -2 civilians.\n• Ending & Victory: Goblins/worgs without captives flee when outnumbered 2:1. Save ≥half the civilians: 1 Victory each. Save every civilian: 2 Victories each.",
+      "maliceMoves": [
+        {
+          "name": "Goblin Mode",
+          "cost": "3",
+          "effect": "Start of any goblin's turn: Each goblin in the encounter gains a +2 bonus to speed until the end of the round."
+        },
+        {
+          "name": "Tiny Stabs",
+          "cost": "5",
+          "effect": "Start of any goblin's turn: Each enemy in the encounter takes 1 damage for each goblin adjacent to them."
+        },
+        {
+          "name": "Swamp Stink",
+          "cost": "7",
+          "effect": "Start of any goblin's turn: Green mist covers the map until end of round (can't be dispersed by wind). All areas are difficult terrain for non-goblins, and each non-goblin makes a Might test — ≤11: 5 poison damage & weakened until mist disappears; 12–16: weakened until mist disappears; 17+: no effect."
+        }
+      ],
+      "groups": [
+        {
+          "id": "cav-assassin-1",
+          "kind": "normal",
+          "name": "Goblin Assassin (Group 1 · Rider)",
+          "count": 1,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 1 turn with Worg mount; carries 1 restrained civilian captive. Level 1 Horde Ambusher (Goblin, Humanoid) · EV 3. Size 1S, Speed 6 (Climb), Stability 0, Free Strike 2, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -2. Signature — Sword Stab (2d10+2, Main, Melee 1, 1 target): 4/6/7 damage (+2 damage if edge or double edge). Malice — Shadow Chains (3 Malice, Main, 2d10+2, Magic, Ranged 10, 3 creatures): 2 corruption (A<0 restrained, save ends) / 4 corruption (A<1 restrained, save ends) / 5 corruption (A<2 restrained, save ends). Traits — Crafty (no opportunity attacks from moving); Slip Away (can attempt to hide even while observed)."
+        },
+        {
+          "id": "cav-worg-1",
+          "kind": "normal",
+          "name": "Worg (Group 1 · Mount)",
+          "count": 1,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 1 turn with Goblin Assassin rider. Level 1 Horde Mount (Animal, Goblin) · EV 3. Size 1L, Speed 5, Stability 1, Free Strike 1, Imm/Weak —. Stats: M +1, A +2, R -1, I 0, P -1. Signature — Bite (2d10+2, Main, Charge, Melee 1, 1 target): 3/4/5 damage. Maneuver — Sprint (Self): Moves up to speed (5). Traits — Mounted Charger (if worg mount charges, rider gains edge on melee strikes until end of rider's turn); Shared Crafty (gains Crafty if rider has Crafty)."
+        },
+        {
+          "id": "cav-assassin-2",
+          "kind": "normal",
+          "name": "Goblin Assassin (Group 2 · Rider)",
+          "count": 1,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 2 turn with Worg mount; carries 1 restrained civilian captive. Level 1 Horde Ambusher (Goblin, Humanoid) · EV 3. Size 1S, Speed 6 (Climb), Stability 0, Free Strike 2, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -2. Signature — Sword Stab (2d10+2, Main, Melee 1, 1 target): 4/6/7 damage (+2 damage if edge or double edge). Malice — Shadow Chains (3 Malice, Main, 2d10+2, Magic, Ranged 10, 3 creatures): 2 corruption (A<0 restrained, save ends) / 4 corruption (A<1 restrained, save ends) / 5 corruption (A<2 restrained, save ends). Traits — Crafty (no opportunity attacks from moving); Slip Away (can attempt to hide even while observed)."
+        },
+        {
+          "id": "cav-worg-2",
+          "kind": "normal",
+          "name": "Worg (Group 2 · Mount)",
+          "count": 1,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 2 turn with Goblin Assassin rider. Level 1 Horde Mount (Animal, Goblin) · EV 3. Size 1L, Speed 5, Stability 1, Free Strike 1, Imm/Weak —. Stats: M +1, A +2, R -1, I 0, P -1. Signature — Bite (2d10+2, Main, Charge, Melee 1, 1 target): 3/4/5 damage. Maneuver — Sprint (Self): Moves up to speed (5). Traits — Mounted Charger (if worg mount charges, rider gains edge on melee strikes until end of rider's turn); Shared Crafty (gains Crafty if rider has Crafty)."
+        },
+        {
+          "id": "cav-stinker-3",
+          "kind": "normal",
+          "name": "Goblin Stinker (Group 3 · Rider)",
+          "count": 1,
+          "stamina": 10,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 3 turn with Worg mount; carries 1 restrained civilian captive. Level 1 Horde Controller (Goblin, Humanoid) · EV 3. Size 1S, Speed 5 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +1, R 0, I 0, P +2. Signature — Toxic Winds (2d10+2, Main, Area, Magic, 3 cube within 15, each enemy): 1 poison + slide 1 / 2 poison + slide 2 / 3 poison + slide 3 (1+ Malice: +1 square forced movement to one target per Malice spent). Maneuver — Swamp Gas (Area, Magic, 3 cube within 10): green haze until start of next turn or 0 Stamina (can't be dispersed by wind); difficult terrain for non-goblins, 2 poison damage per square moved. Trait — Crafty: Doesn't provoke opportunity attacks by moving."
+        },
+        {
+          "id": "cav-worg-3",
+          "kind": "normal",
+          "name": "Worg (Group 3 · Mount)",
+          "count": 1,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 3 turn with Goblin Stinker rider. Level 1 Horde Mount (Animal, Goblin) · EV 3. Size 1L, Speed 5, Stability 1, Free Strike 1, Imm/Weak —. Stats: M +1, A +2, R -1, I 0, P -1. Signature — Bite (2d10+2, Main, Charge, Melee 1, 1 target): 3/4/5 damage. Maneuver — Sprint (Self): Moves up to speed (5). Traits — Mounted Charger (if worg mount charges, rider gains edge on melee strikes until end of rider's turn); Shared Crafty (gains Crafty if rider has Crafty)."
+        },
+        {
+          "id": "cav-stinker-4",
+          "kind": "normal",
+          "name": "Goblin Stinker (Group 4 · Rider)",
+          "count": 1,
+          "stamina": 10,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 4 turn with Worg mount; carries 1 restrained civilian captive. Level 1 Horde Controller (Goblin, Humanoid) · EV 3. Size 1S, Speed 5 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +1, R 0, I 0, P +2. Signature — Toxic Winds (2d10+2, Main, Area, Magic, 3 cube within 15, each enemy): 1 poison + slide 1 / 2 poison + slide 2 / 3 poison + slide 3 (1+ Malice: +1 square forced movement to one target per Malice spent). Maneuver — Swamp Gas (Area, Magic, 3 cube within 10): green haze until start of next turn or 0 Stamina (can't be dispersed by wind); difficult terrain for non-goblins, 2 poison damage per square moved. Trait — Crafty: Doesn't provoke opportunity attacks by moving."
+        },
+        {
+          "id": "cav-worg-4",
+          "kind": "normal",
+          "name": "Worg (Group 4 · Mount)",
+          "count": 1,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 4 turn with Goblin Stinker rider. Level 1 Horde Mount (Animal, Goblin) · EV 3. Size 1L, Speed 5, Stability 1, Free Strike 1, Imm/Weak —. Stats: M +1, A +2, R -1, I 0, P -1. Signature — Bite (2d10+2, Main, Charge, Melee 1, 1 target): 3/4/5 damage. Maneuver — Sprint (Self): Moves up to speed (5). Traits — Mounted Charger (if worg mount charges, rider gains edge on melee strikes until end of rider's turn); Shared Crafty (gains Crafty if rider has Crafty)."
+        },
+        {
+          "id": "cav-warrior-5",
+          "kind": "normal",
+          "name": "Goblin Warrior (Group 5 · Rider)",
+          "count": 1,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 5 turn with Worg mount; carries 1 restrained civilian captive. Level 1 Horde Harrier (Goblin, Humanoid) · EV 3. Size 1S, Speed 6 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -1. Signature — Spear Charge (2d10+2, Main, Charge, Melee 1, 1 target): 3/4/5 damage. Malice — Bury the Point (2 Malice, Main, 2d10+2, Melee 1, 1 creature): 5 dmg (M<0 bleeding, save ends) / 6 dmg (M<1 bleeding, save ends) / 7 dmg (M<3 bleeding, save ends). Trait — Crafty: Doesn't provoke opportunity attacks by moving."
+        },
+        {
+          "id": "cav-worg-5",
+          "kind": "normal",
+          "name": "Worg (Group 5 · Mount)",
+          "count": 1,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 5 turn with Goblin Warrior rider. Level 1 Horde Mount (Animal, Goblin) · EV 3. Size 1L, Speed 5, Stability 1, Free Strike 1, Imm/Weak —. Stats: M +1, A +2, R -1, I 0, P -1. Signature — Bite (2d10+2, Main, Charge, Melee 1, 1 target): 3/4/5 damage. Maneuver — Sprint (Self): Moves up to speed (5). Traits — Mounted Charger (if worg mount charges, rider gains edge on melee strikes until end of rider's turn); Shared Crafty (gains Crafty if rider has Crafty)."
+        },
+        {
+          "id": "cav-warrior-6",
+          "kind": "normal",
+          "name": "Goblin Warrior (Group 6 · Rider)",
+          "count": 1,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 6 turn with Worg mount; carries 1 restrained civilian captive. Level 1 Horde Harrier (Goblin, Humanoid) · EV 3. Size 1S, Speed 6 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -1. Signature — Spear Charge (2d10+2, Main, Charge, Melee 1, 1 target): 3/4/5 damage. Malice — Bury the Point (2 Malice, Main, 2d10+2, Melee 1, 1 creature): 5 dmg (M<0 bleeding, save ends) / 6 dmg (M<1 bleeding, save ends) / 7 dmg (M<3 bleeding, save ends). Trait — Crafty: Doesn't provoke opportunity attacks by moving."
+        },
+        {
+          "id": "cav-worg-6",
+          "kind": "normal",
+          "name": "Worg (Group 6 · Mount)",
+          "count": 1,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 6 turn with Goblin Warrior rider. Level 1 Horde Mount (Animal, Goblin) · EV 3. Size 1L, Speed 5, Stability 1, Free Strike 1, Imm/Weak —. Stats: M +1, A +2, R -1, I 0, P -1. Signature — Bite (2d10+2, Main, Charge, Melee 1, 1 target): 3/4/5 damage. Maneuver — Sprint (Self): Moves up to speed (5). Traits — Mounted Charger (if worg mount charges, rider gains edge on melee strikes until end of rider's turn); Shared Crafty (gains Crafty if rider has Crafty)."
+        },
+        {
+          "id": "cav-warrior-7",
+          "kind": "normal",
+          "name": "Goblin Warrior (Group 7 · Rider)",
+          "count": 1,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 7 turn with Worg mount; carries 1 restrained civilian captive. Level 1 Horde Harrier (Goblin, Humanoid) · EV 3. Size 1S, Speed 6 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -1. Signature — Spear Charge (2d10+2, Main, Charge, Melee 1, 1 target): 3/4/5 damage. Malice — Bury the Point (2 Malice, Main, 2d10+2, Melee 1, 1 creature): 5 dmg (M<0 bleeding, save ends) / 6 dmg (M<1 bleeding, save ends) / 7 dmg (M<3 bleeding, save ends). Trait — Crafty: Doesn't provoke opportunity attacks by moving.",
+          "minHeroes": 4
+        },
+        {
+          "id": "cav-worg-7",
+          "kind": "normal",
+          "name": "Worg (Group 7 · Mount)",
+          "count": 1,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 7 turn with Goblin Warrior rider. Level 1 Horde Mount (Animal, Goblin) · EV 3. Size 1L, Speed 5, Stability 1, Free Strike 1, Imm/Weak —. Stats: M +1, A +2, R -1, I 0, P -1. Signature — Bite (2d10+2, Main, Charge, Melee 1, 1 target): 3/4/5 damage. Maneuver — Sprint (Self): Moves up to speed (5). Traits — Mounted Charger (if worg mount charges, rider gains edge on melee strikes until end of rider's turn); Shared Crafty (gains Crafty if rider has Crafty).",
+          "minHeroes": 4
+        },
+        {
+          "id": "cav-warrior-8",
+          "kind": "normal",
+          "name": "Goblin Warrior (Group 8 · Rider)",
+          "count": 1,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 8 turn with Worg mount; carries 1 restrained civilian captive. Level 1 Horde Harrier (Goblin, Humanoid) · EV 3. Size 1S, Speed 6 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -1. Signature — Spear Charge (2d10+2, Main, Charge, Melee 1, 1 target): 3/4/5 damage. Malice — Bury the Point (2 Malice, Main, 2d10+2, Melee 1, 1 creature): 5 dmg (M<0 bleeding, save ends) / 6 dmg (M<1 bleeding, save ends) / 7 dmg (M<3 bleeding, save ends). Trait — Crafty: Doesn't provoke opportunity attacks by moving.",
+          "minHeroes": 5
+        },
+        {
+          "id": "cav-worg-8",
+          "kind": "normal",
+          "name": "Worg (Group 8 · Mount)",
+          "count": 1,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 8 turn with Goblin Warrior rider. Level 1 Horde Mount (Animal, Goblin) · EV 3. Size 1L, Speed 5, Stability 1, Free Strike 1, Imm/Weak —. Stats: M +1, A +2, R -1, I 0, P -1. Signature — Bite (2d10+2, Main, Charge, Melee 1, 1 target): 3/4/5 damage. Maneuver — Sprint (Self): Moves up to speed (5). Traits — Mounted Charger (if worg mount charges, rider gains edge on melee strikes until end of rider's turn); Shared Crafty (gains Crafty if rider has Crafty).",
+          "minHeroes": 5
+        },
+        {
+          "id": "cav-warrior-6p",
+          "kind": "normal",
+          "name": "Goblin Warrior (6+ Heroes · Rider)",
+          "count": 1,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 5 turn with Worg mount; carries 1 restrained civilian captive. Level 1 Horde Harrier (Goblin, Humanoid) · EV 3. Size 1S, Speed 6 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -1. Signature — Spear Charge (2d10+2, Main, Charge, Melee 1, 1 target): 3/4/5 damage. Malice — Bury the Point (2 Malice, Main, 2d10+2, Melee 1, 1 creature): 5 dmg (M<0 bleeding, save ends) / 6 dmg (M<1 bleeding, save ends) / 7 dmg (M<3 bleeding, save ends). Trait — Crafty: Doesn't provoke opportunity attacks by moving.",
+          "minHeroes": 6
+        },
+        {
+          "id": "cav-worg-6p",
+          "kind": "normal",
+          "name": "Worg (6+ Heroes · Mount)",
+          "count": 1,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 5 turn with Goblin Warrior rider. Level 1 Horde Mount (Animal, Goblin) · EV 3. Size 1L, Speed 5, Stability 1, Free Strike 1, Imm/Weak —. Stats: M +1, A +2, R -1, I 0, P -1. Signature — Bite (2d10+2, Main, Charge, Melee 1, 1 target): 3/4/5 damage. Maneuver — Sprint (Self): Moves up to speed (5). Traits — Mounted Charger (if worg mount charges, rider gains edge on melee strikes until end of rider's turn); Shared Crafty (gains Crafty if rider has Crafty).",
+          "minHeroes": 6
+        }
+      ]
+    },
+    {
+      "name": "Hail to the Queen",
+      "subtitle": "Part 3 · Attack on Broadhurst",
+      "notes": "Battle Queen Bargnot and her giant war spiders in Broadhurst's village square.\n• Well: Center of town, 4 squares deep, <1 square of water.\n• Tactics: Queen Bargnot uses Handaxe so the war spiders get free strikes; she and snipers stay atop spiders for high-ground edge. Bargnot stays adjacent to an ally for Meat Shield and spends 1 Malice every turn on Get in Here!. Goblin runners leap off the spiders' backs using Ride Launcher (6-sq jump, no test/fall dmg, edge on first melee strike) and spread out. War spiders Web clusters of heroes and Trample (5 Malice) when able.\n• Adjustments (base 5 heroes): 6 heroes: +1 group of 8 goblin runners (unmounted). 4 heroes: -1 group of 8 goblin snipers. 3 heroes: -1 group of 8 goblin snipers and -1 group of 8 goblin runners.\n• Ending & Victory: Goblins flee once Queen Bargnot and one war spider are reduced to 0 Stamina. Heroes earn 2 Victories each.",
+      "maliceMoves": [
+        {
+          "name": "Goblin Mode",
+          "cost": "3",
+          "effect": "Start of any goblin's turn: Each goblin in the encounter gains a +2 bonus to speed until the end of the round."
+        },
+        {
+          "name": "Tiny Stabs",
+          "cost": "5",
+          "effect": "Start of any goblin's turn: Each enemy in the encounter takes 1 damage for each goblin adjacent to them."
+        },
+        {
+          "name": "Swamp Stink",
+          "cost": "7",
+          "effect": "Start of any goblin's turn: Green mist covers the map until end of round (can't be dispersed by wind). All areas are difficult terrain for non-goblins, and each non-goblin makes a Might test — ≤11: 5 poison damage & weakened until mist disappears; 12–16: weakened until mist disappears; 17+: no effect."
+        }
+      ],
+      "groups": [
+        {
+          "id": "hq-bargnot",
+          "kind": "single",
+          "name": "Queen Bargnot (Goblin Monarch · Group 1 Rider)",
+          "role": "Level 1 Leader · Goblin, Humanoid",
+          "stamina": 86,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [
+            {
+              "name": "Meat Shield",
+              "trigger": "A creature targets the monarch with a strike.",
+              "effect": "Melee 1, one ally: The ally is the target of the triggering strike instead."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "Get in Here!",
+              "cost": "1",
+              "effect": "Maneuver (Ranged 20): Two goblin runners appear in unoccupied spaces within distance."
+            }
+          ],
+          "villainActions": [
+            {
+              "order": 1,
+              "name": "What Are You Waiting For?",
+              "effect": "Area 10 burst (each ally in area): Each target can move up to their speed or make a free strike."
+            },
+            {
+              "order": 2,
+              "name": "Focus Fire",
+              "effect": "Ranged 10 (one enemy or object): Each ally within 10 squares of the target can move up to their speed toward the target."
+            },
+            {
+              "order": 3,
+              "name": "Kill",
+              "effect": "Special: Each enemy in the encounter takes 2 damage for each goblin adjacent to them."
+            }
+          ],
+          "notes": "EV 12. Size 1S, Speed 6 (Climb), Stability 1, Free Strike 4, Imm/Weak —. Stats: M 0, A +3, R +1, I 0, P +3. Signature — Handaxe (2d10+3, Main, Melee 1 or Ranged 5, 2 targets): 7/10/13 damage; one ally within 10 squares can make a free strike. Traits — Crafty (no opportunity attacks from moving); End Effect (at end of each turn, can take 5 unpreventable damage to end one save-ends effect).",
+          "endEffectDamage": 5
+        },
+        {
+          "id": "hq-spider-1",
+          "kind": "single",
+          "name": "War Spider (Group 2 · Mount)",
+          "role": "Level 1 Elite Mount · Animal, Goblin",
+          "stamina": 60,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [
+            {
+              "name": "Skitter",
+              "trigger": "The spider or any ally riding the spider takes damage.",
+              "effect": "The damage is halved, and the spider shifts up to 2 squares after the triggering effect resolves."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "Bite (Venomous)",
+              "cost": "2",
+              "effect": "For any tier outcome of Bite, if the target has M<3 they are weakened (save ends)."
+            },
+            {
+              "name": "Trample",
+              "cost": "5",
+              "effect": "Main action (Self): Shift up to speed (7) and use Leg Blade (2d10+2; 6/9/12 damage) against each creature who moves adjacent during the shift (one power roll against all targets)."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 12. Size 3, Speed 7 (Climb), Stability 2, Free Strike 4, Imm/Weak —. Stats: M +2, A +1, R -4, I 0, P -3. Signature — Bite (2d10+2, Main, Melee 1, 1 creature): 7/11/14 poison damage (T3: M<2 weakened, save ends; 2 Malice: M<3 weakened, save ends on any tier). Main — Leg Blade (2d10+2, Melee 1, 2 targets): 6/9/12 damage. Maneuver — Web (3 cube within 1, each creature): A<0/1/2 restrained (save ends); area is difficult terrain for enemies. Traits — Ride Launcher (ally leaping off back jumps up to 6 sq with no test or fall dmg & gains edge on first melee strike that turn); Wide Back (two size 1 allies can share a space while riding)."
+        },
+        {
+          "id": "hq-spider-2",
+          "kind": "single",
+          "name": "War Spider (Group 3 · Mount)",
+          "role": "Level 1 Elite Mount · Animal, Goblin",
+          "stamina": 60,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [
+            {
+              "name": "Skitter",
+              "trigger": "The spider or any ally riding the spider takes damage.",
+              "effect": "The damage is halved, and the spider shifts up to 2 squares after the triggering effect resolves."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "Bite (Venomous)",
+              "cost": "2",
+              "effect": "For any tier outcome of Bite, if the target has M<3 they are weakened (save ends)."
+            },
+            {
+              "name": "Trample",
+              "cost": "5",
+              "effect": "Main action (Self): Shift up to speed (7) and use Leg Blade (2d10+2; 6/9/12 damage) against each creature who moves adjacent during the shift (one power roll against all targets)."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 12. Size 3, Speed 7 (Climb), Stability 2, Free Strike 4, Imm/Weak —. Stats: M +2, A +1, R -4, I 0, P -3. Signature — Bite (2d10+2, Main, Melee 1, 1 creature): 7/11/14 poison damage (T3: M<2 weakened, save ends; 2 Malice: M<3 weakened, save ends on any tier). Main — Leg Blade (2d10+2, Melee 1, 2 targets): 6/9/12 damage. Maneuver — Web (3 cube within 1, each creature): A<0/1/2 restrained (save ends); area is difficult terrain for enemies. Traits — Ride Launcher (ally leaping off back jumps up to 6 sq with no test or fall dmg & gains edge on first melee strike that turn); Wide Back (two size 1 allies can share a space while riding)."
+        },
+        {
+          "id": "hq-snipers-1",
+          "kind": "minion",
+          "name": "Goblin Sniper (Group 4 · Riders)",
+          "count": 8,
+          "perMinionStamina": 3,
+          "withCaptain": "+5 bonus to ranged distance",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Artillery (Goblin, Humanoid) · EV 3/4. Size 1S, Speed 5 (Climb), Stability 0, Free Strike 2, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -1. Signature — Bow (2d10+2, Main, Ranged 10, 1 target/minion): 2/4/5 damage; gains an edge if the sniper doesn't use a move action this turn. Trait — Crafty: Doesn't provoke opportunity attacks by moving."
+        },
+        {
+          "id": "hq-snipers-2",
+          "kind": "minion",
+          "name": "Goblin Sniper (Group 5 · Riders)",
+          "count": 8,
+          "perMinionStamina": 3,
+          "withCaptain": "+5 bonus to ranged distance",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Artillery (Goblin, Humanoid) · EV 3/4. Size 1S, Speed 5 (Climb), Stability 0, Free Strike 2, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -1. Signature — Bow (2d10+2, Main, Ranged 10, 1 target/minion): 2/4/5 damage; gains an edge if the sniper doesn't use a move action this turn. Trait — Crafty: Doesn't provoke opportunity attacks by moving.",
+          "minHeroes": 5
+        },
+        {
+          "id": "hq-runners-1",
+          "kind": "minion",
+          "name": "Goblin Runner (Group 6 · Riders)",
+          "count": 8,
+          "perMinionStamina": 4,
+          "withCaptain": "Gain an edge on strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Harrier (Goblin, Humanoid) · EV 3/4. Size 1S, Speed 6 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -1. Signature — Club Charge (2d10+2, Main, Charge, Melee 1, 1 target/minion): 1/2/3 damage. Trait — Crafty: Doesn't provoke opportunity attacks by moving."
+        },
+        {
+          "id": "hq-runners-2",
+          "kind": "minion",
+          "name": "Goblin Runner (Group 7 · Riders)",
+          "count": 8,
+          "perMinionStamina": 4,
+          "withCaptain": "Gain an edge on strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Harrier (Goblin, Humanoid) · EV 3/4. Size 1S, Speed 6 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -1. Signature — Club Charge (2d10+2, Main, Charge, Melee 1, 1 target/minion): 1/2/3 damage. Trait — Crafty: Doesn't provoke opportunity attacks by moving.",
+          "minHeroes": 4
+        },
+        {
+          "id": "hq-runners-6p",
+          "kind": "minion",
+          "name": "Goblin Runner (6+ Heroes · Unmounted)",
+          "count": 8,
+          "perMinionStamina": 4,
+          "withCaptain": "Gain an edge on strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Harrier (Goblin, Humanoid) · EV 3/4. Size 1S, Speed 6 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -1. Signature — Club Charge (2d10+2, Main, Charge, Melee 1, 1 target/minion): 1/2/3 damage. Trait — Crafty: Doesn't provoke opportunity attacks by moving.",
+          "minHeroes": 6
+        }
+      ]
+    },
+    {
+      "name": "Encounter A1 — Courtyard Barricade",
+      "subtitle": "Part 3 · Castle Andreas",
+      "notes": "Battle Jagged Edge soldiers in the courtyard of Castle Andreas.\n• Archer's Stakes (Level 1 Fortification Defender, EV 2; Stamina 3/sq, difficult terrain, pointing inward & outward around courtyard): Entering stakes deals 2 damage/sq (+3 additional damage if force moved into them). Each square must be individually destroyed. Allied Awareness: allies ignore difficult terrain, take no movement damage (unless force moved), and have cover while in stakes.\n• Tilted Towers: Main action to remove a tower's support beams (and move out of the way), or destroy beams with 6+ damage. Falling tower affects creatures within 10 sq (Agility test; goblins have an edge): ≤11: 9 damage & restrained (save ends); 12–16: 6 damage; 17+: move up to speed to nearest unoccupied square outside area (else treat as 12–16). Affected area becomes difficult terrain.\n• Tactics: Underbosses order runners to push heroes toward stakes; snipers start hidden in heaps to ambush. Against tough heroes, lure toward towers; warriors knock down 1 tower/round and focus targets caught in rubble.\n• Adjustments (base 5 heroes): 6 heroes: +1 group of 6 goblin runners with 1 goblin underboss captain. 4 heroes: -6 goblin runners and -1 goblin underboss. 3 heroes: -6 goblin runners, -1 goblin underboss, and -2 goblin warriors.\n• Ending & Victory: At the end of round 3, remaining courtyard goblins retreat inside the keep while snipers and stinkers flee, ending the encounter. Heroes earn 2 Victories each.",
+      "maliceMoves": [
+        {
+          "name": "Goblin Mode",
+          "cost": "3",
+          "effect": "Start of any goblin's turn: Each goblin in the encounter gains a +2 bonus to speed until the end of the round."
+        },
+        {
+          "name": "Tiny Stabs",
+          "cost": "5",
+          "effect": "Start of any goblin's turn: Each enemy in the encounter takes 1 damage for each goblin adjacent to them."
+        },
+        {
+          "name": "Swamp Stink",
+          "cost": "7",
+          "effect": "Start of any goblin's turn: Green mist covers the map until end of round (can't be dispersed by wind). All areas are difficult terrain for non-goblins, and each non-goblin makes a Might test — ≤11: 5 poison damage & weakened until mist disappears; 12–16: weakened until mist disappears; 17+: no effect."
+        }
+      ],
+      "groups": [
+        {
+          "id": "a1-runners-1",
+          "kind": "minion",
+          "name": "Goblin Runner (Group 1)",
+          "count": 6,
+          "perMinionStamina": 4,
+          "withCaptain": "Gain an edge on strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Harrier (Goblin, Humanoid) · EV 3/4. Size 1S, Speed 6 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -1. Signature — Club Charge (2d10+2, Main, Charge, Melee 1, 1 target/minion): 1/2/3 damage. Trait — Crafty: Doesn't provoke opportunity attacks by moving."
+        },
+        {
+          "id": "a1-underboss-1",
+          "kind": "single",
+          "name": "Goblin Underboss (Group 1 Captain)",
+          "role": "Level 1 Horde Support · Goblin, Humanoid",
+          "stamina": 15,
+          "isSolo": false,
+          "isCaptain": true,
+          "attachedToGroupId": "a1-runners-1",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [],
+          "maliceMoves": [
+            {
+              "name": "Get Reckless! (No Downside)",
+              "cost": "2",
+              "effect": "When using Get Reckless! (Maneuver, 5 burst: allies gain edge on strikes until start of underboss's next turn), strikes made against those targets no longer gain an edge."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 3. Size 1S, Speed 5 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -1, A +2, R 0, I 0, P +1. Signature — Swordplay (2d10+2, Main, Melee 1, 1 target): 3/4/5 damage; one ally adjacent to target can make a free strike against them. Maneuver — Get Reckless! (5 burst, each ally): Until start of underboss's next turn, targets gain edge on strikes and strikes against them gain edge (2 Malice: strikes against targets no longer gain edge). Trait — Crafty: Doesn't provoke opportunity attacks by moving."
+        },
+        {
+          "id": "a1-runners-2",
+          "kind": "minion",
+          "name": "Goblin Runner (Group 2)",
+          "count": 6,
+          "perMinionStamina": 4,
+          "withCaptain": "Gain an edge on strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Harrier (Goblin, Humanoid) · EV 3/4. Size 1S, Speed 6 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -1. Signature — Club Charge (2d10+2, Main, Charge, Melee 1, 1 target/minion): 1/2/3 damage. Trait — Crafty: Doesn't provoke opportunity attacks by moving.",
+          "minHeroes": 5
+        },
+        {
+          "id": "a1-underboss-2",
+          "kind": "single",
+          "name": "Goblin Underboss (Group 2 Captain)",
+          "role": "Level 1 Horde Support · Goblin, Humanoid",
+          "stamina": 15,
+          "isSolo": false,
+          "isCaptain": true,
+          "attachedToGroupId": "a1-runners-2",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [],
+          "maliceMoves": [
+            {
+              "name": "Get Reckless! (No Downside)",
+              "cost": "2",
+              "effect": "When using Get Reckless! (Maneuver, 5 burst: allies gain edge on strikes until start of underboss's next turn), strikes made against those targets no longer gain an edge."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 3. Size 1S, Speed 5 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -1, A +2, R 0, I 0, P +1. Signature — Swordplay (2d10+2, Main, Melee 1, 1 target): 3/4/5 damage; one ally adjacent to target can make a free strike against them. Maneuver — Get Reckless! (5 burst, each ally): Until start of underboss's next turn, targets gain edge on strikes and strikes against them gain edge (2 Malice: strikes against targets no longer gain edge). Trait — Crafty: Doesn't provoke opportunity attacks by moving.",
+          "minHeroes": 5
+        },
+        {
+          "id": "a1-snipers-1",
+          "kind": "minion",
+          "name": "Goblin Sniper (Group 3 · Squad A)",
+          "count": 6,
+          "perMinionStamina": 3,
+          "withCaptain": "+5 bonus to ranged distance",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 3 turn with Squad B (separate 18-Stamina squad pool). Level 1 Minion Artillery (Goblin, Humanoid) · EV 3/4. Size 1S, Speed 5 (Climb), Stability 0, Free Strike 2, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -1. Signature — Bow (2d10+2, Main, Ranged 10, 1 target/minion): 2/4/5 damage; gains an edge if the sniper doesn't use a move action this turn. Trait — Crafty: Doesn't provoke opportunity attacks by moving."
+        },
+        {
+          "id": "a1-snipers-2",
+          "kind": "minion",
+          "name": "Goblin Sniper (Group 3 · Squad B)",
+          "count": 6,
+          "perMinionStamina": 3,
+          "withCaptain": "+5 bonus to ranged distance",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 3 turn with Squad A (separate 18-Stamina squad pool). Level 1 Minion Artillery (Goblin, Humanoid) · EV 3/4. Size 1S, Speed 5 (Climb), Stability 0, Free Strike 2, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -1. Signature — Bow (2d10+2, Main, Ranged 10, 1 target/minion): 2/4/5 damage; gains an edge if the sniper doesn't use a move action this turn. Trait — Crafty: Doesn't provoke opportunity attacks by moving."
+        },
+        {
+          "id": "a1-warriors-1",
+          "kind": "normal",
+          "name": "Goblin Warrior (Group 4)",
+          "count": 2,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Harrier (Goblin, Humanoid) · EV 3. Size 1S, Speed 6 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -1. Signature — Spear Charge (2d10+2, Main, Charge, Melee 1, 1 target): 3/4/5 damage. Malice — Bury the Point (2 Malice, Main, 2d10+2, Melee 1, 1 creature): 5 dmg (M<0 bleeding, save ends) / 6 dmg (M<1 bleeding, save ends) / 7 dmg (M<3 bleeding, save ends). Trait — Crafty: Doesn't provoke opportunity attacks by moving."
+        },
+        {
+          "id": "a1-warriors-2",
+          "kind": "normal",
+          "name": "Goblin Warrior (Group 5)",
+          "count": 2,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Harrier (Goblin, Humanoid) · EV 3. Size 1S, Speed 6 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -1. Signature — Spear Charge (2d10+2, Main, Charge, Melee 1, 1 target): 3/4/5 damage. Malice — Bury the Point (2 Malice, Main, 2d10+2, Melee 1, 1 creature): 5 dmg (M<0 bleeding, save ends) / 6 dmg (M<1 bleeding, save ends) / 7 dmg (M<3 bleeding, save ends). Trait — Crafty: Doesn't provoke opportunity attacks by moving.",
+          "minHeroes": 4
+        },
+        {
+          "id": "a1-runners-6p",
+          "kind": "minion",
+          "name": "Goblin Runner (6+ Heroes)",
+          "count": 6,
+          "perMinionStamina": 4,
+          "withCaptain": "Gain an edge on strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Harrier (Goblin, Humanoid) · EV 3/4. Size 1S, Speed 6 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -1. Signature — Club Charge (2d10+2, Main, Charge, Melee 1, 1 target/minion): 1/2/3 damage. Trait — Crafty: Doesn't provoke opportunity attacks by moving.",
+          "minHeroes": 6
+        },
+        {
+          "id": "a1-underboss-6p",
+          "kind": "single",
+          "name": "Goblin Underboss (6+ Heroes Captain)",
+          "role": "Level 1 Horde Support · Goblin, Humanoid",
+          "stamina": 15,
+          "isSolo": false,
+          "isCaptain": true,
+          "attachedToGroupId": "a1-runners-6p",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [],
+          "maliceMoves": [
+            {
+              "name": "Get Reckless! (No Downside)",
+              "cost": "2",
+              "effect": "When using Get Reckless! (Maneuver, 5 burst: allies gain edge on strikes until start of underboss's next turn), strikes made against those targets no longer gain an edge."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 3. Size 1S, Speed 5 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -1, A +2, R 0, I 0, P +1. Signature — Swordplay (2d10+2, Main, Melee 1, 1 target): 3/4/5 damage; one ally adjacent to target can make a free strike against them. Maneuver — Get Reckless! (5 burst, each ally): Until start of underboss's next turn, targets gain edge on strikes and strikes against them gain edge (2 Malice: strikes against targets no longer gain edge). Trait — Crafty: Doesn't provoke opportunity attacks by moving.",
+          "minHeroes": 6
+        }
+      ]
+    },
+    {
+      "name": "Encounter A2 — Great Hall Barracks",
+      "subtitle": "Part 3 · Castle Andreas",
+      "notes": "Battle Jagged Edge soldiers in the great hall of Castle Andreas.\n• Broken Pillars (Level 2 Hazard Hexer, EV 3; Stamina 6, Size 1 sq impassable): Cursespitters start atop pillars. A goblin adjacent to a pillar's base can use a maneuver to activate Toppling Pillar (also triggers if pillar is destroyed or linked trigger activated): 2d10+2, 4×1 line within 1, each creature & object — ≤11: 4 damage; 12–16: 6 damage & M<1 restrained (save ends); 17+: 9 damage & M<2 restrained (save ends); area becomes difficult terrain.\n• Memorial Ivy Terrain: Reaches ceiling (6 sq high), climbable without a test. Motionless memorial ivy is indistinguishable from regular ivy. While a creature climbs memorial ivy, the ivy counts as climbing that creature too (enabling Creeper).\n• Mixed Groups: Groups 2–4 each pair 1 goblin assassin + 1 goblin cursespitter on one turn (listed separately below to track individual Stamina); Group 5 has two separate squads of 4 memorial ivies.\n• Tactics: Goblins weave between pillars and climb surfaces to surround heroes. Cravard sends assassins behind backliners and barks demands to flee/surrender. Goblins transformed by the Cup of Iulius fight boldly toe-to-toe.\n• Targon Appears: If Targon of the Gilded Hand brought Queen Bargnot the Cup of Iulius, he arrives start of round 2, stays behind goblins using ranged abilities, and attempts to flee when winded (30 Stamina).\n• Adjustments (base 5 heroes): 6 heroes: +1 group of 1 goblin assassin & 1 cursespitter. 4 heroes: -1 goblin assassin & -1 cursespitter. 3 heroes: -2 goblin assassins & -2 cursespitters.\n• Ending & Victory: Goblins fight until only 2 remain, who flee the castle. Memorial ivies fight until destroyed. Heroes earn 2 Victories each.",
+      "maliceMoves": [
+        {
+          "name": "Goblin Mode",
+          "cost": "3",
+          "effect": "Start of any goblin's turn: Each goblin in the encounter gains a +2 bonus to speed until the end of the round."
+        },
+        {
+          "name": "Tiny Stabs",
+          "cost": "5",
+          "effect": "Start of any goblin's turn: Each enemy in the encounter takes 1 damage for each goblin adjacent to them."
+        },
+        {
+          "name": "Swamp Stink",
+          "cost": "7",
+          "effect": "Start of any goblin's turn: Green mist covers the map until end of round (can't be dispersed by wind). All areas are difficult terrain for non-goblins, and each non-goblin makes a Might test — ≤11: 5 poison damage & weakened until mist disappears; 12–16: weakened until mist disappears; 17+: no effect."
+        }
+      ],
+      "groups": [
+        {
+          "id": "a2-cravard",
+          "kind": "single",
+          "name": "Cravard (Bugbear Commander · Group 1)",
+          "role": "Level 2 Elite Support · Bugbear, Fey, Goblin, Humanoid",
+          "stamina": 80,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [
+            {
+              "name": "Catcher",
+              "trigger": "A size 1 creature or object is force moved within Melee 1, or a size 1 ally willingly moves within Melee 1.",
+              "effect": "Free triggered action: The target is grabbed by the commander."
+            }
+          ],
+          "maliceMoves": [],
+          "villainActions": [],
+          "notes": "EV 16. Size 1L, Speed 5, Stability 0, Free Strike 5, Imm/Weak —. Stats: M +2, A +1, R +2, I 0, P 0. Signature — Inspiring Swordplay (2d10+2, Main, Melee 1, 2 targets): 7/10/13 damage (T3: one target grabbed); 1 ally within 5 sq gains edge on next strike until start of commander's next turn. Main — You Next! (Ranged 8, 1 ally): target moves up to speed and uses a signature ability. Main — Fall Back! (Area Ranged 8, each ally): each target shifts up to speed, then can use Throw. Maneuver — Throw (Melee 1, grabbed target): vertical push up to 4 sq (allies take no forced-movement dmg). Trait — The Commander's Watching: Any ally with line of effect can end 1 condition on themself at start of their turn."
+        },
+        {
+          "id": "a2-assassin-1",
+          "kind": "normal",
+          "name": "Goblin Assassin (Group 2)",
+          "count": 1,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 2 turn with Goblin Cursespitter. Level 1 Horde Ambusher (Goblin, Humanoid) · EV 3. Size 1S, Speed 6 (Climb), Stability 0, Free Strike 2, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -2. Signature — Sword Stab (2d10+2, Main, Melee 1, 1 target): 4/6/7 damage (+2 damage if edge or double edge). Malice — Shadow Chains (3 Malice, Main, 2d10+2, Magic, Ranged 10, 3 creatures): 2 corruption (A<0 restrained, save ends) / 4 corruption (A<1 restrained, save ends) / 5 corruption (A<2 restrained, save ends). Traits — Crafty (no opportunity attacks from moving); Slip Away (can attempt to hide even while observed)."
+        },
+        {
+          "id": "a2-cursespitter-1",
+          "kind": "normal",
+          "name": "Goblin Cursespitter (Group 2)",
+          "count": 1,
+          "stamina": 10,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 2 turn with Goblin Assassin; starts atop broken pillar. Level 1 Horde Hexer (Goblin, Humanoid) · EV 3. Size 1S, Speed 5 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +1, R 0, I +2, P 0. Signature — Eye of Surlach (2d10+2, Main, Magic, Ranged 15, 1 creature): 3 corruption (I<0 weakened, save ends) / 4 corruption (I<1 weakened, save ends) / 5 corruption (I<2 weakened, save ends). Malice — Dizzying Hex (1 Malice, Maneuver, 2d10+2, Magic, Ranged 10, 1 creature): I<0 prone / I<1 prone & can't stand (EoT) / prone & I<2 can't stand (save ends). Trait — Crafty: Doesn't provoke opportunity attacks by moving."
+        },
+        {
+          "id": "a2-assassin-2",
+          "kind": "normal",
+          "name": "Goblin Assassin (Group 3)",
+          "count": 1,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 3 turn with Goblin Cursespitter. Level 1 Horde Ambusher (Goblin, Humanoid) · EV 3. Size 1S, Speed 6 (Climb), Stability 0, Free Strike 2, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -2. Signature — Sword Stab (2d10+2, Main, Melee 1, 1 target): 4/6/7 damage (+2 damage if edge or double edge). Malice — Shadow Chains (3 Malice, Main, 2d10+2, Magic, Ranged 10, 3 creatures): 2 corruption (A<0 restrained, save ends) / 4 corruption (A<1 restrained, save ends) / 5 corruption (A<2 restrained, save ends). Traits — Crafty (no opportunity attacks from moving); Slip Away (can attempt to hide even while observed).",
+          "minHeroes": 4
+        },
+        {
+          "id": "a2-cursespitter-2",
+          "kind": "normal",
+          "name": "Goblin Cursespitter (Group 3)",
+          "count": 1,
+          "stamina": 10,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 3 turn with Goblin Assassin; starts atop broken pillar. Level 1 Horde Hexer (Goblin, Humanoid) · EV 3. Size 1S, Speed 5 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +1, R 0, I +2, P 0. Signature — Eye of Surlach (2d10+2, Main, Magic, Ranged 15, 1 creature): 3 corruption (I<0 weakened, save ends) / 4 corruption (I<1 weakened, save ends) / 5 corruption (I<2 weakened, save ends). Malice — Dizzying Hex (1 Malice, Maneuver, 2d10+2, Magic, Ranged 10, 1 creature): I<0 prone / I<1 prone & can't stand (EoT) / prone & I<2 can't stand (save ends). Trait — Crafty: Doesn't provoke opportunity attacks by moving.",
+          "minHeroes": 4
+        },
+        {
+          "id": "a2-assassin-3",
+          "kind": "normal",
+          "name": "Goblin Assassin (Group 4)",
+          "count": 1,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 4 turn with Goblin Cursespitter. Level 1 Horde Ambusher (Goblin, Humanoid) · EV 3. Size 1S, Speed 6 (Climb), Stability 0, Free Strike 2, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -2. Signature — Sword Stab (2d10+2, Main, Melee 1, 1 target): 4/6/7 damage (+2 damage if edge or double edge). Malice — Shadow Chains (3 Malice, Main, 2d10+2, Magic, Ranged 10, 3 creatures): 2 corruption (A<0 restrained, save ends) / 4 corruption (A<1 restrained, save ends) / 5 corruption (A<2 restrained, save ends). Traits — Crafty (no opportunity attacks from moving); Slip Away (can attempt to hide even while observed).",
+          "minHeroes": 5
+        },
+        {
+          "id": "a2-cursespitter-3",
+          "kind": "normal",
+          "name": "Goblin Cursespitter (Group 4)",
+          "count": 1,
+          "stamina": 10,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 4 turn with Goblin Assassin; starts atop broken pillar. Level 1 Horde Hexer (Goblin, Humanoid) · EV 3. Size 1S, Speed 5 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +1, R 0, I +2, P 0. Signature — Eye of Surlach (2d10+2, Main, Magic, Ranged 15, 1 creature): 3 corruption (I<0 weakened, save ends) / 4 corruption (I<1 weakened, save ends) / 5 corruption (I<2 weakened, save ends). Malice — Dizzying Hex (1 Malice, Maneuver, 2d10+2, Magic, Ranged 10, 1 creature): I<0 prone / I<1 prone & can't stand (EoT) / prone & I<2 can't stand (save ends). Trait — Crafty: Doesn't provoke opportunity attacks by moving.",
+          "minHeroes": 5
+        },
+        {
+          "id": "a2-ivy-1",
+          "kind": "minion",
+          "name": "Memorial Ivy (Group 5 · Squad A)",
+          "count": 4,
+          "perMinionStamina": 4,
+          "withCaptain": "Gain an edge on strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 5 turn with Squad B (separate 16-Stamina squad pool). Level 2 Minion Artillery (Plant, Ruinborn, Undead) · EV 4/4. Size 1S, Speed 5 (Climb), Stability 0, Free Strike 3, Imm Poison 2, Weak Fire 3. Stats: M 0, A +2, R 0, I 0, P 0. Signature — Grasping Ivy (2d10+2, Main, Ranged 8, 1 target/minion): 3 dmg + pull 2 / 4 dmg + pull 4 / 6 dmg + pull 5. Trait — Creeper: If climbing a willing ally or an enemy with I<1, can compel them to move up to their speed."
+        },
+        {
+          "id": "a2-ivy-2",
+          "kind": "minion",
+          "name": "Memorial Ivy (Group 5 · Squad B)",
+          "count": 4,
+          "perMinionStamina": 4,
+          "withCaptain": "Gain an edge on strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 5 turn with Squad A (separate 16-Stamina squad pool). Level 2 Minion Artillery (Plant, Ruinborn, Undead) · EV 4/4. Size 1S, Speed 5 (Climb), Stability 0, Free Strike 3, Imm Poison 2, Weak Fire 3. Stats: M 0, A +2, R 0, I 0, P 0. Signature — Grasping Ivy (2d10+2, Main, Ranged 8, 1 target/minion): 3 dmg + pull 2 / 4 dmg + pull 4 / 6 dmg + pull 5. Trait — Creeper: If climbing a willing ally or an enemy with I<1, can compel them to move up to their speed."
+        },
+        {
+          "id": "a2-targon",
+          "kind": "single",
+          "name": "Targon",
+          "role": "Level 2 Elite Artillery · Humanoid, Rival",
+          "stamina": 60,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": true,
+          "reinforcementNote": "Optional: If Targon of the Gilded Hand brought Queen Bargnot the Cup of Iulius, he appears in the barracks at the start of round 2. Stays behind goblins using ranged abilities; flees when winded (30 Stamina).",
+          "reactions": [
+            {
+              "name": "Overwatch",
+              "trigger": "An enemy within Ranged 10 willingly moves.",
+              "effect": "At any point during the movement, Targon makes a free strike (5 damage) against the target."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "Dual Targeting Shot (Allied Crossfire)",
+              "cost": "2",
+              "effect": "Two allies within Ranged 10 can make a free strike against one of Dual Targeting Shot's targets."
+            },
+            {
+              "name": "I'll Cover You!",
+              "cost": "3",
+              "effect": "Main action (2d10+2, Ranged 5, 1 target): 8/13/16 damage & M<0/1/2 weakened (save ends). One ally adjacent to the target regains 5 Stamina."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 16. Size 1M, Speed 5, Stability 2, Free Strike 5, Imm/Weak —. Stats: M +2, A 0, R +1, I 0, P 0. Signature — Dual Targeting Shot (2d10+2, Main, Ranged 10, 2 targets): 7/11/14 damage (2 Malice: two allies within distance make a free strike against one target). Maneuver — Determination (Self): Ends frightened, slowed, or weakened on self. Trait — Rivalry: At start of encounter, choose 1 creature in line of effect; both add a d3 to power rolls against each other."
+        },
+        {
+          "id": "a2-assassin-6p",
+          "kind": "normal",
+          "name": "Goblin Assassin (6+ Heroes)",
+          "count": 1,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 2 turn with Goblin Cursespitter. Level 1 Horde Ambusher (Goblin, Humanoid) · EV 3. Size 1S, Speed 6 (Climb), Stability 0, Free Strike 2, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -2. Signature — Sword Stab (2d10+2, Main, Melee 1, 1 target): 4/6/7 damage (+2 damage if edge or double edge). Malice — Shadow Chains (3 Malice, Main, 2d10+2, Magic, Ranged 10, 3 creatures): 2 corruption (A<0 restrained, save ends) / 4 corruption (A<1 restrained, save ends) / 5 corruption (A<2 restrained, save ends). Traits — Crafty (no opportunity attacks from moving); Slip Away (can attempt to hide even while observed).",
+          "minHeroes": 6
+        },
+        {
+          "id": "a2-cursespitter-6p",
+          "kind": "normal",
+          "name": "Goblin Cursespitter (6+ Heroes)",
+          "count": 1,
+          "stamina": 10,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Shares Group 2 turn with Goblin Assassin; starts atop broken pillar. Level 1 Horde Hexer (Goblin, Humanoid) · EV 3. Size 1S, Speed 5 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +1, R 0, I +2, P 0. Signature — Eye of Surlach (2d10+2, Main, Magic, Ranged 15, 1 creature): 3 corruption (I<0 weakened, save ends) / 4 corruption (I<1 weakened, save ends) / 5 corruption (I<2 weakened, save ends). Malice — Dizzying Hex (1 Malice, Maneuver, 2d10+2, Magic, Ranged 10, 1 creature): I<0 prone / I<1 prone & can't stand (EoT) / prone & I<2 can't stand (save ends). Trait — Crafty: Doesn't provoke opportunity attacks by moving.",
+          "minHeroes": 6
+        }
+      ]
+    },
+    {
+      "name": "Encounter A3 — Old Armory",
+      "subtitle": "Part 3 · Castle Andreas",
+      "notes": "Battle Jagged Edge soldiers and spindlegoths in Castle Andreas's armory.\n• Webbing: Entire floor is covered in cobwebs (difficult terrain). Spindlegoths have concealment while occupying a webbed square. Any creature can use a maneuver to destroy webs within 1 square of them.\n• Tactics: Goblins use hit-and-run tactics—dropping from the ceiling, attacking, and retreating back up, making liberal use of Goblin Mode. Spindlegoths pursue any prey touching the floor and try to keep them there; spindlegoths do not leave the room.\n• Adjustments (base 5 heroes): 6 heroes: +1 group of 2 goblin warriors. 4 heroes: -2 spindlegoths. 3 heroes: -1 spindlegoth, -1 goblin underboss, and -4 goblin spinecleavers.\n• Ending & Victory: If goblins were surprised, they try to flee to A4 (Overgrown Library) after 2 rounds; otherwise they fight until outnumbered and flee the keep. Spindlegoths fight until destroyed or heroes leave. Heroes earn 1 Victory each.",
+      "maliceMoves": [
+        {
+          "name": "Goblin Mode",
+          "cost": "3",
+          "effect": "Start of any goblin's turn: Each goblin in the encounter gains a +2 bonus to speed until the end of the round."
+        },
+        {
+          "name": "Tiny Stabs",
+          "cost": "5",
+          "effect": "Start of any goblin's turn: Each enemy in the encounter takes 1 damage for each goblin adjacent to them."
+        },
+        {
+          "name": "Swamp Stink",
+          "cost": "7",
+          "effect": "Start of any goblin's turn: Green mist covers the map until end of round (can't be dispersed by wind). All areas are difficult terrain for non-goblins, and each non-goblin makes a Might test — ≤11: 5 poison damage & weakened until mist disappears; 12–16: weakened until mist disappears; 17+: no effect."
+        }
+      ],
+      "groups": [
+        {
+          "id": "a3-spinecleavers-1",
+          "kind": "minion",
+          "name": "Goblin Spinecleaver (Group 1)",
+          "count": 4,
+          "perMinionStamina": 5,
+          "withCaptain": "+1 damage bonus to strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Brute (Goblin, Humanoid) · EV 3/4. Size 1S, Speed 5 (Climb), Stability 0, Free Strike 2, Imm/Weak —. Stats: M +2, A 0, R 0, I 0, P -1. Signature — Axe (2d10+2, Main, Melee 1, 1 target/minion): 2 dmg + push 1 / 4 dmg + push 3 / 5 dmg + push 4. Trait — Crafty: Doesn't provoke opportunity attacks by moving."
+        },
+        {
+          "id": "a3-underboss-1",
+          "kind": "single",
+          "name": "Goblin Underboss (Group 1 Captain)",
+          "role": "Level 1 Horde Support · Goblin, Humanoid",
+          "stamina": 15,
+          "isSolo": false,
+          "isCaptain": true,
+          "attachedToGroupId": "a3-spinecleavers-1",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [],
+          "maliceMoves": [
+            {
+              "name": "Get Reckless! (No Downside)",
+              "cost": "2",
+              "effect": "When using Get Reckless! (Maneuver, 5 burst: allies gain edge on strikes until start of underboss's next turn), strikes made against those targets no longer gain an edge."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 3. Size 1S, Speed 5 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -1, A +2, R 0, I 0, P +1. Signature — Swordplay (2d10+2, Main, Melee 1, 1 target): 3/4/5 damage; one ally adjacent to target can make a free strike against them. Maneuver — Get Reckless! (5 burst, each ally): Until start of underboss's next turn, targets gain edge on strikes and strikes against them gain edge (2 Malice: strikes against targets no longer gain edge). Trait — Crafty: Doesn't provoke opportunity attacks by moving."
+        },
+        {
+          "id": "a3-spinecleavers-2",
+          "kind": "minion",
+          "name": "Goblin Spinecleaver (Group 2)",
+          "count": 4,
+          "perMinionStamina": 5,
+          "withCaptain": "+1 damage bonus to strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Brute (Goblin, Humanoid) · EV 3/4. Size 1S, Speed 5 (Climb), Stability 0, Free Strike 2, Imm/Weak —. Stats: M +2, A 0, R 0, I 0, P -1. Signature — Axe (2d10+2, Main, Melee 1, 1 target/minion): 2 dmg + push 1 / 4 dmg + push 3 / 5 dmg + push 4. Trait — Crafty: Doesn't provoke opportunity attacks by moving."
+        },
+        {
+          "id": "a3-underboss-2",
+          "kind": "single",
+          "name": "Goblin Underboss (Group 2 Captain)",
+          "role": "Level 1 Horde Support · Goblin, Humanoid",
+          "stamina": 15,
+          "isSolo": false,
+          "isCaptain": true,
+          "attachedToGroupId": "a3-spinecleavers-2",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [],
+          "maliceMoves": [
+            {
+              "name": "Get Reckless! (No Downside)",
+              "cost": "2",
+              "effect": "When using Get Reckless! (Maneuver, 5 burst: allies gain edge on strikes until start of underboss's next turn), strikes made against those targets no longer gain an edge."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 3. Size 1S, Speed 5 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -1, A +2, R 0, I 0, P +1. Signature — Swordplay (2d10+2, Main, Melee 1, 1 target): 3/4/5 damage; one ally adjacent to target can make a free strike against them. Maneuver — Get Reckless! (5 burst, each ally): Until start of underboss's next turn, targets gain edge on strikes and strikes against them gain edge (2 Malice: strikes against targets no longer gain edge). Trait — Crafty: Doesn't provoke opportunity attacks by moving."
+        },
+        {
+          "id": "a3-spinecleavers-3",
+          "kind": "minion",
+          "name": "Goblin Spinecleaver (Group 3)",
+          "count": 4,
+          "perMinionStamina": 5,
+          "withCaptain": "+1 damage bonus to strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Brute (Goblin, Humanoid) · EV 3/4. Size 1S, Speed 5 (Climb), Stability 0, Free Strike 2, Imm/Weak —. Stats: M +2, A 0, R 0, I 0, P -1. Signature — Axe (2d10+2, Main, Melee 1, 1 target/minion): 2 dmg + push 1 / 4 dmg + push 3 / 5 dmg + push 4. Trait — Crafty: Doesn't provoke opportunity attacks by moving.",
+          "minHeroes": 4
+        },
+        {
+          "id": "a3-underboss-3",
+          "kind": "single",
+          "name": "Goblin Underboss (Group 3 Captain)",
+          "role": "Level 1 Horde Support · Goblin, Humanoid",
+          "stamina": 15,
+          "isSolo": false,
+          "isCaptain": true,
+          "attachedToGroupId": "a3-spinecleavers-3",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [],
+          "maliceMoves": [
+            {
+              "name": "Get Reckless! (No Downside)",
+              "cost": "2",
+              "effect": "When using Get Reckless! (Maneuver, 5 burst: allies gain edge on strikes until start of underboss's next turn), strikes made against those targets no longer gain an edge."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 3. Size 1S, Speed 5 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -1, A +2, R 0, I 0, P +1. Signature — Swordplay (2d10+2, Main, Melee 1, 1 target): 3/4/5 damage; one ally adjacent to target can make a free strike against them. Maneuver — Get Reckless! (5 burst, each ally): Until start of underboss's next turn, targets gain edge on strikes and strikes against them gain edge (2 Malice: strikes against targets no longer gain edge). Trait — Crafty: Doesn't provoke opportunity attacks by moving.",
+          "minHeroes": 4
+        },
+        {
+          "id": "a3-warriors",
+          "kind": "normal",
+          "name": "Goblin Warrior (Group 4)",
+          "count": 3,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Harrier (Goblin, Humanoid) · EV 3. Size 1S, Speed 6 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -1. Signature — Spear Charge (2d10+2, Main, Charge, Melee 1, 1 target): 3/4/5 damage. Malice — Bury the Point (2 Malice, Main, 2d10+2, Melee 1, 1 creature): 5 dmg (M<0 bleeding, save ends) / 6 dmg (M<1 bleeding, save ends) / 7 dmg (M<3 bleeding, save ends). Trait — Crafty: Doesn't provoke opportunity attacks by moving."
+        },
+        {
+          "id": "a3-spindlegoths",
+          "kind": "normal",
+          "name": "Spindlegoth (Group 5)",
+          "count": 3,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Ambusher (Beast, Ruinborn) · EV 3. Size 1S, Speed 7 (Climb), Stability 1, Free Strike 2, Imm Poison 2, Weak —. Stats: M -1, A +2, R 0, I 0, P -2. Signature — Choking Thread (2d10+2, Main, Ranged 5, 1 target): 14 [sic: printed as 14] dmg / 6 dmg (M<1 restrained, save ends) / 7 dmg (M<2 restrained, save ends); restrained target is suffocating; if it fails to restrain, shift up to 2 sq and can attempt to hide. Malice — Thread Whip (3 Malice, Maneuver, 2d10+2, 1 burst, each enemy): Vertical slide 1/2/3. Maneuver — Tightwire (Self): Shift up to speed (7), can rise vertically, must end on solid surface. Trait — Needlefoot: Ignores difficult terrain; while climbing, surface of each square entered takes 1 damage."
+        },
+        {
+          "id": "a3-warriors-6p",
+          "kind": "normal",
+          "name": "Goblin Warrior (6+ Heroes)",
+          "count": 2,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Harrier (Goblin, Humanoid) · EV 3. Size 1S, Speed 6 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -1. Signature — Spear Charge (2d10+2, Main, Charge, Melee 1, 1 target): 3/4/5 damage. Malice — Bury the Point (2 Malice, Main, 2d10+2, Melee 1, 1 creature): 5 dmg (M<0 bleeding, save ends) / 6 dmg (M<1 bleeding, save ends) / 7 dmg (M<3 bleeding, save ends). Trait — Crafty: Doesn't provoke opportunity attacks by moving.",
+          "minHeroes": 6
+        }
+      ]
+    },
+    {
+      "name": "Encounter A5 — War Room",
+      "subtitle": "Part 3 · Castle Andreas",
+      "notes": "Battle Queen Bargnot and her advisors in Castle Andreas's war room.\n• Reinforcements: At the end of each round that Queen Bargnot is still fighting, 2 goblin runners enter.\n• Tactics: Warriors and assassins stand between heroes and the queen. Cursespitters and stinkers climb the walls and ceiling to pin heroes from safety. Bargnot repeatedly uses Get in Here! (1 Malice) to flood the room with runners. When winded (43 Stamina), Bargnot dives between the loot sacks down the chute into A6 (Spider Nest) and the goblins cover her escape—unless goblins are already outnumbered 2:1 when she's winded, in which case they flee and leave her on her own.\n• Adjustments (base 5 heroes): 6 heroes: +8 goblin runners and +1 goblin cursespitter. 4 heroes: -1 goblin warrior and -1 goblin cursespitter. 3 heroes: -2 goblin warriors, -1 goblin assassin, and -1 goblin cursespitter.\n• Ending & Victory: Ends when Bargnot is defeated, or when she flees and remaining goblins are outnumbered 2:1 and flee. Heroes earn 1 Victory each, or 2 Victories each if Queen Bargnot is finally defeated here.",
+      "maliceMoves": [
+        {
+          "name": "Goblin Mode",
+          "cost": "3",
+          "effect": "Start of any goblin's turn: Each goblin in the encounter gains a +2 bonus to speed until the end of the round."
+        },
+        {
+          "name": "Tiny Stabs",
+          "cost": "5",
+          "effect": "Start of any goblin's turn: Each enemy in the encounter takes 1 damage for each goblin adjacent to them."
+        },
+        {
+          "name": "Swamp Stink",
+          "cost": "7",
+          "effect": "Start of any goblin's turn: Green mist covers the map until end of round (can't be dispersed by wind). All areas are difficult terrain for non-goblins, and each non-goblin makes a Might test — ≤11: 5 poison damage & weakened until mist disappears; 12–16: weakened until mist disappears; 17+: no effect."
+        }
+      ],
+      "groups": [
+        {
+          "id": "a5-bargnot",
+          "kind": "single",
+          "name": "Queen Bargnot (Goblin Monarch · Group 1)",
+          "role": "Level 1 Leader · Goblin, Humanoid",
+          "stamina": 86,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [
+            {
+              "name": "Meat Shield",
+              "trigger": "A creature targets the monarch with a strike.",
+              "effect": "Melee 1, one ally: The ally is the target of the triggering strike instead."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "Get in Here!",
+              "cost": "1",
+              "effect": "Maneuver (Ranged 20): Two goblin runners appear in unoccupied spaces within distance."
+            }
+          ],
+          "villainActions": [
+            {
+              "order": 1,
+              "name": "What Are You Waiting For?",
+              "effect": "Area 10 burst (each ally in area): Each target can move up to their speed or make a free strike."
+            },
+            {
+              "order": 2,
+              "name": "Focus Fire",
+              "effect": "Ranged 10 (one enemy or object): Each ally within 10 squares of the target can move up to their speed toward the target."
+            },
+            {
+              "order": 3,
+              "name": "Kill!",
+              "effect": "Special: Each enemy in the encounter takes 2 damage for each goblin adjacent to them."
+            }
+          ],
+          "notes": "EV 12. Size 1S, Speed 6 (Climb), Stability 1, Free Strike 4, Imm/Weak —. Stats: M 0, A +3, R +1, I 0, P +3. Signature — Handaxe (2d10+3, Main, Melee 1 or Ranged 5, 2 targets): 7/10/13 damage; one ally within 10 squares can make a free strike. Traits — Crafty (no opportunity attacks from moving); End Effect (at end of each turn, can take 5 unpreventable damage to end one save-ends effect).",
+          "endEffectDamage": 5
+        },
+        {
+          "id": "a5-warriors-1",
+          "kind": "normal",
+          "name": "Goblin Warrior (Group 2)",
+          "count": 2,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Harrier (Goblin, Humanoid) · EV 3. Size 1S, Speed 6 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -1. Signature — Spear Charge (2d10+2, Main, Charge, Melee 1, 1 target): 3/4/5 damage. Malice — Bury the Point (2 Malice, Main, 2d10+2, Melee 1, 1 creature): 5 dmg (M<0 bleeding, save ends) / 6 dmg (M<1 bleeding, save ends) / 7 dmg (M<3 bleeding, save ends). Trait — Crafty: Doesn't provoke opportunity attacks by moving."
+        },
+        {
+          "id": "a5-warriors-2",
+          "kind": "normal",
+          "name": "Goblin Warrior (Group 3)",
+          "count": 2,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Harrier (Goblin, Humanoid) · EV 3. Size 1S, Speed 6 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -1. Signature — Spear Charge (2d10+2, Main, Charge, Melee 1, 1 target): 3/4/5 damage. Malice — Bury the Point (2 Malice, Main, 2d10+2, Melee 1, 1 creature): 5 dmg (M<0 bleeding, save ends) / 6 dmg (M<1 bleeding, save ends) / 7 dmg (M<3 bleeding, save ends). Trait — Crafty: Doesn't provoke opportunity attacks by moving.",
+          "minHeroes": 4
+        },
+        {
+          "id": "a5-assassins-1",
+          "kind": "normal",
+          "name": "Goblin Assassin (Group 4)",
+          "count": 2,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Ambusher (Goblin, Humanoid) · EV 3. Size 1S, Speed 6 (Climb), Stability 0, Free Strike 2, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -2. Signature — Sword Stab (2d10+2, Main, Melee 1, 1 target): 4/6/7 damage (+2 damage if edge or double edge). Malice — Shadow Chains (3 Malice, Main, 2d10+2, Magic, Ranged 10, 3 creatures): 2 corruption (A<0 restrained, save ends) / 4 corruption (A<1 restrained, save ends) / 5 corruption (A<2 restrained, save ends). Traits — Crafty (no opportunity attacks from moving); Slip Away (can attempt to hide even while observed)."
+        },
+        {
+          "id": "a5-assassins-2",
+          "kind": "normal",
+          "name": "Goblin Assassin (Group 5)",
+          "count": 2,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Ambusher (Goblin, Humanoid) · EV 3. Size 1S, Speed 6 (Climb), Stability 0, Free Strike 2, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -2. Signature — Sword Stab (2d10+2, Main, Melee 1, 1 target): 4/6/7 damage (+2 damage if edge or double edge). Malice — Shadow Chains (3 Malice, Main, 2d10+2, Magic, Ranged 10, 3 creatures): 2 corruption (A<0 restrained, save ends) / 4 corruption (A<1 restrained, save ends) / 5 corruption (A<2 restrained, save ends). Traits — Crafty (no opportunity attacks from moving); Slip Away (can attempt to hide even while observed)."
+        },
+        {
+          "id": "a5-cursespitters",
+          "kind": "normal",
+          "name": "Goblin Cursespitter (Group 6)",
+          "count": 3,
+          "stamina": 10,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Hexer (Goblin, Humanoid) · EV 3. Size 1S, Speed 5 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +1, R 0, I +2, P 0. Signature — Eye of Surlach (2d10+2, Main, Magic, Ranged 15, 1 creature): 3 corruption (I<0 weakened, save ends) / 4 corruption (I<1 weakened, save ends) / 5 corruption (I<2 weakened, save ends). Malice — Dizzying Hex (1 Malice, Maneuver, 2d10+2, Magic, Ranged 10, 1 creature): I<0 prone / I<1 prone & can't stand (EoT) / prone & I<2 can't stand (save ends). Trait — Crafty: Doesn't provoke opportunity attacks by moving."
+        },
+        {
+          "id": "a5-stinkers",
+          "kind": "normal",
+          "name": "Goblin Stinker (Group 7)",
+          "count": 2,
+          "stamina": 10,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Controller (Goblin, Humanoid) · EV 3. Size 1S, Speed 5 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +1, R 0, I 0, P +2. Signature — Toxic Winds (2d10+2, Main, Area, Magic, 3 cube within 15, each enemy): 1 poison + slide 1 / 2 poison + slide 2 / 3 poison + slide 3 (1+ Malice: +1 square forced movement to one target per Malice spent). Maneuver — Swamp Gas (Area, Magic, 3 cube within 10): green haze until start of next turn or 0 Stamina (can't be dispersed by wind); difficult terrain for non-goblins, 2 poison damage per square moved. Trait — Crafty: Doesn't provoke opportunity attacks by moving."
+        },
+        {
+          "id": "a5-runners-reinf",
+          "kind": "minion",
+          "name": "Goblin Runner (Group 8 · Reinforcements)",
+          "count": 2,
+          "perMinionStamina": 4,
+          "withCaptain": "Gain an edge on strikes",
+          "isReinforcement": true,
+          "reinforcementNote": "At the end of each round of combat that Queen Bargnot is still fighting the heroes, two goblin runners enter the room.",
+          "notes": "Level 1 Minion Harrier (Goblin, Humanoid) · EV 3/4. Size 1S, Speed 6 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -1. Signature — Club Charge (2d10+2, Main, Charge, Melee 1, 1 target/minion): 1/2/3 damage. Trait — Crafty: Doesn't provoke opportunity attacks by moving."
+        },
+        {
+          "id": "a5-runners-6p",
+          "kind": "minion",
+          "name": "Goblin Runner (6+ Heroes)",
+          "count": 8,
+          "perMinionStamina": 4,
+          "withCaptain": "Gain an edge on strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Harrier (Goblin, Humanoid) · EV 3/4. Size 1S, Speed 6 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +2, R 0, I 0, P -1. Signature — Club Charge (2d10+2, Main, Charge, Melee 1, 1 target/minion): 1/2/3 damage. Trait — Crafty: Doesn't provoke opportunity attacks by moving.",
+          "minHeroes": 6
+        },
+        {
+          "id": "a5-cursespitter-6p",
+          "kind": "normal",
+          "name": "Goblin Cursespitter (6+ Heroes)",
+          "count": 1,
+          "stamina": 10,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Hexer (Goblin, Humanoid) · EV 3. Size 1S, Speed 5 (Climb), Stability 0, Free Strike 1, Imm/Weak —. Stats: M -2, A +1, R 0, I +2, P 0. Signature — Eye of Surlach (2d10+2, Main, Magic, Ranged 15, 1 creature): 3 corruption (I<0 weakened, save ends) / 4 corruption (I<1 weakened, save ends) / 5 corruption (I<2 weakened, save ends). Malice — Dizzying Hex (1 Malice, Maneuver, 2d10+2, Magic, Ranged 10, 1 creature): I<0 prone / I<1 prone & can't stand (EoT) / prone & I<2 can't stand (save ends). Trait — Crafty: Doesn't provoke opportunity attacks by moving.",
+          "minHeroes": 6
+        }
+      ]
+    },
+    {
+      "name": "Encounter A6 — Spider Nest",
+      "subtitle": "Part 3 · Castle Andreas",
+      "notes": "Battle war spiders, spindlegoths, and possibly Queen Bargnot in the cavern beneath Castle Andreas.\n• Webbing: Large patches of the floor are covered in webs (difficult terrain). Spindlegoths have concealment while occupying a webbed square.\n• Tactics: Arachnoids try to restrain prey to feed on later; against nimble heroes, war spiders focus on Trample (5 Malice). If Queen Bargnot fled here from Encounter A5, she CANNOT use Get in Here! down here; she focuses on survival, clings to walls, and yells 'Kill! Kill! Kill!' in Szetch to any other goblins who make it down.\n• Adjustments (base 5 heroes): 6 heroes: +2 spindlegoths as their own group. 4 heroes: -2 spindlegoths. 3 heroes: -1 war spider and -1 spindlegoth.\n• Ending & Victory: Arachnoids fight until heroes leave or all war spiders hit 0 Stamina. If present, Bargnot fights to 0 Stamina in a desperate last stand, and remaining goblins flee/surrender when she falls. Defeat war spiders & spindlegoths: 1 Victory each. Also defeat Queen Bargnot: 2 Victories each.",
+      "maliceMoves": [
+        {
+          "name": "Goblin Mode",
+          "cost": "3",
+          "effect": "Start of any goblin's turn: Each goblin in the encounter gains a +2 bonus to speed until the end of the round."
+        },
+        {
+          "name": "Tiny Stabs",
+          "cost": "5",
+          "effect": "Start of any goblin's turn: Each enemy in the encounter takes 1 damage for each goblin adjacent to them."
+        },
+        {
+          "name": "Swamp Stink",
+          "cost": "7",
+          "effect": "Start of any goblin's turn: Green mist covers the map until end of round (can't be dispersed by wind). All areas are difficult terrain for non-goblins, and each non-goblin makes a Might test — ≤11: 5 poison damage & weakened until mist disappears; 12–16: weakened until mist disappears; 17+: no effect."
+        }
+      ],
+      "groups": [
+        {
+          "id": "a6-spider-1",
+          "kind": "single",
+          "name": "War Spider (Group 1)",
+          "role": "Level 1 Elite Mount · Animal, Goblin",
+          "stamina": 60,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [
+            {
+              "name": "Skitter",
+              "trigger": "The spider or any ally riding the spider takes damage.",
+              "effect": "The damage is halved, and the spider shifts up to 2 squares after the triggering effect resolves."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "Bite (Venomous)",
+              "cost": "2",
+              "effect": "For any tier outcome of Bite, if the target has M<3 they are weakened (save ends)."
+            },
+            {
+              "name": "Trample",
+              "cost": "5",
+              "effect": "Main action (Self): Shift up to speed (7) and use Leg Blade (2d10+2; 6/9/12 damage) against each creature who moves adjacent during the shift (one power roll against all targets)."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 12. Size 3, Speed 7 (Climb), Stability 2, Free Strike 4, Imm/Weak —. Stats: M +2, A +1, R -4, I 0, P -3. Signature — Bite (2d10+2, Main, Melee 1, 1 creature): 7/11/14 poison damage (T3: M<2 weakened, save ends; 2 Malice: M<3 weakened, save ends on any tier). Main — Leg Blade (2d10+2, Melee 1, 2 targets): 6/9/12 damage. Maneuver — Web (3 cube within 1, each creature): A<0/1/2 restrained (save ends); area is difficult terrain for enemies. Traits — Ride Launcher (ally leaping off back jumps up to 6 sq with no test or fall dmg & gains edge on first melee strike that turn); Wide Back (two size 1 allies can share a space while riding)."
+        },
+        {
+          "id": "a6-spider-2",
+          "kind": "single",
+          "name": "War Spider (Group 2)",
+          "role": "Level 1 Elite Mount · Animal, Goblin",
+          "stamina": 60,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [
+            {
+              "name": "Skitter",
+              "trigger": "The spider or any ally riding the spider takes damage.",
+              "effect": "The damage is halved, and the spider shifts up to 2 squares after the triggering effect resolves."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "Bite (Venomous)",
+              "cost": "2",
+              "effect": "For any tier outcome of Bite, if the target has M<3 they are weakened (save ends)."
+            },
+            {
+              "name": "Trample",
+              "cost": "5",
+              "effect": "Main action (Self): Shift up to speed (7) and use Leg Blade (2d10+2; 6/9/12 damage) against each creature who moves adjacent during the shift (one power roll against all targets)."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 12. Size 3, Speed 7 (Climb), Stability 2, Free Strike 4, Imm/Weak —. Stats: M +2, A +1, R -4, I 0, P -3. Signature — Bite (2d10+2, Main, Melee 1, 1 creature): 7/11/14 poison damage (T3: M<2 weakened, save ends; 2 Malice: M<3 weakened, save ends on any tier). Main — Leg Blade (2d10+2, Melee 1, 2 targets): 6/9/12 damage. Maneuver — Web (3 cube within 1, each creature): A<0/1/2 restrained (save ends); area is difficult terrain for enemies. Traits — Ride Launcher (ally leaping off back jumps up to 6 sq with no test or fall dmg & gains edge on first melee strike that turn); Wide Back (two size 1 allies can share a space while riding).",
+          "minHeroes": 4
+        },
+        {
+          "id": "a6-spindlegoths",
+          "kind": "normal",
+          "name": "Spindlegoth (Group 3)",
+          "count": 2,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Ambusher (Beast, Ruinborn) · EV 3. Size 1S, Speed 7 (Climb), Stability 1, Free Strike 2, Imm Poison 2, Weak —. Stats: M -1, A +2, R 0, I 0, P -2. Signature — Choking Thread (2d10+2, Main, Ranged 5, 1 target): 14 [sic: printed as 14] dmg / 6 dmg (M<1 restrained, save ends) / 7 dmg (M<2 restrained, save ends); restrained target is suffocating; if it fails to restrain, shift up to 2 sq and can attempt to hide. Malice — Thread Whip (3 Malice, Maneuver, 2d10+2, 1 burst, each enemy): Vertical slide 1/2/3. Maneuver — Tightwire (Self): Shift up to speed (7), can rise vertically, must end on solid surface. Trait — Needlefoot: Ignores difficult terrain; while climbing, surface of each square entered takes 1 damage.",
+          "minHeroes": 5
+        },
+        {
+          "id": "a6-bargnot",
+          "kind": "single",
+          "name": "Queen Bargnot (Goblin Monarch · Group 4 Optional)",
+          "role": "Level 1 Leader · Goblin, Humanoid",
+          "stamina": 86,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": true,
+          "reinforcementNote": "Optional: Present only if Queen Bargnot fled down the chute from Encounter A5 (carry over her remaining Stamina from A5; cannot use Get in Here! in this cavern).",
+          "reactions": [
+            {
+              "name": "Meat Shield",
+              "trigger": "A creature targets the monarch with a strike.",
+              "effect": "Melee 1, one ally: The ally is the target of the triggering strike instead."
+            }
+          ],
+          "maliceMoves": [],
+          "villainActions": [
+            {
+              "order": 1,
+              "name": "What Are You Waiting For?",
+              "effect": "Area 10 burst (each ally in area): Each target can move up to their speed or make a free strike."
+            },
+            {
+              "order": 2,
+              "name": "Focus Fire",
+              "effect": "Ranged 10 (one enemy or object): Each ally within 10 squares of the target can move up to their speed toward the target."
+            },
+            {
+              "order": 3,
+              "name": "Kill",
+              "effect": "Special: Each enemy in the encounter takes 2 damage for each goblin adjacent to them."
+            }
+          ],
+          "notes": "EV 12. Size 1S, Speed 6 (Climb), Stability 1, Free Strike 4, Imm/Weak —. Stats: M 0, A +3, R +1, I 0, P +3. Signature — Handaxe (2d10+3, Main, Melee 1 or Ranged 5, 2 targets): 7/10/13 damage; one ally within 10 squares can make a free strike. Traits — Crafty (no opportunity attacks from moving); End Effect (at end of each turn, can take 5 unpreventable damage to end one save-ends effect). Note: Cannot use Get in Here! (1 Malice) down here in A6.",
+          "endEffectDamage": 5
+        },
+        {
+          "id": "a6-spindlegoths-6p",
+          "kind": "normal",
+          "name": "Spindlegoth (6+ Heroes)",
+          "count": 2,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Ambusher (Beast, Ruinborn) · EV 3. Size 1S, Speed 7 (Climb), Stability 1, Free Strike 2, Imm Poison 2, Weak —. Stats: M -1, A +2, R 0, I 0, P -2. Signature — Choking Thread (2d10+2, Main, Ranged 5, 1 target): 14 [sic: printed as 14] dmg / 6 dmg (M<1 restrained, save ends) / 7 dmg (M<2 restrained, save ends); restrained target is suffocating; if it fails to restrain, shift up to 2 sq and can attempt to hide. Malice — Thread Whip (3 Malice, Maneuver, 2d10+2, 1 burst, each enemy): Vertical slide 1/2/3. Maneuver — Tightwire (Self): Shift up to speed (7), can rise vertically, must end on solid surface. Trait — Needlefoot: Ignores difficult terrain; while climbing, surface of each square entered takes 1 damage.",
+          "minHeroes": 6
+        }
+      ]
+    }
+  ]
+}

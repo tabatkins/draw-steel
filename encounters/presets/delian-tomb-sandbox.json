@@ -1,0 +1,1256 @@
+{
+  "title": "Delian Tomb — Broadhurst Environs",
+  "presets": [
+    {
+      "name": "Arixx Nest",
+      "subtitle": "Sandbox · Arixx Nest",
+      "notes": "Solo boss encounter beneath the ground.\n• Terrain — Animal Remains: Force moving a creature into a wall containing cattle ribs deals 3 damage.\n• Terrain — Weakened Floor: Moving onto a weakened square drops the creature into a 4-square-deep pit (climbing out requires no test).\n• Tactics: Opens with Claw Swing against multiple targets and stays on the surface for Acid Spew, then grabs the nearest creature and uses the Dig maneuver to drag them underground to feast. Reemerges at end of round 2 via Sinkhole; round 3 uses Acid and Claws. Above ground, spends Malice on Solo Action plus Dirt Devil or Geyser against hard-to-reach foes.\n• Adjustments: 4 heroes — Arixx has 120 Stamina. 3 heroes — Arixx has 80 Stamina and cannot use Solo Action.\n• Ending & Victories: Fights to 0 Stamina (doesn't pursue if heroes flee the nest). Victory award: 2 Victories each.",
+      "maliceMoves": [
+        {
+          "name": "Burning Maw",
+          "cost": "3",
+          "effect": "Start of arixx's turn: Next strike gains an edge and deals an extra 3 acid damage."
+        },
+        {
+          "name": "Geyser",
+          "cost": "5",
+          "effect": "Start of arixx's turn: Hot gas bursts from a 3×3 area anywhere on the surface. Each enemy makes an Agility test — T1: 4 dmg, vertical push 5; T2: 4 dmg, vertical push 3; T3: shifts to nearest unoccupied space outside area."
+        },
+        {
+          "name": "Solo Action",
+          "cost": "5",
+          "effect": "Start of arixx's turn: Takes an additional main action on this turn (usable even if dazed)."
+        },
+        {
+          "name": "Earth Sink",
+          "cost": "7",
+          "effect": "Start of arixx's turn: Map quakes and sinks. Grounded creatures with A < 1 are knocked prone. Until encounter end, non-burrowing grounded creatures spend +1 square of movement to leave their starting space (+2 if prone or underground); starting and ending in the same grounded space sinks them 1 square into the ground."
+        }
+      ],
+      "groups": [
+        {
+          "id": "arixx",
+          "kind": "single",
+          "name": "Arixx",
+          "role": "Level 1 Solo · Arixx, Beast",
+          "stamina": 200,
+          "isSolo": true,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [
+            {
+              "name": "Skitter",
+              "trigger": "When the arixx takes damage.",
+              "effect": "Halves the damage and shifts up to 3 squares after the triggering effect resolves."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "Dirt Devil",
+              "cost": "3",
+              "effect": "Main action (Area, 3 burst; each enemy; double edge if started turn underground): T1: 4 dmg; T2: 6 dmg, push 2; T3: 7 dmg, push 4. Area becomes difficult terrain."
+            }
+          ],
+          "villainActions": [
+            {
+              "order": 1,
+              "name": "Acid Spew",
+              "effect": "2d10 + 3 (Area, Weapon; 10×2 line within 1; each creature & object): T1: 5 acid; T2: 8 acid; T3: 11 acid. Area is covered in acid until encounter end (2 acid dmg when an enemy enters first time in a round or starts turn there)."
+            },
+            {
+              "order": 2,
+              "name": "Sinkhole",
+              "effect": "Self: Shifts up to speed. If ending underground within 2 squares of a creature, uses Bite against them and can then use the Dig maneuver."
+            },
+            {
+              "order": 3,
+              "name": "Acid and Claws",
+              "effect": "2d10 + 3 (Area, Weapon; 2 burst; each creature): T1: 5 acid, M < 1 weakened (save ends); T2: 8 acid, M < 2 weakened (save ends); T3: 11 acid, M < 3 weakened (save ends)."
+            }
+          ],
+          "notes": "EV 36 | Size 2, Speed 5 (Burrow), Stability 2, Free Strike 5 | Imm: —, Weak: — | M +3, A +1, R -3, I +1, P -4.\n• Solo Monster: Two non-consecutive turns/round; End Effect (end of each turn, take 5 unreduceable dmg to end one save-ends effect).\n• Earthwalk: Earth/loose rock difficult terrain costs no extra movement.\n• Soft Underbelly: Prone creatures making melee strikes against the arixx have a double edge instead of a bane.\n• Bite (Signature, 2d10+3, Melee 2, 1 target): 9 / 13 / 16 dmg + grabbed (size 1 grabbed target takes 3 acid dmg at start of each turn).\n• Claw Swing (Main, 2d10+3, Melee 2, 2 targets): 5 (A<1 grabbed) / 8 (A<2 grabbed) / 11 (A<3 grabbed); vertically slides each grabbed target up to 3.\n• Spitfire (Main, 2d10+3, Ranged 10, 2 targets): 4 / 6 / 7 acid dmg (T3 prone); ground beneath each target becomes burning acid until encounter end (2 acid dmg on first entry/round or start of turn).\n• Dust Cloud (Maneuver, 1 burst): Dust fills area until start of next turn, then moves up to speed; enemies in area or targeting creatures in area take a bane on power rolls.",
+          "endEffectDamage": 5
+        }
+      ]
+    },
+    {
+      "name": "Taking a Swim",
+      "subtitle": "Sandbox · Fort Forsaken",
+      "notes": "Water crossing approach to Fort Forsaken against clawfish and lookout Skewra.\n• Reinforcements: At the start of each round if a hero is in the water, another squad of 8 clawfish appears (continues until all clawfish are dead or 48 total clawfish have appeared — 5 reinforcement waves).\n• Tactics: Clawfish rush the nearest hero and fight to the death. If Skewra wakes and sees heroes on a raft, she lights a torch and shoots a burning arrow to ignite it; keeps firing until at least 2 heroes reach shore, then runs toward the gate to raise the alarm.\n• Adjustments: 6 heroes — add 8 clawfish at encounter start. 4 heroes — remove 8 clawfish from encounter start. 3 heroes — remove 8 clawfish from start, and only 4 clawfish arrive per round.\n• Ending & Victories: Ends when heroes arrive safely on the island. Victory award: 1 Victory each.",
+      "maliceMoves": [
+        {
+          "name": "Alchemical Device",
+          "cost": "3",
+          "effect": "Start of human's turn (non-minion only; Maneuver, 2d10+2, 3 cube within 10; each enemy & object): T1: 4 corruption, A < 0 slowed (save ends); T2: 6 corruption, A < 1 slowed (save ends); T3: 9 corruption, A < 2 restrained (save ends)."
+        },
+        {
+          "name": "Exploit Opening",
+          "cost": "5",
+          "effect": "Start of human's turn: Each human acting this turn gains an edge on abilities until end of turn, or a double edge against any enemy affected by a condition."
+        },
+        {
+          "name": "Staying Power",
+          "cost": "7",
+          "effect": "Start of human's turn: Each non-minion human in the encounter regains Stamina equal to 5 × their level."
+        }
+      ],
+      "groups": [
+        {
+          "id": "swim-skewra",
+          "kind": "single",
+          "name": "Skewra (Human Archer)",
+          "role": "Level 1 Minion Artillery · Human, Humanoid",
+          "stamina": 3,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [],
+          "maliceMoves": [],
+          "villainActions": [],
+          "notes": "Uses Human Archer minion stat block (cannot use Alchemical Device or benefit from Staying Power). Size 1M, Speed 5, Stability 0, Free Strike 2 | Imm: Corruption 1, psychic 1 | M 0, A +2, R 0, I 0, P 0 | With Captain: +5 bonus to ranged distance.\n• Crossbow (Signature, 2d10+2, Ranged 10, 1 target): 2 / 4 / 5 dmg.\n• Supernatural Insight: Ignores concealment granted by a supernatural effect.\n• Tactics: Fires burning arrows at raft; retreats to gate to raise alarm once ≥2 heroes reach shore."
+        },
+        {
+          "id": "swim-clawfish-1",
+          "kind": "minion",
+          "name": "Clawfish (Group 2)",
+          "count": 8,
+          "perMinionStamina": 5,
+          "withCaptain": "Gain an edge on Strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Brute (Angulotl, Animal) | EV 3 per 4 | Size 1S, Speed 5 (Climb, Swim), Stability 0, Free Strike 2 | Imm: Lightning 3, poison 2 | M 0, A +2, R -3, I -2, P +1.\n• Hookclaw (Signature, 2d10+2, Melee 1, 1 target/minion): 2 / 4 / 5 dmg + grabbed (grabbed target takes 2 lightning dmg at start of each turn).\n• Shocking: At start of each turn, deals 2 lightning dmg to each wet enemy within 2 squares.",
+          "minHeroes": 5
+        },
+        {
+          "id": "swim-clawfish-r1",
+          "kind": "minion",
+          "name": "Clawfish (Group 3 — Wave 1)",
+          "count": 8,
+          "perMinionStamina": 5,
+          "withCaptain": "Gain an edge on Strikes",
+          "isReinforcement": true,
+          "reinforcementNote": "Arrives at start of round if a hero is in the water (stop if all clawfish are dead; max 48 total; 4 per wave for 3 heroes).",
+          "notes": "Level 1 Minion Brute (Angulotl, Animal) | Size 1S, Speed 5 (Climb, Swim), Stability 0, Free Strike 2 | Imm: Lightning 3, poison 2.\n• Hookclaw (2d10+2, Melee 1): 2 / 4 / 5 dmg + grabbed (2 lightning dmg/turn start).\n• Shocking: 2 lightning dmg at turn start to each wet enemy within 2 squares."
+        },
+        {
+          "id": "swim-clawfish-r2",
+          "kind": "minion",
+          "name": "Clawfish (Group 4 — Wave 2)",
+          "count": 8,
+          "perMinionStamina": 5,
+          "withCaptain": "Gain an edge on Strikes",
+          "isReinforcement": true,
+          "reinforcementNote": "Arrives at start of round if a hero is in the water (stop if all clawfish are dead; max 48 total; 4 per wave for 3 heroes).",
+          "notes": "Level 1 Minion Brute (Angulotl, Animal) | Size 1S, Speed 5 (Climb, Swim), Stability 0, Free Strike 2 | Imm: Lightning 3, poison 2.\n• Hookclaw (2d10+2, Melee 1): 2 / 4 / 5 dmg + grabbed (2 lightning dmg/turn start).\n• Shocking: 2 lightning dmg at turn start to each wet enemy within 2 squares."
+        },
+        {
+          "id": "swim-clawfish-r3",
+          "kind": "minion",
+          "name": "Clawfish (Group 5 — Wave 3)",
+          "count": 8,
+          "perMinionStamina": 5,
+          "withCaptain": "Gain an edge on Strikes",
+          "isReinforcement": true,
+          "reinforcementNote": "Arrives at start of round if a hero is in the water (stop if all clawfish are dead; max 48 total; 4 per wave for 3 heroes).",
+          "notes": "Level 1 Minion Brute (Angulotl, Animal) | Size 1S, Speed 5 (Climb, Swim), Stability 0, Free Strike 2 | Imm: Lightning 3, poison 2.\n• Hookclaw (2d10+2, Melee 1): 2 / 4 / 5 dmg + grabbed (2 lightning dmg/turn start).\n• Shocking: 2 lightning dmg at turn start to each wet enemy within 2 squares."
+        },
+        {
+          "id": "swim-clawfish-r4",
+          "kind": "minion",
+          "name": "Clawfish (Group 6 — Wave 4)",
+          "count": 8,
+          "perMinionStamina": 5,
+          "withCaptain": "Gain an edge on Strikes",
+          "isReinforcement": true,
+          "reinforcementNote": "Arrives at start of round if a hero is in the water (stop if all clawfish are dead; max 48 total; 4 per wave for 3 heroes).",
+          "notes": "Level 1 Minion Brute (Angulotl, Animal) | Size 1S, Speed 5 (Climb, Swim), Stability 0, Free Strike 2 | Imm: Lightning 3, poison 2.\n• Hookclaw (2d10+2, Melee 1): 2 / 4 / 5 dmg + grabbed (2 lightning dmg/turn start).\n• Shocking: 2 lightning dmg at turn start to each wet enemy within 2 squares."
+        },
+        {
+          "id": "swim-clawfish-r5",
+          "kind": "minion",
+          "name": "Clawfish (Group 7 — Wave 5)",
+          "count": 8,
+          "perMinionStamina": 5,
+          "withCaptain": "Gain an edge on Strikes",
+          "isReinforcement": true,
+          "reinforcementNote": "Final wave (48 total) — arrives at start of round if a hero is in the water (stop if all clawfish are dead; 4 per wave for 3 heroes).",
+          "notes": "Level 1 Minion Brute (Angulotl, Animal) | Size 1S, Speed 5 (Climb, Swim), Stability 0, Free Strike 2 | Imm: Lightning 3, poison 2.\n• Hookclaw (2d10+2, Melee 1): 2 / 4 / 5 dmg + grabbed (2 lightning dmg/turn start).\n• Shocking: 2 lightning dmg at turn start to each wet enemy within 2 squares."
+        },
+        {
+          "id": "swim-clawfish-6p",
+          "kind": "minion",
+          "name": "Clawfish (6+ Heroes)",
+          "count": 8,
+          "perMinionStamina": 5,
+          "withCaptain": "Gain an edge on Strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Brute (Angulotl, Animal) | EV 3 per 4 | Size 1S, Speed 5 (Climb, Swim), Stability 0, Free Strike 2 | Imm: Lightning 3, poison 2 | M 0, A +2, R -3, I -2, P +1.\n• Hookclaw (Signature, 2d10+2, Melee 1, 1 target/minion): 2 / 4 / 5 dmg + grabbed (grabbed target takes 2 lightning dmg at start of each turn).\n• Shocking: At start of each turn, deals 2 lightning dmg to each wet enemy within 2 squares.",
+          "minHeroes": 6
+        }
+      ]
+    },
+    {
+      "name": "Within the Palisade",
+      "subtitle": "Sandbox · Fort Forsaken",
+      "notes": "Courtyard battle against the Forsaken Wraiths garrison (starting positions depend on where alarm is raised).\n• Terrain — Fort Door: Wooden planks pulled into place during an attack (40 Stamina; moderate Might test to force: T1 doesn't budge; T2 begins to break, one more 12+ breaks it; T3 falls aside).\n• Terrain — Cookfire (mess tent): First time touching on a turn or starting turn touching deals 2 fire damage.\n• Terrain — Training Grounds: Force moving a creature into a fighting dummy space deals an extra 5 damage and destroys the dummy.\n• Tactics: If heroes are outside when alarmed, trickshot, archers, and rogues climb the palisade for ranged fire while Kora and raiders bar and defend the door. If heroes are inside, raiders and Kora engage in melee while others use ranged attacks; bandits spread damage across all heroes.\n• Adjustments: 6 heroes — add 1 human trickshot as their own group. 4 heroes — remove 8 human raiders. 3 heroes — remove 16 human raiders.\n• Ending & Victories: When heroes outnumber the bandits, remaining bandits flee. Victory award: 1 Victory each.",
+      "maliceMoves": [
+        {
+          "name": "Alchemical Device",
+          "cost": "3",
+          "effect": "Start of human's turn (non-minion only; Maneuver, 2d10+2, 3 cube within 10; each enemy & object): T1: 4 corruption, A < 0 slowed (save ends); T2: 6 corruption, A < 1 slowed (save ends); T3: 9 corruption, A < 2 restrained (save ends)."
+        },
+        {
+          "name": "Exploit Opening",
+          "cost": "5",
+          "effect": "Start of human's turn: Each human acting this turn gains an edge on abilities until end of turn, or a double edge against any enemy affected by a condition."
+        },
+        {
+          "name": "Staying Power",
+          "cost": "7",
+          "effect": "Start of human's turn: Each non-minion human in the encounter regains Stamina equal to 5 × their level."
+        }
+      ],
+      "groups": [
+        {
+          "id": "palisade-kora",
+          "kind": "single",
+          "name": "Kora (Human Scoundrel)",
+          "role": "Level 1 Platoon Ambusher · Human, Humanoid",
+          "stamina": 30,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [],
+          "maliceMoves": [
+            {
+              "name": "Rapier and Dagger (Empowered)",
+              "cost": "2",
+              "effect": "If Rapier and Dagger gains an edge or has a double edge, it deals an extra 2 damage."
+            },
+            {
+              "name": "Dagger Storm",
+              "cost": "5",
+              "effect": "Main action: Uses Rapier and Dagger against up to three targets, shifting up to 2 squares before or after each strike."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 6 | Size 1M, Speed 5, Stability 0, Free Strike 4 | Imm: Corruption 1, psychic 1 | M 0, A +2, R 0, I 0, P +1.\n• Rapier and Dagger (Signature, 2d10+2, Melee 1, 1 target): 6 / 9 / 12 dmg (2 Malice: +2 dmg with edge/double edge).\n• Supernatural Insight: Ignores concealment granted by a supernatural effect."
+        },
+        {
+          "id": "palisade-berrick",
+          "kind": "single",
+          "name": "Berrick (Human Trickshot)",
+          "role": "Level 1 Platoon Artillery · Human, Humanoid",
+          "stamina": 20,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [],
+          "maliceMoves": [
+            {
+              "name": "Trick Crossbow (Extra Target)",
+              "cost": "3",
+              "effect": "Trick Crossbow targets one additional target."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 6 | Size 1M, Speed 5, Stability 0, Free Strike 4 | Imm: Corruption 1, psychic 1 | M 0, A +2, R 0, I +1, P 0.\n• Trick Crossbow (Signature, 2d10+2, Melee 1 or Ranged 15, 1 target): 6 / 9 / 12 dmg; ignores cover and concealment (3 Malice: +1 target).\n• Supernatural Insight: Ignores concealment granted by a supernatural effect."
+        },
+        {
+          "id": "palisade-raiders-1",
+          "kind": "minion",
+          "name": "Human Raider (Group 3)",
+          "count": 8,
+          "perMinionStamina": 4,
+          "withCaptain": "Gain an edge on strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Harrier (Human, Humanoid) | EV 3 per 4 | Size 1M, Speed 7, Stability 0, Free Strike 1 | Imm: Corruption 1, psychic 1 | M 0, A +2, R 0, I 0, P 0.\n• Handaxes (Signature, 2d10+2, Charge, Melee 1, 1 target/minion): 1 / 2 / 3 dmg; on a charge, can make a ranged free strike before using.\n• Supernatural Insight: Ignores concealment granted by a supernatural effect."
+        },
+        {
+          "id": "palisade-raiders-2",
+          "kind": "minion",
+          "name": "Human Raider (Group 4)",
+          "count": 8,
+          "perMinionStamina": 4,
+          "withCaptain": "Gain an edge on strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Harrier (Human, Humanoid) | Size 1M, Speed 7, Stability 0, Free Strike 1 | Imm: Corruption 1, psychic 1.\n• Handaxes (2d10+2, Charge, Melee 1): 1 / 2 / 3 dmg; ranged free strike before charge.\n• Supernatural Insight: Ignores supernatural concealment.",
+          "minHeroes": 4
+        },
+        {
+          "id": "palisade-raiders-3",
+          "kind": "minion",
+          "name": "Human Raider (Group 5)",
+          "count": 8,
+          "perMinionStamina": 4,
+          "withCaptain": "Gain an edge on strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Harrier (Human, Humanoid) | Size 1M, Speed 7, Stability 0, Free Strike 1 | Imm: Corruption 1, psychic 1.\n• Handaxes (2d10+2, Charge, Melee 1): 1 / 2 / 3 dmg; ranged free strike before charge.\n• Supernatural Insight: Ignores supernatural concealment.",
+          "minHeroes": 5
+        },
+        {
+          "id": "palisade-archers",
+          "kind": "minion",
+          "name": "Human Archer (Group 6)",
+          "count": 8,
+          "perMinionStamina": 3,
+          "withCaptain": "+5 bonus to ranged distance",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Artillery (Human, Humanoid) | EV 3 per 4 | Size 1M, Speed 5, Stability 0, Free Strike 2 | Imm: Corruption 1, psychic 1 | M 0, A +2, R 0, I 0, P 0.\n• Crossbow (Signature, 2d10+2, Ranged 10, 1 target/minion): 2 / 4 / 5 dmg.\n• Supernatural Insight: Ignores concealment granted by a supernatural effect."
+        },
+        {
+          "id": "palisade-rogues",
+          "kind": "minion",
+          "name": "Human Rogue (Group 7)",
+          "count": 8,
+          "perMinionStamina": 4,
+          "withCaptain": "Gain an edge on strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Ambusher (Human, Humanoid) | EV 3 per 4 | Size 1M, Speed 7, Stability 0, Free Strike 2 | Imm: Corruption 1, psychic 1 | M 0, A +2, R 0, I 0, P +1.\n• Concealed Dagger (Signature, 2d10+2, Melee 1 or Ranged 5, 1 target/minion): 1 / 2 / 3 dmg (+3 extra dmg if disguised or hidden).\n• Supernatural Insight: Ignores concealment granted by a supernatural effect."
+        },
+        {
+          "id": "palisade-trickshot-6p",
+          "kind": "single",
+          "name": "Human Trickshot (6+ Heroes)",
+          "role": "Level 1 Platoon Artillery · Human, Humanoid",
+          "stamina": 20,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [],
+          "maliceMoves": [
+            {
+              "name": "Trick Crossbow (Extra Target)",
+              "cost": "3",
+              "effect": "Trick Crossbow targets one additional target."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 6 | Size 1M, Speed 5, Stability 0, Free Strike 4 | Imm: Corruption 1, psychic 1 | M 0, A +2, R 0, I +1, P 0.\n• Trick Crossbow (Signature, 2d10+2, Melee 1 or Ranged 15, 1 target): 6 / 9 / 12 dmg; ignores cover and concealment (3 Malice: +1 target).\n• Supernatural Insight: Ignores concealment granted by a supernatural effect.",
+          "minHeroes": 6
+        }
+      ]
+    },
+    {
+      "name": "Encounter F1 — Fort Forsaken",
+      "subtitle": "Sandbox · Fort Forsaken",
+      "notes": "Battle against Thurston of the Forsaken Wraiths and his raider squad.\n• Reinforcements: At the start of round 3, Aldiva (human bandit chief) and Laesi arrive from F2 if they are still alive.\n• Tactics: Thurston engages the hero with the highest Stamina while the raiders spread out to fight as many heroes as possible.\n• Adjustments: Only applies for 4 or 3 heroes if reinforcements arrive (use F2 adjustments: 4 heroes — Aldiva has 80 Stamina; 3 heroes — Aldiva has 40 Stamina and Laesi has 30 Stamina).\n• Ending & Victories: When Thurston drops to 0 Stamina, the raiders flee unless reinforcements have arrived; otherwise all bandits fight to the death. Victory award: 1 Victory each (or 2 Victories each if reinforcements are also defeated).",
+      "maliceMoves": [
+        {
+          "name": "Alchemical Device",
+          "cost": "3",
+          "effect": "Start of human's turn (non-minion only; Maneuver, 2d10+2, 3 cube within 10; each enemy & object): T1: 4 corruption, A < 0 slowed (save ends); T2: 6 corruption, A < 1 slowed (save ends); T3: 9 corruption, A < 2 restrained (save ends)."
+        },
+        {
+          "name": "Exploit Opening",
+          "cost": "5",
+          "effect": "Start of human's turn: Each human acting this turn gains an edge on abilities until end of turn, or a double edge against any enemy affected by a condition."
+        },
+        {
+          "name": "Staying Power",
+          "cost": "7",
+          "effect": "Start of human's turn: Each non-minion human in the encounter regains Stamina equal to 5 × their level."
+        }
+      ],
+      "groups": [
+        {
+          "id": "f1-raiders",
+          "kind": "minion",
+          "name": "Human Raider",
+          "count": 4,
+          "perMinionStamina": 4,
+          "withCaptain": "Gain an edge on strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Harrier (Human, Humanoid) | EV 3 per 4 | Size 1M, Speed 7, Stability 0, Free Strike 1 | Imm: Corruption 1, psychic 1 | M 0, A +2, R 0, I 0, P 0.\n• Captain: Thurston grants an edge on strikes.\n• Handaxes (Signature, 2d10+2, Charge, Melee 1, 1 target/minion): 1 / 2 / 3 dmg; on a charge, can make a ranged free strike before using.\n• Supernatural Insight: Ignores concealment granted by a supernatural effect."
+        },
+        {
+          "id": "f1-thurston",
+          "kind": "single",
+          "name": "Thurston (Human Knave)",
+          "role": "Level 2 Platoon Defender · Human, Humanoid",
+          "stamina": 50,
+          "isSolo": false,
+          "isCaptain": true,
+          "attachedToGroupId": "f1-raiders",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [],
+          "maliceMoves": [],
+          "villainActions": [],
+          "notes": "EV 8 | Captain of Human Raiders (grants them an edge on strikes) | Size 1M, Speed 5, Stability 0, Free Strike 4 | Imm: Corruption 2, psychic 2 | M +2, A 0, R +1, I 0, P 0.\n• Morningstar and Javelin (Signature, 2d10+2, Melee 1 or Ranged 5, 1 target): 6 / 9 / 12 dmg (T3: M < 2 double bane on target's next power roll); target is taunted (EoT).\n• I'm Your Enemy: Whenever an adjacent taunted creature deals damage to someone other than Thurston, Thurston can make a free strike against them.\n• Overwhelm: An enemy who starts their turn adjacent to Thurston can't shift.\n• Supernatural Insight: Ignores supernatural concealment."
+        },
+        {
+          "id": "f1-aldiva",
+          "kind": "single",
+          "name": "Aldiva (Human Bandit Chief)",
+          "role": "Level 3 Leader · Human, Humanoid",
+          "stamina": 120,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": true,
+          "reinforcementNote": "Arrives at start of round 3 if alive (4 heroes: 80 Stamina; 3 heroes: 40 Stamina).",
+          "reactions": [
+            {
+              "name": "Bloodstones",
+              "trigger": "When Aldiva makes a power roll.",
+              "effect": "Takes 5 corruption damage (cannot be reduced) and increases the outcome of the power roll by one tier."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "Whip and Magic Longsword (Extra Target)",
+              "cost": "2",
+              "effect": "Whip and Magic Longsword targets one additional target."
+            },
+            {
+              "name": "Kneel, Peasant! (Area Burst)",
+              "cost": "2",
+              "effect": "Gains Area keyword, loses Melee keyword, and becomes a 1 burst targeting each enemy in the area."
+            }
+          ],
+          "villainActions": [
+            {
+              "order": 1,
+              "name": "Shoot!",
+              "effect": "Area, 10 burst (each artillery ally): Each target makes a ranged free strike."
+            },
+            {
+              "order": 2,
+              "name": "Form Up!",
+              "effect": "Area, 10 burst (each ally): Each target shifts up to speed. Until encounter end, while Aldiva or any ally is adjacent to a target, they have damage immunity 2."
+            },
+            {
+              "order": 3,
+              "name": "Lead From the Front",
+              "effect": "Self: Shifts up to 10 squares. During or after movement, uses Whip and Magic Longsword against up to 4 targets; one ally adjacent to each target can make a free strike against that target."
+            }
+          ],
+          "notes": "EV 20 | Size 1M, Speed 5, Stability 2, Free Strike 5 | Imm: Corruption 4, psychic 4 | M +2, A +3, R +2, I +3, P +2.\n• End Effect: End of turn, take 5 unreduceable dmg to end one save-ends effect.\n• Supernatural Insight: Ignores supernatural concealment.\n• Whip and Magic Longsword (Signature, 2d10+2, 1 burst, 2 targets): 8 (pull 1) / 12 (pull 2) / 15 (pull 3); target adjacent afterward takes 3 corruption dmg.\n• Kneel, Peasant! (Maneuver, Melee 1, 1 enemy): Push 1 (M<1 prone) / Push 2 (M<2 prone) / Push 4 (M<3 prone).",
+          "endEffectDamage": 5
+        },
+        {
+          "id": "f1-laesi",
+          "kind": "single",
+          "name": "Laesi",
+          "role": "Level 2 Elite Harrier · Humanoid, Rival",
+          "stamina": 80,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": true,
+          "reinforcementNote": "Arrives at start of round 3 if alive (3 heroes: 30 Stamina).",
+          "reactions": [],
+          "maliceMoves": [
+            {
+              "name": "Numb",
+              "cost": "2",
+              "effect": "Maneuver (2d10+2, Psionic, Melee 1, 1 target): T1: 7 dmg, R < 0 slowed (EoT); T2: 10 dmg, R < 1 slowed (EoT); T3: 13 dmg, R < 2 dazed and slowed (EoT)."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 16 | Size 1M, Speed 7, Stability 3, Free Strike 5 | Imm: — | M 0, A +2, R +1, I +2, P 0.\n• Nimble Step (Signature, 2d10+2, Melee 1, 2 targets): 7 (shift 2) / 10 (shift 3) / 13 (shift 4).\n• Determination (Maneuver, Self): Ends frightened, slowed, or weakened on herself.\n• Inertial Shield: First time each round targeted by a damage-dealing strike, halves the damage.\n• Rivalry: At encounter start, picks 1 creature in line of effect; both add 1d3 to power rolls against each other."
+        }
+      ]
+    },
+    {
+      "name": "Encounter F2 — Fort Forsaken",
+      "subtitle": "Sandbox · Fort Forsaken",
+      "notes": "Battle against Aldiva, leader of the Forsaken Wraiths, and her lieutenant Laesi (plus Brune if present).\n• Tactics: Engage in melee, using forced movement and shifts to escape out into the palisade courtyard for help from other bandits (see Within the Palisade). Once supported by allies, Aldiva uses Kneel, Peasant! before Whip and Magic Longsword against prone targets; Laesi focuses on Nimble Step for max damage; Brune (if present) uses Butcher Knife or Grab to hold humanoid shields.\n• Adjustments: 4 heroes — Aldiva has 80 Stamina. 3 heroes — Aldiva has 40 Stamina and Laesi has 30 Stamina.\n• Ending & Victories: Ends when Aldiva and Laesi are reduced to 0 Stamina. Victory award: 1 Victory each.",
+      "maliceMoves": [
+        {
+          "name": "Alchemical Device",
+          "cost": "3",
+          "effect": "Start of human's turn (non-minion only; Maneuver, 2d10+2, 3 cube within 10; each enemy & object): T1: 4 corruption, A < 0 slowed (save ends); T2: 6 corruption, A < 1 slowed (save ends); T3: 9 corruption, A < 2 restrained (save ends)."
+        },
+        {
+          "name": "Exploit Opening",
+          "cost": "5",
+          "effect": "Start of human's turn: Each human acting this turn gains an edge on abilities until end of turn, or a double edge against any enemy affected by a condition."
+        },
+        {
+          "name": "Staying Power",
+          "cost": "7",
+          "effect": "Start of human's turn: Each non-minion human in the encounter regains Stamina equal to 5 × their level."
+        }
+      ],
+      "groups": [
+        {
+          "id": "f2-aldiva",
+          "kind": "single",
+          "name": "Aldiva (Human Bandit Chief)",
+          "role": "Level 3 Leader · Human, Humanoid",
+          "stamina": 120,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [
+            {
+              "name": "Bloodstones",
+              "trigger": "When Aldiva makes a power roll.",
+              "effect": "Takes 5 corruption damage (cannot be reduced) and increases the outcome of the power roll by one tier."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "Whip and Magic Longsword (Extra Target)",
+              "cost": "2",
+              "effect": "Whip and Magic Longsword targets one additional target."
+            },
+            {
+              "name": "Kneel, Peasant! (Area Burst)",
+              "cost": "2",
+              "effect": "Gains Area keyword, loses Melee keyword, and becomes a 1 burst targeting each enemy in the area."
+            }
+          ],
+          "villainActions": [
+            {
+              "order": 1,
+              "name": "Shoot!",
+              "effect": "Area, 10 burst (each artillery ally): Each target makes a ranged free strike."
+            },
+            {
+              "order": 2,
+              "name": "Form Up!",
+              "effect": "Area, 10 burst (each ally): Each target shifts up to speed. Until encounter end, while Aldiva or any ally is adjacent to a target, they have damage immunity 2."
+            },
+            {
+              "order": 3,
+              "name": "Lead From the Front",
+              "effect": "Self: Shifts up to 10 squares. During or after movement, uses Whip and Magic Longsword against up to 4 targets; one ally adjacent to each target can make a free strike against that target."
+            }
+          ],
+          "notes": "EV 20 | Size 1M, Speed 5, Stability 2, Free Strike 5 | Imm: Corruption 4, psychic 4 | M +2, A +3, R +2, I +3, P +2.\n• End Effect: End of turn, take 5 unreduceable dmg to end one save-ends effect.\n• Supernatural Insight: Ignores supernatural concealment.\n• Whip and Magic Longsword (Signature, 2d10+2, 1 burst, 2 targets): 8 (pull 1) / 12 (pull 2) / 15 (pull 3); target adjacent afterward takes 3 corruption dmg.\n• Kneel, Peasant! (Maneuver, Melee 1, 1 enemy): Push 1 (M<1 prone) / Push 2 (M<2 prone) / Push 4 (M<3 prone).",
+          "endEffectDamage": 5
+        },
+        {
+          "id": "f2-laesi",
+          "kind": "single",
+          "name": "Laesi",
+          "role": "Level 2 Elite Harrier · Humanoid, Rival",
+          "stamina": 80,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [],
+          "maliceMoves": [
+            {
+              "name": "Numb",
+              "cost": "2",
+              "effect": "Maneuver (2d10+2, Psionic, Melee 1, 1 target): T1: 7 dmg, R < 0 slowed (EoT); T2: 10 dmg, R < 1 slowed (EoT); T3: 13 dmg, R < 2 dazed and slowed (EoT)."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 16 | Size 1M, Speed 7, Stability 3, Free Strike 5 | Imm: — | M 0, A +2, R +1, I +2, P 0.\n• Nimble Step (Signature, 2d10+2, Melee 1, 2 targets): 7 (shift 2) / 10 (shift 3) / 13 (shift 4).\n• Determination (Maneuver, Self): Ends frightened, slowed, or weakened on herself.\n• Inertial Shield: First time each round targeted by a damage-dealing strike, halves the damage.\n• Rivalry: At encounter start, picks 1 creature in line of effect; both add 1d3 to power rolls against each other."
+        },
+        {
+          "id": "f2-brune",
+          "kind": "single",
+          "name": "Brune",
+          "role": "Level 1 Platoon Brute · Human, Humanoid",
+          "stamina": 40,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": true,
+          "reinforcementNote": "Optional enemy — include if Brune is present in Encounter F2.",
+          "reactions": [],
+          "maliceMoves": [
+            {
+              "name": "Throw",
+              "cost": "1",
+              "effect": "Maneuver (Melee 1, one creature grabbed by Brune): Pushes the target up to 5 squares."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 6 | Size 1M, Speed 5, Stability 0, Free Strike 4 | Imm: Corruption 1, psychic 1 | M +2, A +1, R 0, I 0, P 0.\n• Butcher Knife (Signature, 2d10+2, Melee 1, 1 target): 6 / 9 / 12 dmg (T3: M < 2 grabbed + bane on Escape Grab); +2 dmg if target is already grabbed.\n• Shoot the Hostage: Halves damage from any strike while grabbing a size 1S+ creature or object; grabbed target takes the other half.\n• Supernatural Insight: Ignores supernatural concealment."
+        }
+      ]
+    },
+    {
+      "name": "Mage Tower Ground Level",
+      "subtitle": "Sandbox · Mage Tower",
+      "notes": "Construct glass spiders emerging from rainbow globes on the ruined tower's ground floor.\n• Starting Positions: Spiders appear in unoccupied spaces within 7 squares of the heroes when activated.\n• Mechanics — Globes, Spiders & Mirrors: 7 color-paired globes/mirrors in sequence (red, orange, yellow, green, blue, indigo, violet). When a spider is destroyed, the next orb in sequence transforms into a spider. Smashing a mirror (5 Stamina; imm: poison, psychic) while its globe is still an orb prevents that spider from spawning. Globes are immune to all damage; once transformed, that spider's mirror cannot be damaged. When a spider is defeated, its mirror shatters (3 dmg to creatures within 1 square). Moderate Reason test to learn mechanics: T1 nothing; T2 first 2 rules; T3 all rules + edge on all power rolls vs spiders & mirrors.\n• Tactics: Target heroes fleeing up the stairs or attacking mirrors first using Web to restrain; spend spare Malice on Trample or Burst of Glass.\n• Adjustments: 4 heroes — only red and orange start active (yellow spawns next in sequence). 3 heroes — only red and orange start active, and each spider has 40 Stamina.\n• Ending & Victories: Ends when all glass spiders are defeated (destroyed or prevented via mirrors). Victory award: 1 Victory each.",
+      "maliceMoves": [
+        {
+          "name": "Spider Senses",
+          "cost": "3",
+          "effect": "Start of glass spider's turn: Strikes made against the spider take a bane until the end of the round."
+        },
+        {
+          "name": "Burst of Glass",
+          "cost": "5",
+          "effect": "Start of glass spider's turn: Each enemy in the encounter takes 2 damage for each spider adjacent to them."
+        },
+        {
+          "name": "Stained-Glass Brilliance",
+          "cost": "7",
+          "effect": "Start of glass spider's turn: Spider glows brilliantly. Each non-glass spider within 5 squares makes a Might test — T1: double bane on all power rolls (EoT); T2: bane on all power rolls (EoT); T3: no effect."
+        }
+      ],
+      "groups": [
+        {
+          "id": "mt1-spider-red",
+          "kind": "single",
+          "name": "Glass Spider (Red)",
+          "role": "Level 1 Elite Harrier · Construct",
+          "stamina": 60,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [
+            {
+              "name": "Skitter",
+              "trigger": "When the spider takes damage.",
+              "effect": "Damage is halved, and the spider shifts up to 2 squares after the triggering effect resolves."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "Bite (Weakened)",
+              "cost": "2",
+              "effect": "For any tier outcome of Bite, if target has A < 3 they are weakened (save ends)."
+            },
+            {
+              "name": "Trample",
+              "cost": "5",
+              "effect": "Main action (Self): Shifts up to speed and uses Slashing Leg against each creature adjacent during the shift (one power roll for all targets)."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 12 | Size 3, Speed 7 (Climb), Stability 2, Free Strike 4 | Imm: —, Weak: — | M +2, A +1, R -4, I 0, P -3.\n• Bite (Signature, 2d10+2, Melee 1, 1 target): 7 / 11 / 14 dmg (T3: A < 2 bleeding, save ends).\n• Slashing Leg (Main, 2d10+2, Melee 1, 2 targets): 6 / 9 / 12 dmg.\n• Web (Maneuver, 3 cube within 1, each creature): A < 0 / A < 1 / A < 2 restrained (save ends); area is difficult terrain for enemies.\n• On defeat: Red mirror shatters (3 dmg within 1 square); next intact orb transforms."
+        },
+        {
+          "id": "mt1-spider-orange",
+          "kind": "single",
+          "name": "Glass Spider (Orange)",
+          "role": "Level 1 Elite Harrier · Construct",
+          "stamina": 60,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [
+            {
+              "name": "Skitter",
+              "trigger": "When the spider takes damage.",
+              "effect": "Damage is halved, and the spider shifts up to 2 squares after the triggering effect resolves."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "Bite (Weakened)",
+              "cost": "2",
+              "effect": "For any tier outcome of Bite, if target has A < 3 they are weakened (save ends)."
+            },
+            {
+              "name": "Trample",
+              "cost": "5",
+              "effect": "Main action (Self): Shifts up to speed and uses Slashing Leg against each creature adjacent during the shift (one power roll for all targets)."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 12 | Size 3, Speed 7 (Climb), Stability 2, Free Strike 4 | M +2, A +1, R -4, I 0, P -3.\n• Bite (2d10+2, Melee 1): 7 / 11 / 14 (T3: A<2 bleeding). Slashing Leg (2d10+2, Melee 1, 2 targets): 6 / 9 / 12. Web (Maneuver, 3 cube within 1): A<0 / A<1 / A<2 restrained (save ends), difficult terrain.\n• On defeat: Orange mirror shatters (3 dmg within 1 square); next intact orb transforms."
+        },
+        {
+          "id": "mt1-spider-yellow",
+          "kind": "single",
+          "name": "Glass Spider (Yellow)",
+          "role": "Level 1 Elite Harrier · Construct",
+          "stamina": 60,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [
+            {
+              "name": "Skitter",
+              "trigger": "When the spider takes damage.",
+              "effect": "Damage is halved, and the spider shifts up to 2 squares after the triggering effect resolves."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "Bite (Weakened)",
+              "cost": "2",
+              "effect": "For any tier outcome of Bite, if target has A < 3 they are weakened (save ends)."
+            },
+            {
+              "name": "Trample",
+              "cost": "5",
+              "effect": "Main action (Self): Shifts up to speed and uses Slashing Leg against each creature adjacent during the shift (one power roll for all targets)."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 12 | Size 3, Speed 7 (Climb), Stability 2, Free Strike 4 | M +2, A +1, R -4, I 0, P -3 (For 3–4 heroes, starts as globe instead of active).\n• Bite (2d10+2, Melee 1): 7 / 11 / 14 (T3: A<2 bleeding). Slashing Leg (2d10+2, Melee 1, 2 targets): 6 / 9 / 12. Web (Maneuver, 3 cube within 1): A<0 / A<1 / A<2 restrained (save ends), difficult terrain.\n• On defeat: Yellow mirror shatters (3 dmg within 1 square); next intact orb transforms.",
+          "minHeroes": 5
+        },
+        {
+          "id": "mt1-spider-green",
+          "kind": "single",
+          "name": "Glass Spider (Green)",
+          "role": "Level 1 Elite Harrier · Construct",
+          "stamina": 60,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": true,
+          "reinforcementNote": "Optional — spawns from green globe when an earlier spider is destroyed (unless green mirror was smashed first).",
+          "reactions": [
+            {
+              "name": "Skitter",
+              "trigger": "When the spider takes damage.",
+              "effect": "Damage is halved, and the spider shifts up to 2 squares after the triggering effect resolves."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "Bite (Weakened)",
+              "cost": "2",
+              "effect": "For any tier outcome of Bite, if target has A < 3 they are weakened (save ends)."
+            },
+            {
+              "name": "Trample",
+              "cost": "5",
+              "effect": "Main action (Self): Shifts up to speed and uses Slashing Leg against each creature adjacent during the shift (one power roll for all targets)."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 12 | Size 3, Speed 7 (Climb), Stability 2, Free Strike 4 | M +2, A +1, R -4, I 0, P -3.\n• Bite (2d10+2, Melee 1): 7 / 11 / 14 (T3: A<2 bleeding). Slashing Leg (2d10+2, Melee 1, 2 targets): 6 / 9 / 12. Web (Maneuver, 3 cube within 1): A<0 / A<1 / A<2 restrained (save ends), difficult terrain.\n• On defeat: Green mirror shatters (3 dmg within 1 square)."
+        },
+        {
+          "id": "mt1-spider-blue",
+          "kind": "single",
+          "name": "Glass Spider (Blue)",
+          "role": "Level 1 Elite Harrier · Construct",
+          "stamina": 60,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": true,
+          "reinforcementNote": "Optional — spawns from blue globe when an earlier spider is destroyed (unless blue mirror was smashed first).",
+          "reactions": [
+            {
+              "name": "Skitter",
+              "trigger": "When the spider takes damage.",
+              "effect": "Damage is halved, and the spider shifts up to 2 squares after the triggering effect resolves."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "Bite (Weakened)",
+              "cost": "2",
+              "effect": "For any tier outcome of Bite, if target has A < 3 they are weakened (save ends)."
+            },
+            {
+              "name": "Trample",
+              "cost": "5",
+              "effect": "Main action (Self): Shifts up to speed and uses Slashing Leg against each creature adjacent during the shift (one power roll for all targets)."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 12 | Size 3, Speed 7 (Climb), Stability 2, Free Strike 4 | M +2, A +1, R -4, I 0, P -3.\n• Bite (2d10+2, Melee 1): 7 / 11 / 14 (T3: A<2 bleeding). Slashing Leg (2d10+2, Melee 1, 2 targets): 6 / 9 / 12. Web (Maneuver, 3 cube within 1): A<0 / A<1 / A<2 restrained (save ends), difficult terrain.\n• On defeat: Blue mirror shatters (3 dmg within 1 square)."
+        },
+        {
+          "id": "mt1-spider-indigo",
+          "kind": "single",
+          "name": "Glass Spider (Indigo)",
+          "role": "Level 1 Elite Harrier · Construct",
+          "stamina": 60,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": true,
+          "reinforcementNote": "Optional — spawns from indigo globe when an earlier spider is destroyed (unless indigo mirror was smashed first).",
+          "reactions": [
+            {
+              "name": "Skitter",
+              "trigger": "When the spider takes damage.",
+              "effect": "Damage is halved, and the spider shifts up to 2 squares after the triggering effect resolves."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "Bite (Weakened)",
+              "cost": "2",
+              "effect": "For any tier outcome of Bite, if target has A < 3 they are weakened (save ends)."
+            },
+            {
+              "name": "Trample",
+              "cost": "5",
+              "effect": "Main action (Self): Shifts up to speed and uses Slashing Leg against each creature adjacent during the shift (one power roll for all targets)."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 12 | Size 3, Speed 7 (Climb), Stability 2, Free Strike 4 | M +2, A +1, R -4, I 0, P -3.\n• Bite (2d10+2, Melee 1): 7 / 11 / 14 (T3: A<2 bleeding). Slashing Leg (2d10+2, Melee 1, 2 targets): 6 / 9 / 12. Web (Maneuver, 3 cube within 1): A<0 / A<1 / A<2 restrained (save ends), difficult terrain.\n• On defeat: Indigo mirror shatters (3 dmg within 1 square)."
+        },
+        {
+          "id": "mt1-spider-violet",
+          "kind": "single",
+          "name": "Glass Spider (Violet)",
+          "role": "Level 1 Elite Harrier · Construct",
+          "stamina": 60,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": true,
+          "reinforcementNote": "Optional — spawns from violet globe when an earlier spider is destroyed (unless violet mirror was smashed first).",
+          "reactions": [
+            {
+              "name": "Skitter",
+              "trigger": "When the spider takes damage.",
+              "effect": "Damage is halved, and the spider shifts up to 2 squares after the triggering effect resolves."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "Bite (Weakened)",
+              "cost": "2",
+              "effect": "For any tier outcome of Bite, if target has A < 3 they are weakened (save ends)."
+            },
+            {
+              "name": "Trample",
+              "cost": "5",
+              "effect": "Main action (Self): Shifts up to speed and uses Slashing Leg against each creature adjacent during the shift (one power roll for all targets)."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 12 | Size 3, Speed 7 (Climb), Stability 2, Free Strike 4 | M +2, A +1, R -4, I 0, P -3.\n• Bite (2d10+2, Melee 1): 7 / 11 / 14 (T3: A<2 bleeding). Slashing Leg (2d10+2, Melee 1, 2 targets): 6 / 9 / 12. Web (Maneuver, 3 cube within 1): A<0 / A<1 / A<2 restrained (save ends), difficult terrain.\n• On defeat: Violet mirror shatters (3 dmg within 1 square)."
+        }
+      ]
+    },
+    {
+      "name": "Mage Tower Third Level",
+      "subtitle": "Sandbox · Mage Tower",
+      "notes": "Ogre brothers Forg and Gruul with burrowing mohlers guarding 4 captive civilians.\n• Captives (4 Civilians — Size 1M, Speed 5, Stamina 8, Stability 0, Free Strike 1, all stats 0): Take Defend at end of each round unless a hero uses a maneuver within 5 squares to shout them toward the 2nd floor.\n• Terrain — Mohler Cages: Force moved into a cage allows shutting the door. 25 Stamina (imm: poison, psychic); 2 dmg to occupant if destroyed. Unlock from outside as maneuver; from inside via moderate Agility test (T1 stays shut; T2 opens, lock breaks; T3 opens, future attempts double edge).\n• Terrain — Magical Hole: Impassable. First time entering an adjacent square or starting turn there requires a moderate Might test — T1: speed 0 until start of next turn (3 consecutive fails turns creature to stone while adjacent: imm 10, unconscious; permanent after 24h); T2: slowed at end of turn (save ends); T3: can move and immune for 24h.\n• Tactics: Ogres force move heroes into cages, the magical hole, or each other; focus heroes while both live. Forg uses Grabby Hand + People Bowling; Gruul uses Pitchfork Catapult/Earth-Breaking Jump + Horrible Bellow; spend spare Malice on Bully. When one ogre dies, survivor uses Rampage and attacks nearest creatures (including civilians). Mohlers spread out and avoid harming captives.\n• Adjustments: 6 heroes — add 8 mohlers. 4 heroes — remove 8 mohlers. 3 heroes — remove 8 mohlers at start; Forg is out hunting and enters combat when Gruul is defeated.\n• Ending & Victories: Defeating both ogres makes mohlers retreat to their cages cowering. Victory award: 1 Victory each if at least half (2+) of the civilians survive.",
+      "maliceMoves": [
+        {
+          "name": "Shockwave",
+          "cost": "3",
+          "effect": "Start of ogre's turn: One ogre acting this turn jumps and lands on their rear (3 burst). Each size 1 creature makes a Might or Agility test — T1: 5 dmg, vertical push 3; T2: 4 dmg, vertical push 2; T3: push 1."
+        },
+        {
+          "name": "Bully",
+          "cost": "5",
+          "effect": "Start of ogre's turn: Each ogre shifts up to speed and can make a free strike, ganging up on the same target if possible."
+        },
+        {
+          "name": "Rampage",
+          "cost": "7",
+          "effect": "Start of ogre's turn: Until end of round, each ogre has damage immunity 5 and deals +5 damage with abilities; heroic abilities targeting any ogre cost 1 less Heroic Resource (min 1)."
+        }
+      ],
+      "groups": [
+        {
+          "id": "mt3-forg",
+          "kind": "single",
+          "name": "Forg (Ogre Goon)",
+          "role": "Level 2 Elite Brute · Giant, Ogre",
+          "stamina": 100,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [
+            {
+              "name": "Swat the Fly",
+              "trigger": "When a creature or object within Melee 1 moves or shifts away from Forg.",
+              "effect": "Forg slides the target up to 5 squares."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "Grabby Hand",
+              "cost": "1",
+              "effect": "Maneuver (2d10+2, Melee 1, 1 target): T1: 7 dmg; T2: 11 dmg, grabbed; T3: 14 dmg, grabbed. Grabbed target takes a bane on Escape Grab."
+            },
+            {
+              "name": "People Bowling",
+              "cost": "3",
+              "effect": "Maneuver (Area, 6×1 line within 1; requires grabbed size 1 creature/object, hurled to define line, ending grab and also targeted, landing at end of line): T1: 5 dmg; T2: 9 dmg; T3: 12 dmg, prone."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 16 | Size 2, Speed 5, Stability 4, Free Strike 5 | Imm: —, Weak: — | M +2, A 0, R -1, I 0, P -1 (For 3 heroes, arrives only after Gruul is defeated).\n• Club Swing (Signature, 2d10+2, Melee 2, 2 targets): 7 (push 2) / 11 (push 4) / 14 (push 6, prone); +4 extra dmg to any target taking damage from this forced movement.\n• Defiant Anger: While winded, has damage immunity 2.",
+          "minHeroes": 4
+        },
+        {
+          "id": "mt3-gruul",
+          "kind": "single",
+          "name": "Gruul (Ogre Juggernaut)",
+          "role": "Level 2 Elite Harrier · Giant, Ogre",
+          "stamina": 80,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [
+            {
+              "name": "Hrraaaaaagh!",
+              "trigger": "When Gruul takes damage (free triggered action).",
+              "effect": "Gruul moves up to speed and can make a free strike."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "Pitchfork Catapult (Bleeding)",
+              "cost": "1",
+              "effect": "Each target of Pitchfork Catapult with M < 1 is bleeding (save ends)."
+            },
+            {
+              "name": "Horrible Bellow",
+              "cost": "2",
+              "effect": "Maneuver (Area, 3 burst; each enemy): T1: I < 0; T2: I < 1; T3: I < 2 frightened (save ends). While frightened this way, any ogre gains an edge on strikes against them."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 16 | Size 2, Speed 6, Stability 2, Free Strike 5 | Imm: —, Weak: — | M +2, A +1, R -1, I 0, P -1.\n• Pitchfork Catapult (Signature, 2d10+2, Charge, Melee 2, 2 targets): 7 / 10 (A<1 vertical push 2) / 13 (A<2 vertical slide 3).\n• Earth-Breaking Jump (Main, 2d10+2, 3 burst, each creature; jumps up to 6 squares first): 4 / 6 (push 2, M<1 prone) / 9 (push 4, M<2 prone).\n• Destructive Path: Automatically destroys mundane size 1 objects in path when moving/force moved; breaks through mundane wood/stone walls ≤2 squares thick.\n• Defiant Anger: While winded, has damage immunity 2."
+        },
+        {
+          "id": "mt3-mohlers-1",
+          "kind": "minion",
+          "name": "Mohler (Group 3)",
+          "count": 4,
+          "perMinionStamina": 4,
+          "withCaptain": "+2 bonus to speed",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Ambusher (Animal, Orc) | EV 3 per 4 | Size 1S, Speed 7 (Burrow), Stability 1, Free Strike 2 | Imm: — | M 0, A +2, R -4, I +1, P -3.\n• Earth Bump (Signature, 2d10+2, Melee 1 [Effect increases to Melee 2], 1 target/minion): 2 / 4 / 5 dmg; if 1+ squares beneath target before using, M < 1 knocked prone.\n• Seismic Sense: Needs no line of effect against creatures/objects touching the ground.\n• Ground Grinder: Can use Dig maneuver at encounter start; ground above when burrowing within 1 square below is difficult terrain."
+        },
+        {
+          "id": "mt3-mohlers-2",
+          "kind": "minion",
+          "name": "Mohler (Group 4)",
+          "count": 4,
+          "perMinionStamina": 4,
+          "withCaptain": "+2 bonus to speed",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Ambusher (Animal, Orc) | Size 1S, Speed 7 (Burrow), Stability 1, Free Strike 2.\n• Earth Bump (2d10+2, Melee 2): 2 / 4 / 5 dmg (M<1 prone from beneath). Seismic Sense & Ground Grinder.",
+          "minHeroes": 5
+        },
+        {
+          "id": "mt3-mohlers-3",
+          "kind": "minion",
+          "name": "Mohler (Group 5)",
+          "count": 4,
+          "perMinionStamina": 4,
+          "withCaptain": "+2 bonus to speed",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Ambusher (Animal, Orc) | Size 1S, Speed 7 (Burrow), Stability 1, Free Strike 2.\n• Earth Bump (2d10+2, Melee 2): 2 / 4 / 5 dmg (M<1 prone from beneath). Seismic Sense & Ground Grinder.",
+          "minHeroes": 5
+        },
+        {
+          "id": "mt3-mohlers-6p",
+          "kind": "minion",
+          "name": "Mohler (6+ Heroes)",
+          "count": 8,
+          "perMinionStamina": 4,
+          "withCaptain": "+2 bonus to speed",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Minion Ambusher (Animal, Orc) | EV 3 per 4 | Size 1S, Speed 7 (Burrow), Stability 1, Free Strike 2 | Imm: — | M 0, A +2, R -4, I +1, P -3.\n• Earth Bump (Signature, 2d10+2, Melee 1 [Effect increases to Melee 2], 1 target/minion): 2 / 4 / 5 dmg; if 1+ squares beneath target before using, M < 1 knocked prone.\n• Seismic Sense: Needs no line of effect against creatures/objects touching the ground.\n• Ground Grinder: Can use Dig maneuver at encounter start; ground above when burrowing within 1 square below is difficult terrain.",
+          "minHeroes": 6
+        }
+      ]
+    },
+    {
+      "name": "Mage Tower Fourth Level",
+      "subtitle": "Sandbox · Mage Tower",
+      "notes": "Confrontation with orc elementalist rival Vurkor and his zombies atop the ruined mage tower.\n• Bassa (Civilian — Size 1M, Speed 5, Stamina 8, Stability 0, Free Strike 1, all stats 0): Acts last each round, fleeing to the stairs. Vurkor avoids harming her.\n• Terrain — Dangerous Compounds: Force moving a creature into a laboratory table deals 3 acid damage (5 acid damage if the table breaks).\n• Tactics: Vurkor picks a magic-wielder (ideally another elementalist) for Rivalry. Zombies animate and attack while Vurkor stays behind them using ranged attacks. If winded, Vurkor flees toward the stairs and heals with Glowing Recovery.\n• Adjustments: 6 heroes — add 2 zombies. 4 heroes — remove 2 zombies. 3 heroes — remove 4 zombies.\n• Ending & Victories: Ends when Vurkor hits 0 Stamina (zombies immediately collapse dead). Victory award: 1 Victory each.",
+      "maliceMoves": [
+        {
+          "name": "Work as One",
+          "cost": "3",
+          "effect": "Start of rival's turn: Until end of round, each rival can impose a bane on a strike made against an adjacent rival as a free triggered action."
+        },
+        {
+          "name": "We Just Do It Better",
+          "cost": "3",
+          "effect": "Start of rival's turn: Until end of round, whenever any rival makes a power roll against their Rivalry target, they add a d3 roll to the power roll."
+        },
+        {
+          "name": "Check Out Our Loot",
+          "cost": "5",
+          "effect": "Start of rival's turn: One rival hurls a magic consumable (5×1 line within 1 or 3 cube within 10). Choose sonic+dazed, poison+weakened, or fire+frightened. Each enemy makes an Agility test — T1: 11 dmg + condition (save ends); T2: 8 dmg + condition (EoT); T3: 5 dmg."
+        },
+        {
+          "name": "Calling the Shots",
+          "cost": "7",
+          "effect": "Start of rival's turn: Each rival regains 10 Stamina. Until end of round, when a rival uses an ability against an enemy, each other rival adjacent to that enemy can make a free strike against them."
+        },
+        {
+          "name": "Coordinated Takedown",
+          "cost": "10",
+          "effect": "Start of rival's turn: Each rival moves up to speed and uses a main action or maneuver that doesn't cost Malice."
+        }
+      ],
+      "groups": [
+        {
+          "id": "mt4-vurkor",
+          "kind": "single",
+          "name": "Vurkor",
+          "role": "Level 2 Elite Controller · Humanoid, Rival",
+          "stamina": 60,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [
+            {
+              "name": "Jaws of the Void",
+              "trigger": "When Vurkor takes damage.",
+              "effect": "Vurkor can teleport up to 2 squares; each creature adjacent to the space he leaves takes 2 corruption damage."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "The Earth Devours",
+              "cost": "3",
+              "effect": "Main action (2d10+2, Green/Magic/Ranged, 3 cube within 10; each enemy): T1: 3 dmg; T2: 5 dmg, restrained (EoT); T3: 8 dmg, restrained (save ends). Area is difficult terrain for enemies until encounter end; enemies in area have acid weakness 2."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 16 | Size 1M, Speed 5, Stability 1, Free Strike 5 | Imm: —, Weak: — | M 0, A 0, R +2, I +1, P 0.\n• The Writhing Green (Signature, 2d10+2, Ranged 10, 2 targets): 7 (slide 1) / 10 (slide 2) / 13 (slide 3).\n• Glowing Recovery (Maneuver, Self, 1/round): Regains 10 Stamina.\n• Rivalry: At encounter start, chooses 1 creature in line of effect; both add 1d3 to power rolls against each other."
+        },
+        {
+          "id": "mt4-zombies-1",
+          "kind": "normal",
+          "name": "Zombie (Group 2)",
+          "count": 3,
+          "stamina": 20,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Brute (Undead, Soulless) | EV 3 | Size 1M, Speed 5, Stability 1, Free Strike 2 | Imm: Corruption 1, poison 1 | M +2, A +1, R -5, I -2, P +1.\n• Clobber and Clutch (Signature, 2d10+2, Melee 1, 1 target): 4 / 6 / 7 dmg + grabbed (target starting turn grabbed takes 2 corruption dmg; 5+ total causes insatiable hunger for flesh — requires Find a Cure downtime project).\n• Zombie Dust [3 Malice] (Maneuver, 2d10+2, 2 burst, each enemy): Falls prone — T1: 2 corruption; T2: 3 corruption, M<1 weakened (save ends); T3: 4 corruption, M<2 dazed (save ends).\n• Endless Knight: First time reduced to 0 Stamina by non-fire/non-holy damage (body intact), instead has 10 Stamina and falls prone."
+        },
+        {
+          "id": "mt4-zombies-2",
+          "kind": "normal",
+          "name": "Zombie (Group 3)",
+          "count": 3,
+          "stamina": 20,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Brute (Undead, Soulless) | Size 1M, Speed 5, Stability 1, Free Strike 2 | Imm: Corruption 1, poison 1.\n• Clobber and Clutch (2d10+2, Melee 1): 4 / 6 / 7 dmg + grabbed (2 corruption/turn; 5+ = flesh hunger).\n• Zombie Dust [3 Malice] (Maneuver, 2d10+2, 2 burst): Falls prone — 2 / 3 (M<1 weakened) / 4 (M<2 dazed) corruption.\n• Endless Knight: First non-fire/holy 0 Stamina -> 10 Stamina & prone.",
+          "minHeroes": 4
+        },
+        {
+          "id": "mt4-zombies-6p",
+          "kind": "normal",
+          "name": "Zombie (6+ Heroes)",
+          "count": 2,
+          "stamina": 20,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Brute (Undead, Soulless) | EV 3 | Size 1M, Speed 5, Stability 1, Free Strike 2 | Imm: Corruption 1, poison 1 | M +2, A +1, R -5, I -2, P +1.\n• Clobber and Clutch (Signature, 2d10+2, Melee 1, 1 target): 4 / 6 / 7 dmg + grabbed (target starting turn grabbed takes 2 corruption dmg; 5+ total causes insatiable hunger for flesh — requires Find a Cure downtime project).\n• Zombie Dust [3 Malice] (Maneuver, 2d10+2, 2 burst, each enemy): Falls prone — T1: 2 corruption; T2: 3 corruption, M<1 weakened (save ends); T3: 4 corruption, M<2 dazed (save ends).\n• Endless Knight: First time reduced to 0 Stamina by non-fire/non-holy damage (body intact), instead has 10 Stamina and falls prone.",
+          "minHeroes": 6
+        }
+      ]
+    },
+    {
+      "name": "Encounter W1 — Wolf Den",
+      "subtitle": "Sandbox · Wolf Den",
+      "notes": "Elemental water wolves defending an underground raging river cave.\n• Terrain — River: Rapid west-to-east current, 5 squares deep. Creatures without a swim speed entering or starting their turn in it make a Might test — T1: pushed 3 east & speed 0 rest of turn; T2: pushed 3 east; T3: no effect. Cave wall collisions deal normal forced-movement damage (east opening is too small to pass through). Creatures that can't automatically swim at full speed take a bane on power rolls while fully submerged. Safe to cross with no enemies present.\n• Tactics: Keep heroes submerged in the river to inflict banes; use Pack Formation to follow heroes pushed downstream; stay adjacent for Pack Strong. Wolves won't pursue outside the chamber, but guard it and attack again if heroes re-enter.\n• Adjustments: 6 heroes — add 2 sudden downpours. 4 heroes — remove 8 flows of the river. 3 heroes — remove both sudden downpours and 8 flows of the river.\n• Ending & Victories: When Essence of Change is defeated, all other water wolves vanish back to Quintessence. Victory award: 1 Victory each.",
+      "maliceMoves": [
+        {
+          "name": "Change Course",
+          "cost": "3",
+          "effect": "Start of water wolf's turn: One acting wolf pours a river in a 5×1 line within 1. Each enemy slides up to 5 squares away (or until exiting area), nearest first (can collide with others in line); river evaporates."
+        },
+        {
+          "name": "Pack Formation",
+          "cost": "5",
+          "effect": "Start of water wolf's turn: Each water wolf shifts up to speed and can use Water Weird at any point during the shift."
+        },
+        {
+          "name": "Step of the Mist",
+          "cost": "7",
+          "effect": "Start of water wolf's turn: Map turns misty until end of round. In the mist, water wolves can fly and gain +2 bonus to forced movement distance from abilities."
+        }
+      ],
+      "groups": [
+        {
+          "id": "w1-essence",
+          "kind": "single",
+          "name": "Essence of Change",
+          "role": "Level 1 Elite Mount · Elemental, Water Wolf",
+          "stamina": 60,
+          "isSolo": false,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [
+            {
+              "name": "Redirect Motion",
+              "trigger": "When the essence or an ally within Melee 1 would be force moved.",
+              "effect": "Selects a new target of same size or smaller within distance to be force moved instead; OR becomes the source of the forced movement, turns it into a push, and chooses the new target's destination."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "Wolf Stream",
+              "cost": "3",
+              "effect": "Main action (2d10+2, Area, 5×2 line within 1; each enemy & object): T1: 3 dmg; T2: 4 dmg, M < 1 prone; T3: 5 dmg, M < 2 prone."
+            }
+          ],
+          "villainActions": [],
+          "notes": "EV 12 | Size 2, Speed 8 (Swim), Stability 1, Free Strike 4 | Imm: Fire 2 | M +1, A +2, R -2, I +1, P -2.\n• Bite and Throw (Signature, 2d10+2, Melee 1, 2 targets): 6 (slide 1) / 7 (slide 2; A<1 vertical) / 10 (slide 3; A<2 vertical).\n• Rally Howl (Maneuver, 5 burst, each ally): Targets gain an edge on next strike until start of essence's next turn.\n• Aquavuken: Ignores difficult terrain; moves on top of water like solid ground.\n• Pack Strong: While adjacent to an ally, can't be flanked or frightened.\n• Water Weird: 1/turn free maneuver, essence (and rider) enters adjacent water and reappears adjacent to other water within 5 squares (water elementals count as water)."
+        },
+        {
+          "id": "w1-downpours",
+          "kind": "normal",
+          "name": "Sudden Downpour",
+          "count": 2,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Ambusher (Elemental, Water Wolf) | EV 3 | Size 1M, Speed 8 (Swim), Stability 2, Free Strike 2 | Imm: Fire 2 | M +2, A -2, R -3, I 0, P -2.\n• Leap Upon (Signature, 2d10+2, Melee 1, 1 target; can jump up to 3 before strike): 4 (A<0 bleeding) / 6 (A<1 bleeding) / 7 (A<2 bleeding) (all save ends).\n• See Through [1 Malice] (Maneuver, Self): Turns invisible until end of turn (ends early if taking damage or using an ability).\n• Aquavuken, Pack Strong, Water Weird (teleport 5 between bodies of water/elementals).",
+          "minHeroes": 4
+        },
+        {
+          "id": "w1-flows-1",
+          "kind": "minion",
+          "name": "Flow of the River (Group 3)",
+          "count": 8,
+          "perMinionStamina": 4,
+          "withCaptain": "+2 bonus to speed",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 2 Minion Harrier (Elemental, Water Wolf) | EV 4 per 4 (W1 table lists two 4-minion squads sharing Group 3's turn — 8 minions total) | Size 1M, Speed 6 (Swim), Stability 0, Free Strike 2 | Imm: Fire 2 | M 0, A +2, R -2, I 0, P -2.\n• Bite and Drag (Signature, 2d10+2, Melee 1, 1 target/minion): 2 (shift 1, pull 1) / 3 (shift 2, pull 2) / 5 (shift 5, pull 3).\n• Aquavuken, Pack Strong, Water Weird (1/turn free maneuver teleport 5 between bodies of water/elementals)."
+        },
+        {
+          "id": "w1-flows-2",
+          "kind": "minion",
+          "name": "Flow of the River (Group 4)",
+          "count": 8,
+          "perMinionStamina": 4,
+          "withCaptain": "+2 bonus to speed",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 2 Minion Harrier (Elemental, Water Wolf) | EV 4 per 4 (W1 table lists two 4-minion squads sharing Group 4's turn — 8 minions total; remove this group for 3–4 heroes) | Size 1M, Speed 6 (Swim), Stability 0, Free Strike 2 | Imm: Fire 2.\n• Bite and Drag (2d10+2, Melee 1): 2 (shift 1, pull 1) / 3 (shift 2, pull 2) / 5 (shift 5, pull 3).\n• Aquavuken, Pack Strong, Water Weird.",
+          "minHeroes": 5
+        },
+        {
+          "id": "w1-downpours-6p",
+          "kind": "normal",
+          "name": "Sudden Downpour (6+ Heroes)",
+          "count": 2,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Level 1 Horde Ambusher (Elemental, Water Wolf) | EV 3 | Size 1M, Speed 8 (Swim), Stability 2, Free Strike 2 | Imm: Fire 2 | M +2, A -2, R -3, I 0, P -2.\n• Leap Upon (Signature, 2d10+2, Melee 1, 1 target; can jump up to 3 before strike): 4 (A<0 bleeding) / 6 (A<1 bleeding) / 7 (A<2 bleeding) (all save ends).\n• See Through [1 Malice] (Maneuver, Self): Turns invisible until end of turn (ends early if taking damage or using an ability).\n• Aquavuken, Pack Strong, Water Weird (teleport 5 between bodies of water/elementals).",
+          "minHeroes": 6
+        }
+      ]
+    },
+    {
+      "name": "Encounter W2 — Wolf Den",
+      "subtitle": "Sandbox · Wolf Den",
+      "notes": "Solo boss fight against werewolf Saera in her lair while civilian Oleq tries to flee.\n• Terrain — Primordial Pools: First time entering or starting turn in pooled water deals 3 cold damage.\n• Oleq (Civilian — Size 1M, Speed 5, Stamina 8, Stability 0, Free Strike 1, all stats 0): Acts at end of each round, fleeing as far from Saera as possible; stops at the W1 river and takes Defend.\n• Tactics: If not surprised and able to reach Oleq, spends round 1 using Accursed Bite on him (deals only 1 damage, spends 2 Malice to try to inflict lycanthropy — needs 2 bites). Otherwise uses Accursed Bite + lycanthropy Malice on nearest hero (repeating via Solo Action when possible) and saves Malice for Facepalm and Head Slam. At 30 Stamina remaining, attempts to flee (escapes if she leaves the cave).\n• Adjustments: 4 heroes — Werewolf has 120 Stamina. 3 heroes — Werewolf has 80 Stamina and cannot use Solo Action.\n• Ending & Victories: Victory award: 1 Victory each if the heroes win.",
+      "maliceMoves": [
+        {
+          "name": "Blood In Their Eyes",
+          "cost": "3",
+          "effect": "Start of werewolf's turn: Gains 10 temporary Stamina and +3 speed until end of turn. Cannot be used if werewolf took holy damage since ending their last turn."
+        },
+        {
+          "name": "Solo Action",
+          "cost": "5",
+          "effect": "Start of werewolf's turn: Takes an additional main action on this turn (usable even if dazed)."
+        },
+        {
+          "name": "Moonfall",
+          "cost": "10",
+          "effect": "Start of werewolf's turn: Until encounter end, night falls with an impossibly huge moon. With line of effect to the moon, werewolf gets an extra move action or maneuver each turn, and any creature ending their turn with 1+ rage gains 2 rage."
+        }
+      ],
+      "groups": [
+        {
+          "id": "w2-saera",
+          "kind": "single",
+          "name": "Saera (Werewolf)",
+          "role": "Level 1 Solo · Accursed, Humanoid, Werebeast",
+          "stamina": 200,
+          "isSolo": true,
+          "isCaptain": false,
+          "attachedToGroupId": "",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [
+            {
+              "name": "Facepalm and Head Slam (2 Malice)",
+              "trigger": "When a creature within Melee 1 targets the werewolf with a melee ability after charging or moving 2+ squares in a straight line toward them.",
+              "effect": "Target is knocked prone and takes 5 damage before the triggering ability is resolved."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "Accursed Bite (Lycanthropy)",
+              "cost": "2",
+              "effect": "Target with P < 0 is afflicted with lycanthropy (+2 rage at end of each combat turn; persists through respite; Find a Cure required). Potency increases by +1 on subsequent Malice uses against the same target."
+            },
+            {
+              "name": "Facepalm and Head Slam",
+              "cost": "2",
+              "effect": "Triggered action (Melee 1, vs melee attack after charge or 2+ straight-line move): Knocks target prone and deals 5 damage before their ability resolves."
+            },
+            {
+              "name": "Berserker Slash",
+              "cost": "3",
+              "effect": "Main action (2d10+3, Area, 1 burst; shifts up to speed first): T1: 4 dmg, push 2; T2: 6 dmg, push 3, +1 rage; T3: 7 dmg, slide 3, +3 rage."
+            }
+          ],
+          "villainActions": [
+            {
+              "order": 1,
+              "name": "Howl",
+              "effect": "Area, 5 burst (each enemy): Intuition test — T1: must move speed straight away, frightened (save ends); T2: frightened (EoT); T3: no effect. Any enemy in the encounter with 1+ rage gains 4 rage and howls along."
+            },
+            {
+              "order": 2,
+              "name": "Full Wolf",
+              "effect": "Self: Transforms into a size 3 massive wolf until death or encounter end (pushes adjacent creatures aside to fit). Gains Speed 10, Stability 2, +2 damage and +1 extra rage on strikes, and +1 potency on Accursed Bite."
+            },
+            {
+              "order": 3,
+              "name": "Rampage",
+              "effect": "2d10+3 (Area, 2 burst; shifts up to speed before and after): T1: 5 dmg, +2 rage, M < 1 bleeding (save ends); T2: 8 dmg, +4 rage, M < 2 bleeding (save ends); T3: 11 dmg, +8 rage, M < 3 bleeding (save ends)."
+            }
+          ],
+          "notes": "EV 36 | Size 1M, Speed 7, Stability 0, Free Strike 5 | Imm: —, Weak: — | M +3, A +2, R -1, I +1, P +1.\n• Solo Monster: Two non-consecutive turns/round; End Effect (end of turn, 5 unreduceable dmg to end one save-ends effect).\n• Accursed Rage: Inflicts rage on enemies (except stormwight furies). At 10+ rage at turn start, expends rage, shifts up to speed toward nearest creature, and makes a melee free strike (damaged target gains 1 rage). Clears on respite.\n• Shapeshifter: Hybrid form; cannot be changed externally. Vukenstep: Ignores difficult terrain.\n• Shared Ferocity: Director gains 1d3 Malice first time a ferocity ability is used in line of effect.\n• Accursed Bite (Signature, 2d10+3, Charge, Melee 1, 1 target): 9 (+2 rage) / 13 (+4 rage) / 16 (+5 rage).\n• Ripping Claws (Main, 2d10+3, Melee 1, 2 targets): 8 (M<1 bleeding) / 11 (+1 rage, M<2 bleeding) / 14 (+3 rage, M<3 bleeding) (all save ends).\n• Wall Leap (Maneuver, Self): Jumps up to 4 squares; if ending at a wall, jumps off up to 4 squares and makes a melee free strike (M<2 knocked prone).",
+          "endEffectDamage": 5
+        }
+      ]
+    }
+  ]
+}
