@@ -78,6 +78,10 @@ Each preset pack file has a `title` and a `presets` array of NPC definitions:
 Valid Motivation / Pitfall `id` values:
 `benevolence`, `discovery`, `freedom`, `greed`, `higher_authority`, `justice`, `legacy`, `peace`, `power`, `protection`, `revelry`, `vengeance`.
 
+### More Presets
+
+Do you have a published adventure (with a compatible license so I can actually use it) and want your built-in negotiations as a preset? PR me, or at least open an issue with the details so I can add it for you!
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
