@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Respite Clocks — Draw Steel Director Tool</title>
-  <meta name="description" content="Self-contained local-only tool to create, track, and synchronize respite-based countdown clocks with per-tick escalation reminders and completion notes.">
+  <meta name="description" content="Local-only Director tool to create, track, and synchronize respite-based countdown clocks with per-tick escalation reminders and completion notes.">
   <script>
     try {
       var t = localStorage.getItem("draw-steel-clocks-theme");
@@ -449,19 +449,36 @@
       content: "−";
     }
 
+    .preset-count {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      margin-left: 6px;
+      margin-right: auto;
+    }
+
+    .preset-pack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
     .preset-pack-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      margin: 7px 0 5px;
-      padding: 0 2px;
+      padding: 2px 2px 3px;
     }
 
     .preset-pack-title {
       font-size: 11px;
       font-weight: 700;
       color: var(--ink-secondary);
+      letter-spacing: 0.03em;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .preset-load-all {
@@ -472,17 +489,50 @@
       font-weight: 600;
       color: var(--bronze);
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .preset-load-all:hover {
       text-decoration: underline;
     }
 
+    .preset-status {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--rule-hairline);
+      border-radius: var(--radius-sm);
+      padding: 8px 9px;
+      line-height: 1.45;
+    }
+
+    .preset-status code,
+    .empty-state code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: var(--bg-recessed);
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+
+    .preset-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .preset-actions .btn {
+      flex: 1;
+      font-size: 11.5px;
+      padding: 4px 7px;
+    }
+
     .preset-list {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      max-height: 185px;
+      gap: 10px;
+      margin-top: 8px;
+      max-height: 220px;
       overflow-y: auto;
     }
 
@@ -1576,13 +1626,10 @@
         <ul id="rail-clock-list" class="rail-clock-list" aria-label="Jump to clock"></ul>
       </div>
 
-      <details class="presets-box" id="presets-disclosure">
-        <summary>Delian Tomb Presets</summary>
-        <div class="preset-pack-head">
-          <span class="preset-pack-title">The Delian Tomb</span>
-          <button type="button" id="btn-load-delian-all" class="preset-load-all">Load all (5)</button>
-        </div>
+      <details class="presets-box" id="presets-disclosure" open>
+        <summary>Presets <span id="preset-pack-count" class="preset-count"></span></summary>
         <div id="preset-list" class="preset-list"></div>
+        <input type="file" id="preset-file-input" accept="application/json,.json" multiple hidden>
       </details>
 
       <footer class="rail-footer">
@@ -1706,66 +1753,182 @@
 
       const STORAGE_KEY = "draw-steel-respite-clocks-v1";
       const THEME_STORAGE_KEY = "draw-steel-clocks-theme";
+      const PRESETS_BASE_DIR = "presets/";
+      const PRESETS_MANIFEST = "presets/index.json";
 
-      const DELIAN_TOMB_CLOCKS = [
-        {
-          name: "Dunquat & Murkik Dispute",
-          total: 5,
-          current: 0,
-          status: "active",
-          finishNote: "Tavern Brawl (pp. 36–38): Next time the heroes enter the Feather Bed Inn, Dunquat confronts Murkik and violence erupts. Murkik and his dwarves attack the heroes.",
-          tickNotes: [
-            { tick: 3, note: "Escalate: Dunquat runs completely out of Kal Kalavar stone; villagers gossip about shouting at the inn." }
-          ],
-          notes: "Resolve when the stone dispute is settled (negotiate with Murkik, steal the stone from B14 Stables, or rescue the dwarves from the Mage Tower)."
-        },
-        {
-          name: "Forsaken Wraiths Raid",
-          total: 7,
-          current: 0,
-          status: "active",
-          finishNote: "Wraith Raid (p. 38): Bandits assault Broadhurst's Village Square at night, chasing 5 farmers (8 guards, 8 raiders, 2 brawlers). Also triggers immediately if Brune warns them.",
-          tickNotes: [
-            { tick: 4, note: "Escalate: Reeve Rosamund gets fresh reports of missing grain and smoked meat; Vaughn looks delirious from lack of sleep." }
-          ],
-          notes: "Resolve once the Forsaken Wraiths are driven out of Fort Forsaken."
-        },
-        {
-          name: "Full Moon — Mikael's Curse",
-          total: 10,
-          current: 0,
-          status: "active",
-          finishNote: "Full Moon (p. 38): The following evening, Mikael transforms into a werewolf in the Village Square and attacks 6 stargazing villagers.",
-          tickNotes: [
-            { tick: 5, note: "Foreshadow: Tavern rumor — Mikael's wolf bite healed overnight and he looks eerily vigorous." },
-            { tick: 8, note: "Escalate: Moon is waxing nearly full; Tansy reports even more chewed metal traps near the Dunn River." }
-          ],
-          notes: "Resolve by slaying Saera in the Wolf Den and completing the Find a Cure downtime project for Mikael."
-        },
-        {
-          name: "Gilded Hand — Tomb Level 3",
-          total: 2,
-          current: 0,
-          status: "paused",
-          finishNote: "The Gilded Hand unseals Tomb Level 3 and takes the Cup of Iulius to Queen Bargnot! Gweldyr hands the PCs Illwyth's warning note after their next respite.",
-          tickNotes: [
-            { tick: 1, note: "Triggers early if PCs told the truth or rolled 12–16 lying to the Hand after opening Level 2 (1 respite)." }
-          ],
-          notes: "Unpause once the PCs unseal Tomb Level 2 without taking Illwyth's Ring. (≤11 lie = next day; 12–16 = 1 respite; 17+ after telling someone else = 2 respites.)"
-        },
-        {
-          name: "Queen Bargnot — Assault on Broadhurst",
-          total: 3,
-          current: 0,
-          status: "paused",
-          finishNote: "Attack on Broadhurst (pp. 62–63): Three back-to-back Village Square encounters (Burning Square → The Cavalry → Hail to the Queen). All goblins upgraded if Bargnot has the Cup!",
-          tickNotes: [
-            { tick: 1, note: "If Bargnot has the Cup: Goblin assassins → shadowknives & underbosses → masterminds at Castle Andreas." },
-            { tick: 2, note: "If Bargnot has the Cup: Goblin cursespitters → deathtongues & stinkers → toxinauts. Scouts spotted in the Silver Wood!" }
-          ],
-          notes: "Unpause as soon as EITHER the heroes OR Queen Bargnot claims the Cup of Iulius."
+      let presetState = {
+        status: "loading", // "loading" | "ready" | "error"
+        isFileProtocolError: false,
+        warnings: [],
+        packs: [] // [{ id, title, file, presets: [...] }]
+      };
+
+      function titleFromFilename(filename) {
+        const base = String(filename || "Presets")
+          .split("/")
+          .pop()
+          .replace(/\.json$/i, "");
+        return base
+          .replace(/[-_]+/g, " ")
+          .replace(/\b\w/g, (ch) => ch.toUpperCase())
+          .trim() || "Presets";
+      }
+
+      function parseManifestEntries(data) {
+        const rawList = Array.isArray(data)
+          ? data
+          : (Array.isArray(data?.files) ? data.files : (Array.isArray(data?.presets) ? data.presets : null));
+        if (!rawList) return [];
+        return rawList
+          .map((entry) => {
+            if (typeof entry === "string") {
+              const file = entry.trim();
+              return file ? { file, titleOverride: "" } : null;
+            }
+            if (entry && typeof entry === "object" && typeof entry.file === "string" && entry.file.trim()) {
+              return {
+                file: entry.file.trim(),
+                titleOverride: typeof entry.title === "string" ? entry.title.trim() : ""
+              };
+            }
+            return null;
+          })
+          .filter(Boolean);
+      }
+
+      function parsePresetPack(data, fallbackTitle, file) {
+        let presets = null;
+        let title = fallbackTitle;
+        if (Array.isArray(data)) {
+          presets = data;
+        } else if (data && typeof data === "object") {
+          if (typeof data.title === "string" && data.title.trim()) {
+            title = data.title.trim();
+          }
+          if (Array.isArray(data.presets)) {
+            presets = data.presets;
+          } else if (Array.isArray(data.clocks)) {
+            presets = data.clocks;
+          } else if (typeof data.name === "string") {
+            presets = [data];
+          }
         }
-      ];
+        if (!presets) {
+          throw new Error(`Invalid preset format in ${file}`);
+        }
+        return {
+          id: file,
+          file,
+          title,
+          presets: presets.filter((item) => item && typeof item === "object")
+        };
+      }
+
+      function resolvePresetUrl(file) {
+        if (/^(https?:\/\/|\/|\.\.?\/)/i.test(file)) return file;
+        if (file.startsWith(PRESETS_BASE_DIR)) return file;
+        return PRESETS_BASE_DIR + file;
+      }
+
+      async function loadPresetsFromDirectory(showFeedback = false) {
+        presetState.status = "loading";
+        presetState.isFileProtocolError = false;
+        presetState.warnings = [];
+        renderSidebar();
+
+        try {
+          if (typeof fetch !== "function") {
+            throw new Error("fetch unavailable");
+          }
+          const manifestResp = await fetch(PRESETS_MANIFEST, { cache: "no-store" });
+          if (!manifestResp.ok) {
+            throw new Error(`HTTP ${manifestResp.status} loading ${PRESETS_MANIFEST}`);
+          }
+          const manifestData = await manifestResp.json();
+          const entries = parseManifestEntries(manifestData);
+
+          const results = await Promise.allSettled(
+            entries.map(async (entry) => {
+              const url = resolvePresetUrl(entry.file);
+              const resp = await fetch(url, { cache: "no-store" });
+              if (!resp.ok) {
+                throw new Error(`HTTP ${resp.status} loading ${url}`);
+              }
+              const json = await resp.json();
+              const pack = parsePresetPack(json, entry.titleOverride || titleFromFilename(entry.file), entry.file);
+              if (entry.titleOverride) pack.title = entry.titleOverride;
+              return pack;
+            })
+          );
+
+          const loadedPacks = [];
+          const warnings = [];
+          results.forEach((res, idx) => {
+            if (res.status === "fulfilled") {
+              loadedPacks.push(res.value);
+            } else {
+              warnings.push(`Could not load ${entries[idx].file}`);
+            }
+          });
+
+          presetState.packs = loadedPacks;
+          presetState.warnings = warnings;
+          presetState.status = "ready";
+          render();
+          if (showFeedback) {
+            const total = loadedPacks.reduce((acc, p) => acc + p.presets.length, 0);
+            showToast(`Scanned ${loadedPacks.length} preset file(s) (${total} clocks)`);
+          }
+        } catch (err) {
+          presetState.status = "error";
+          presetState.isFileProtocolError = window.location?.protocol === "file:";
+          presetState.warnings = [];
+          render();
+          if (showFeedback) {
+            showToast("Could not scan presets/index.json");
+          }
+        }
+      }
+
+      function loadPresetFilesFromPicker(fileList) {
+        const files = Array.from(fileList || []);
+        if (!files.length) return;
+        presetState.warnings = [];
+        let loadedCount = 0;
+        let remaining = files.length;
+
+        files.forEach((file) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const json = JSON.parse(String(reader.result));
+              // Ignore if user selected index.json alongside preset files
+              if (file.name.toLowerCase() === "index.json" && Array.isArray(json) && json.every((x) => typeof x === "string")) {
+                return;
+              }
+              const pack = parsePresetPack(json, titleFromFilename(file.name), file.name);
+              const existingIdx = presetState.packs.findIndex((p) => p.file === pack.file);
+              if (existingIdx >= 0) presetState.packs[existingIdx] = pack;
+              else presetState.packs.push(pack);
+              presetState.status = "ready";
+              loadedCount += 1;
+            } catch (err) {
+              presetState.warnings.push(`Invalid JSON: ${file.name}`);
+            } finally {
+              remaining -= 1;
+              if (remaining === 0) {
+                render();
+                if (loadedCount > 0) {
+                  showToast(`Loaded ${loadedCount} preset pack(s)`);
+                } else {
+                  showToast("No valid preset JSON files found");
+                }
+              }
+            }
+          };
+          reader.readAsText(file);
+        });
+      }
 
       // ======================================================================
       // Helpers & Persistence
@@ -2020,8 +2183,9 @@
         showToast("Undid last action");
       }
 
-      function addDelianPreset(index) {
-        const tpl = DELIAN_TOMB_CLOCKS[index];
+      function addPreset(packIndex, presetIndex) {
+        const pack = presetState.packs[packIndex];
+        const tpl = pack?.presets?.[presetIndex];
         if (!tpl) return;
         pushUndo();
         const clk = createClock(tpl);
@@ -2031,35 +2195,72 @@
           heading: "Preset Added",
           detail: clk.name
         });
+        if (state.log.length > 60) state.log.pop();
         saveState();
         render();
         showToast(`Added "${clk.name}"`);
         jumpToClock(clk.id);
       }
 
-      function loadDelianTombClocks() {
+      function addPresetPack(packIndex) {
+        const pack = presetState.packs[packIndex];
+        if (!pack || !pack.presets.length) return;
         pushUndo();
         const existingNames = new Set(state.clocks.map((c) => c.name.toLowerCase()));
         let added = 0;
-        DELIAN_TOMB_CLOCKS.forEach((tpl) => {
-          if (!existingNames.has(tpl.name.toLowerCase())) {
+        pack.presets.forEach((tpl) => {
+          const name = String(tpl.name || "Untitled Clock").trim().toLowerCase();
+          if (!existingNames.has(name)) {
             state.clocks.push(createClock(tpl));
+            existingNames.add(name);
             added += 1;
           }
         });
         if (added === 0) {
           undoStack.pop();
-          showToast("All Delian Tomb clocks are already loaded");
+          showToast(`All "${pack.title}" clocks are already loaded`);
           return;
         }
         state.log.unshift({
           id: uid(),
           heading: "Presets Loaded",
-          detail: `Added ${added} Delian Tomb clock(s)`
+          detail: `Added ${added} clock(s) from ${pack.title}`
         });
+        if (state.log.length > 60) state.log.pop();
         saveState();
         render();
-        showToast(`Added ${added} Delian Tomb clock(s)`);
+        showToast(`Added ${added} clock(s) from "${pack.title}"`);
+      }
+
+      function loadAllPresets() {
+        if (!presetState.packs.length) return;
+        pushUndo();
+        const existingNames = new Set(state.clocks.map((c) => c.name.toLowerCase()));
+        let added = 0;
+        presetState.packs.forEach((pack) => {
+          pack.presets.forEach((tpl) => {
+            const name = String(tpl.name || "Untitled Clock").trim().toLowerCase();
+            if (!existingNames.has(name)) {
+              state.clocks.push(createClock(tpl));
+              existingNames.add(name);
+              added += 1;
+            }
+          });
+        });
+        if (added === 0) {
+          undoStack.pop();
+          showToast("All preset clocks are already loaded");
+          return;
+        }
+        state.log.unshift({
+          id: uid(),
+          heading: "Presets Loaded",
+          detail: `Added ${added} preset clock(s)`
+        });
+        if (state.log.length > 60) state.log.pop();
+        saveState();
+        render();
+        showToast(`Added ${added} preset clock(s)`);
       }
 
       function jumpToClock(clockId) {
@@ -2209,14 +2410,63 @@
             .join("");
         }
 
+        const totalPresets = presetState.packs.reduce((sum, pk) => sum + pk.presets.length, 0);
+        const packCountEl = document.getElementById("preset-pack-count");
+        if (packCountEl) {
+          packCountEl.textContent = totalPresets ? `(${totalPresets})` : "";
+        }
+
         const presetEl = document.getElementById("preset-list");
-        presetEl.innerHTML = DELIAN_TOMB_CLOCKS.map(
-          (p, idx) => `
-            <button type="button" class="preset-btn" data-add-preset="${idx}">
-              <span>${escapeHtml(p.name)}</span>
-              <span>+ ${p.total}t</span>
-            </button>`
-        ).join("");
+        const blocks = [];
+
+        if (presetState.status === "loading") {
+          blocks.push(`<div class="preset-status">Scanning <code>${escapeHtml(PRESETS_MANIFEST)}</code>…</div>`);
+        } else if (presetState.packs.length > 0) {
+          presetState.packs.forEach((pack, pIdx) => {
+            const itemsHtml = pack.presets
+              .map((p, idx) => {
+                const ticks = clamp(parseInt(p.total, 10) || 4, 1, 24);
+                return `
+                  <button type="button" class="preset-btn" data-load-preset="${pIdx}:${idx}">
+                    <span>${escapeHtml(p.name || "Untitled Clock")}</span>
+                    <span>+ ${ticks}t</span>
+                  </button>`;
+              })
+              .join("");
+            blocks.push(`
+              <div class="preset-pack">
+                <div class="preset-pack-head">
+                  <span class="preset-pack-title" title="${escapeHtml(pack.file)}">${escapeHtml(pack.title)}</span>
+                  ${pack.presets.length > 1 ? `<button type="button" class="preset-load-all" data-load-pack="${pIdx}">Load all (${pack.presets.length})</button>` : ""}
+                </div>
+                ${itemsHtml}
+              </div>`);
+          });
+        } else if (presetState.status === "error") {
+          if (presetState.isFileProtocolError) {
+            blocks.push(
+              `<div class="preset-status">Auto-scanning <code>${escapeHtml(PRESETS_MANIFEST)}</code> requires a local server (browsers block <code>fetch()</code> over <code>file://</code>). Run <code>python3 -m http.server</code> here, or click <strong>+ Load JSON</strong> below.</div>`
+            );
+          } else {
+            blocks.push(
+              `<div class="preset-status">Could not load <code>${escapeHtml(PRESETS_MANIFEST)}</code>. Add preset filenames there or load a JSON file below.</div>`
+            );
+          }
+        } else {
+          blocks.push(`<div class="preset-status">No presets listed in <code>${escapeHtml(PRESETS_MANIFEST)}</code>.</div>`);
+        }
+
+        if (presetState.warnings.length) {
+          blocks.push(`<div class="preset-status">${presetState.warnings.map(escapeHtml).join("<br>")}</div>`);
+        }
+
+        blocks.push(`
+          <div class="preset-actions">
+            <button type="button" class="btn btn-sm" id="btn-reload-presets" title="Re-scan presets/index.json">Rescan</button>
+            <button type="button" class="btn btn-sm" id="btn-load-preset-files" title="Load one or more preset .json files from disk">+ Load JSON</button>
+          </div>`);
+
+        presetEl.innerHTML = blocks.join("");
       }
 
       // ======================================================================
@@ -2406,13 +2656,22 @@
 
         const main = document.getElementById("clocks-main");
         if (state.clocks.length === 0) {
+          const totalPresets = presetState.packs.reduce((sum, pk) => sum + pk.presets.length, 0);
+          let presetCta = "";
+          if (presetState.packs.length === 1 && totalPresets > 0) {
+            presetCta = `<button type="button" class="btn btn-accent" id="btn-empty-presets">Load "${escapeHtml(presetState.packs[0].title)}" (${totalPresets} Clocks)</button>`;
+          } else if (totalPresets > 0) {
+            presetCta = `<button type="button" class="btn btn-accent" id="btn-empty-presets">Load All Presets (${totalPresets} Clocks)</button>`;
+          } else if (presetState.status === "error") {
+            presetCta = `<button type="button" class="btn btn-accent" id="btn-empty-load-preset-files">Load Preset JSON…</button>`;
+          }
           main.innerHTML = `
             <section class="empty-state">
               <h2>No Respite Clocks Yet</h2>
-              <p>Create countdown clocks for villain plots, curses, and town threats—with optional per-tick escalation reminders—then advance them all in sync whenever the party takes a respite.</p>
+              <p>Create countdown clocks for villain plots, curses, and town threats—or load presets from <code>presets/</code>—then advance them all in sync whenever the party takes a respite.</p>
               <div class="empty-actions">
                 <button type="button" class="btn btn-primary" id="btn-empty-new">+ Create First Clock</button>
-                <button type="button" class="btn btn-accent" id="btn-empty-delian">Load 5 Delian Tomb Clocks</button>
+                ${presetCta}
               </div>
             </section>`;
         } else {
@@ -2650,7 +2909,6 @@
       // ======================================================================
 
       document.getElementById("btn-add-clock").addEventListener("click", () => openClockDialog(null));
-      document.getElementById("btn-load-delian-all").addEventListener("click", loadDelianTombClocks);
       document.getElementById("btn-advance-respite").addEventListener("click", advanceAllClocks);
       document.getElementById("btn-undo").addEventListener("click", undoLast);
 
@@ -2660,10 +2918,31 @@
         jumpToClock(btn.getAttribute("data-jump-clock"));
       });
 
+      const presetFileInput = document.getElementById("preset-file-input");
+      presetFileInput.addEventListener("change", () => {
+        loadPresetFilesFromPicker(presetFileInput.files);
+        presetFileInput.value = "";
+      });
+
       document.getElementById("preset-list").addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-add-preset]");
-        if (!btn) return;
-        addDelianPreset(Number(btn.getAttribute("data-add-preset")));
+        const presetBtn = e.target.closest("[data-load-preset]");
+        if (presetBtn) {
+          const [pIdx, idx] = presetBtn.getAttribute("data-load-preset").split(":").map(Number);
+          addPreset(pIdx, idx);
+          return;
+        }
+        const packBtn = e.target.closest("[data-load-pack]");
+        if (packBtn) {
+          addPresetPack(Number(packBtn.getAttribute("data-load-pack")));
+          return;
+        }
+        if (e.target.closest("#btn-reload-presets")) {
+          loadPresetsFromDirectory(true);
+          return;
+        }
+        if (e.target.closest("#btn-load-preset-files")) {
+          presetFileInput.click();
+        }
       });
 
       document.getElementById("btn-reset-all").addEventListener("click", () => {
@@ -2699,7 +2978,11 @@
         reader.onload = () => {
           try {
             const parsed = JSON.parse(String(reader.result));
-            const rawClocks = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.clocks) ? parsed.clocks : null);
+            const rawClocks = Array.isArray(parsed)
+              ? parsed
+              : (Array.isArray(parsed?.clocks)
+                  ? parsed.clocks
+                  : (Array.isArray(parsed?.presets) ? parsed.presets : null));
             if (!rawClocks) throw new Error("Invalid JSON");
             pushUndo();
             const imported = rawClocks.map((c) => createClock({ ...c, id: uid() }));
@@ -2728,8 +3011,12 @@
           openClockDialog(null);
           return;
         }
-        if (e.target.closest("#btn-empty-delian")) {
-          loadDelianTombClocks();
+        if (e.target.closest("#btn-empty-presets")) {
+          loadAllPresets();
+          return;
+        }
+        if (e.target.closest("#btn-empty-load-preset-files")) {
+          presetFileInput.click();
           return;
         }
 
@@ -2822,6 +3109,7 @@
 
       applyTheme(getStoredTheme());
       render();
+      loadPresetsFromDirectory(false);
     })();
   </script>
 </body>
