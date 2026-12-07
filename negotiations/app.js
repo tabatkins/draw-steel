@@ -287,6 +287,7 @@
     return {
       id: uid(),
       name: template.name || "Untitled NPC",
+      folder: String(template.folder || template.group || "").trim(),
       subtitle: template.subtitle || "",
       nativeLanguage: template.nativeLanguage || "",
       impression: clamp(Number(template.impression ?? 2), 1, 12),
@@ -348,6 +349,9 @@
           return {
             activeId,
             mode: parsed.mode === "edit" ? "edit" : "run",
+            openSavedGroups: Array.isArray(parsed.openSavedGroups)
+              ? parsed.openSavedGroups.filter((x) => typeof x === "string")
+              : [],
             negotiations: list
           };
         }
@@ -358,6 +362,7 @@
     return {
       activeId: null,
       mode: "run",
+      openSavedGroups: [],
       negotiations: []
     };
   }
@@ -774,32 +779,121 @@
   // Rendering — Sidebar
   // =========================================================================
 
+  function getAllSavedFolders() {
+    const seen = new Set();
+    const out = [];
+    state.negotiations.forEach((neg) => {
+      const f = (neg.folder || "").trim();
+      if (f && !seen.has(f)) {
+        seen.add(f);
+        out.push(f);
+      }
+    });
+    return out;
+  }
+
+  function ensureSavedGroupOpen(folder) {
+    const name = String(folder || "").trim();
+    if (!name) return;
+    if (!Array.isArray(state.openSavedGroups)) state.openSavedGroups = [];
+    if (!state.openSavedGroups.includes(name)) {
+      state.openSavedGroups.push(name);
+    }
+  }
+
+  function setNegotiationFolder(negId, folderName) {
+    const neg = state.negotiations.find((n) => n.id === negId);
+    if (!neg) return;
+    const clean = String(folderName || "").trim();
+    if ((neg.folder || "") === clean) return;
+    neg.folder = clean;
+    if (clean) ensureSavedGroupOpen(clean);
+    saveState();
+    render();
+    showToast(clean ? `Moved "${neg.name}" to "${clean}"` : `Removed "${neg.name}" from group`);
+  }
+
   function renderSidebar() {
     const listEl = document.getElementById("npc-list");
     const countEl = document.getElementById("roster-count");
     countEl.textContent = String(state.negotiations.length);
 
+    function renderCompactSavedItem(neg) {
+      const st = getStatus(neg.run);
+      const activeClass = neg.id === state.activeId ? "is-active" : "";
+      const tip = `${neg.name}${neg.subtitle ? ` — ${neg.subtitle}` : ""}`;
+      return `
+        <button type="button" class="npc-item-compact ${activeClass}" data-select-neg="${escapeHtml(neg.id)}" title="${escapeHtml(tip)}">
+          <span class="npc-item-compact-main">
+            <span class="status-dot ${st.code}"></span>
+            <span class="npc-item-compact-name">${escapeHtml(neg.name)}</span>
+          </span>
+          <span class="npc-item-compact-meta">I:${neg.run.interest}·P:${neg.run.patience}</span>
+        </button>`;
+    }
+
     if (state.negotiations.length === 0) {
-      listEl.innerHTML = `<li class="empty-roster">No saved negotiations yet. Create one or add a preset below.</li>`;
+      listEl.innerHTML = `<p class="empty-roster">No saved negotiations yet. Create one or add a preset below.</p>`;
     } else {
-      listEl.innerHTML = state.negotiations
-        .map((neg) => {
-          const st = getStatus(neg.run);
-          const activeClass = neg.id === state.activeId ? "is-active" : "";
-          return `
-            <li>
-              <button type="button" class="npc-item ${activeClass}" data-select-neg="${escapeHtml(neg.id)}">
-                <div class="npc-item-top">
-                  <span class="npc-item-name">${escapeHtml(neg.name)}</span>
-                  <span class="npc-item-stats">I:${neg.run.interest} · P:${neg.run.patience}</span>
-                </div>
-                <div class="npc-item-sub">
-                  <span><span class="status-dot ${st.code}"></span>${escapeHtml(neg.subtitle || st.label)}</span>
-                </div>
-              </button>
-            </li>`;
-        })
-        .join("");
+      const ungrouped = [];
+      const folderOrder = [];
+      const folderMap = new Map();
+
+      state.negotiations.forEach((neg) => {
+        const folder = (neg.folder || "").trim();
+        if (!folder) {
+          ungrouped.push(neg);
+        } else {
+          if (!folderMap.has(folder)) {
+            folderMap.set(folder, []);
+            folderOrder.push(folder);
+          }
+          folderMap.get(folder).push(neg);
+        }
+      });
+
+      const openSet = new Set(Array.isArray(state.openSavedGroups) ? state.openSavedGroups : []);
+      const parts = [];
+
+      if (ungrouped.length) {
+        parts.push(
+          ungrouped
+            .map((neg) => {
+              if (folderOrder.length > 0) return renderCompactSavedItem(neg);
+              const st = getStatus(neg.run);
+              const activeClass = neg.id === state.activeId ? "is-active" : "";
+              return `
+                <button type="button" class="npc-item ${activeClass}" data-select-neg="${escapeHtml(neg.id)}">
+                  <div class="npc-item-top">
+                    <span class="npc-item-name">${escapeHtml(neg.name)}</span>
+                    <span class="npc-item-stats">I:${neg.run.interest} · P:${neg.run.patience}</span>
+                  </div>
+                  <div class="npc-item-sub">
+                    <span><span class="status-dot ${st.code}"></span>${escapeHtml(neg.subtitle || st.label)}</span>
+                  </div>
+                </button>`;
+            })
+            .join("")
+        );
+      }
+
+      folderOrder.forEach((folder) => {
+        const items = folderMap.get(folder);
+        const hasActive = items.some((n) => n.id === state.activeId);
+        const isOpen = openSet.has(folder);
+        parts.push(`
+          <details class="saved-group-box ${hasActive ? "has-active" : ""}" data-saved-group="${escapeHtml(folder)}" ${isOpen ? "open" : ""}>
+            <summary>
+              <span class="saved-group-title" title="${escapeHtml(folder)}">${escapeHtml(folder)}</span>
+              <span class="saved-group-count">(${items.length})</span>
+            </summary>
+            <div class="saved-group-items">
+              ${items.map(renderCompactSavedItem).join("")}
+            </div>
+          </details>`);
+      });
+
+      listEl.innerHTML = parts.join("");
     }
 
     const totalPresets = presetState.packs.reduce((sum, pk) => sum + pk.presets.length, 0);
@@ -825,14 +919,16 @@
               </button>`;
           })
           .join("");
+        const isOpen = pIdx === 0 ? "open" : "";
+        const packTooltip = formatPresetTooltip(pack.title, pack.file);
         blocks.push(`
-          <div class="preset-pack">
-            <div class="preset-pack-head">
-              <span class="preset-pack-title" title="${escapeHtml(formatPresetTooltip(pack.title, pack.file))}">${escapeHtml(pack.title)}</span>
-              ${pack.presets.length > 1 ? `<button type="button" class="preset-load-all" data-load-pack="${pIdx}">Load all (${pack.presets.length})</button>` : ""}
-            </div>
-            ${itemsHtml}
-          </div>`);
+          <details class="preset-pack-group" ${isOpen}>
+            <summary title="${escapeHtml(packTooltip)}">
+              <span class="preset-pack-title">${escapeHtml(pack.title)}</span>
+              ${pack.presets.length > 1 ? `<button type="button" class="preset-load-all" data-load-pack="${pIdx}" title="${escapeHtml(`Load all (${pack.presets.length}) from ${presetRelativePath(pack.file)}`)}">All (${pack.presets.length})</button>` : ""}
+            </summary>
+            <div class="preset-pack-items">${itemsHtml}</div>
+          </details>`);
       });
     } else if (presetState.status === "error") {
       if (presetState.isFileProtocolError) {
@@ -913,6 +1009,24 @@
     }
     metaBits.push(`<span class="meta-chip">Impression: <strong>${neg.impression}</strong></span>`);
 
+    const groupBarHtml = state.mode === "run"
+      ? `
+          <div class="group-inline-bar">
+            <label class="group-inline-label" for="neg-quick-folder">Group:</label>
+            <input type="text" id="neg-quick-folder" class="group-inline-input" list="neg-group-datalist" data-quick-folder="${escapeHtml(neg.id)}" value="${escapeHtml(neg.folder || "")}" placeholder="Ungrouped — type or pick…">
+            ${
+              neg.folder
+                ? `<button type="button" class="btn btn-xs btn-ghost" data-clear-folder="${escapeHtml(neg.id)}" title="Remove from group">×</button>`
+                : ""
+            }
+            <datalist id="neg-group-datalist">
+              ${getAllSavedFolders()
+                .map((f) => `<option value="${escapeHtml(f)}"></option>`)
+                .join("")}
+            </datalist>
+          </div>`
+      : "";
+
     return `
       <header class="ws-header">
         <div class="ws-identity">
@@ -921,6 +1035,7 @@
             <span class="status-badge ${st.code}">${escapeHtml(st.label)}</span>
           </div>
           <div class="ws-meta">${metaBits.join("")}</div>
+          ${groupBarHtml}
         </div>
         <div class="ws-controls">
           ${state.mode === "run" ? `
@@ -1243,6 +1358,7 @@
     return {
       id: neg.id,
       name: neg.name,
+      folder: neg.folder || "",
       subtitle: neg.subtitle,
       nativeLanguage: neg.nativeLanguage,
       impression: neg.impression,
@@ -1310,16 +1426,25 @@
           <h3 class="panel-heading">NPC Identity & Starting Stats</h3>
           <p class="panel-sub">Set the NPC's name, starting Interest & Patience, native language, and Impression score.</p>
 
-          <div class="form-grid" style="margin-bottom:14px;">
+          <div class="form-grid-3" style="margin-bottom:14px;">
             <div class="field">
               <label for="inp-name">NPC Name</label>
               <input type="text" id="inp-name" required value="${escapeHtml(draft.name)}" placeholder="e.g. Zola Honeycut">
+            </div>
+            <div class="field">
+              <label for="inp-folder">Sidebar Group (optional)</label>
+              <input type="text" id="inp-folder" list="saved-group-datalist" value="${escapeHtml(draft.folder || "")}" placeholder="e.g. The Delian Tomb">
             </div>
             <div class="field">
               <label for="inp-subtitle">Role / Faction (optional)</label>
               <input type="text" id="inp-subtitle" value="${escapeHtml(draft.subtitle)}" placeholder="e.g. Guildmaster of the Clock">
             </div>
           </div>
+          <datalist id="saved-group-datalist">
+            ${getAllSavedFolders()
+              .map((f) => `<option value="${escapeHtml(f)}"></option>`)
+              .join("")}
+          </datalist>
 
           <div class="field" style="margin-bottom:10px;">
             <label>Quick Starting Attitude (Interest / Patience)</label>
@@ -1419,8 +1544,13 @@
     const pack = presetState.packs[packIndex];
     const tpl = pack?.presets?.[presetIndex];
     if (!tpl) return;
-    const neg = createNegotiation(tpl);
+    const withFolder =
+      pack.title && !tpl.folder && !tpl.group
+        ? { ...tpl, folder: pack.title }
+        : tpl;
+    const neg = createNegotiation(withFolder);
     state.negotiations.unshift(neg);
+    if (neg.folder) ensureSavedGroupOpen(neg.folder);
     state.activeId = neg.id;
     state.mode = "run";
     ui.selectedTarget = null;
@@ -1448,6 +1578,7 @@
     if (!ui.editDraft) return;
     const g = (id) => document.getElementById(id);
     if (g("inp-name")) ui.editDraft.name = g("inp-name").value;
+    if (g("inp-folder")) ui.editDraft.folder = g("inp-folder").value;
     if (g("inp-subtitle")) ui.editDraft.subtitle = g("inp-subtitle").value;
     if (g("inp-language")) ui.editDraft.nativeLanguage = g("inp-language").value;
     if (g("inp-interest")) ui.editDraft.initialInterest = clamp(parseInt(g("inp-interest").value, 10) || 2, 1, 5);
@@ -1474,6 +1605,8 @@
       neg.initialInterest !== d.initialInterest || neg.initialPatience !== d.initialPatience;
 
     neg.name = d.name.trim() || "Untitled NPC";
+    neg.folder = (d.folder || "").trim();
+    if (neg.folder) ensureSavedGroupOpen(neg.folder);
     neg.subtitle = d.subtitle.trim();
     neg.nativeLanguage = d.nativeLanguage.trim();
     neg.impression = d.impression;
@@ -1540,6 +1673,8 @@
     }
     const packBtn = e.target.closest("[data-load-pack]");
     if (packBtn) {
+      e.preventDefault();
+      e.stopPropagation();
       addPresetPack(Number(packBtn.getAttribute("data-load-pack")));
       return;
     }
@@ -1551,6 +1686,25 @@
       presetFileInput.click();
     }
   });
+
+  // Persist expand/collapse state for Saved Negotiation groups
+  document.querySelector(".sidebar")?.addEventListener(
+    "toggle",
+    (e) => {
+      const folder = e.target?.getAttribute?.("data-saved-group");
+      if (!folder) return;
+      if (!Array.isArray(state.openSavedGroups)) state.openSavedGroups = [];
+      const idx = state.openSavedGroups.indexOf(folder);
+      if (e.target.open && idx === -1) {
+        state.openSavedGroups.push(folder);
+        saveState();
+      } else if (!e.target.open && idx >= 0) {
+        state.openSavedGroups.splice(idx, 1);
+        saveState();
+      }
+    },
+    true
+  );
 
   // Export / Import JSON
   document.getElementById("btn-export-json").addEventListener("click", () => {
@@ -1582,6 +1736,7 @@
         const imported = items.map((item) => {
           const n = normalizeNegotiation(item);
           n.id = uid();
+          if (n.folder) ensureSavedGroupOpen(n.folder);
           return n;
         });
         state.negotiations = [...imported, ...state.negotiations];
@@ -1626,6 +1781,12 @@
 
     const neg = getActive();
     if (!neg) return;
+
+    const clearFolder = e.target.closest("[data-clear-folder]");
+    if (clearFolder) {
+      setNegotiationFolder(clearFolder.getAttribute("data-clear-folder"), "");
+      return;
+    }
 
     // Mode switching
     const modeBtn = e.target.closest("[data-set-mode]");
@@ -1870,6 +2031,11 @@
 
   // Checkbox & live notes inputs
   wsEl.addEventListener("change", (e) => {
+    const quickFolder = e.target.getAttribute("data-quick-folder");
+    if (quickFolder) {
+      setNegotiationFolder(quickFolder, e.target.value);
+      return;
+    }
     if (e.target.id === "chk-caught-lie") {
       ui.caughtInLie = e.target.checked;
       renderWorkspace();

@@ -438,7 +438,7 @@
       flex-shrink: 0;
     }
 
-    .presets-box summary {
+    .presets-box > summary {
       cursor: pointer;
       list-style: none;
       display: flex;
@@ -453,18 +453,18 @@
       user-select: none;
     }
 
-    .presets-box summary::-webkit-details-marker {
+    .presets-box > summary::-webkit-details-marker {
       display: none;
     }
 
-    .presets-box summary::after {
+    .presets-box > summary::after {
       content: "+";
       font-size: 15px;
       font-weight: 400;
       color: var(--ink-muted);
     }
 
-    .presets-box[open] summary::after {
+    .presets-box[open] > summary::after {
       content: "−";
     }
 
@@ -476,28 +476,54 @@
       margin-right: auto;
     }
 
-    .preset-pack {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+    .preset-pack-group {
+      border: 1px solid var(--rule-hairline);
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      padding: 5px 7px;
     }
 
-    .preset-pack-head {
+    .preset-pack-group > summary {
+      cursor: pointer;
+      list-style: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding: 2px 2px 3px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      padding: 2px 0;
+      user-select: none;
+    }
+
+    .preset-pack-group > summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .preset-pack-group > summary::before {
+      content: "▸";
+      font-size: 10px;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+
+    .preset-pack-group[open] > summary::before {
+      content: "▾";
     }
 
     .preset-pack-title {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ink-secondary);
-      letter-spacing: 0.03em;
+      flex: 1;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+    }
+
+    .preset-pack-items {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 6px;
     }
 
     .preset-load-all {
@@ -549,7 +575,7 @@
     .preset-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       margin-top: 8px;
       max-height: 220px;
       overflow-y: auto;
@@ -558,7 +584,7 @@
     .preset-btn {
       width: 100%;
       text-align: left;
-      background: var(--bg-subtle);
+      background: var(--bg-paper);
       border: 1px solid var(--rule-hairline);
       border-radius: var(--radius-sm);
       padding: 5px 8px;
@@ -2464,14 +2490,16 @@
                   </button>`;
               })
               .join("");
+            const isOpen = pIdx === 0 ? "open" : "";
+            const packTooltip = formatPresetTooltip(pack.title, pack.file);
             blocks.push(`
-              <div class="preset-pack">
-                <div class="preset-pack-head">
-                  <span class="preset-pack-title" title="${escapeHtml(formatPresetTooltip(pack.title, pack.file))}">${escapeHtml(pack.title)}</span>
-                  ${pack.presets.length > 1 ? `<button type="button" class="preset-load-all" data-load-pack="${pIdx}">Load all (${pack.presets.length})</button>` : ""}
-                </div>
-                ${itemsHtml}
-              </div>`);
+              <details class="preset-pack-group" ${isOpen}>
+                <summary title="${escapeHtml(packTooltip)}">
+                  <span class="preset-pack-title">${escapeHtml(pack.title)}</span>
+                  ${pack.presets.length > 1 ? `<button type="button" class="preset-load-all" data-load-pack="${pIdx}" title="${escapeHtml(`Load all (${pack.presets.length}) from ${presetRelativePath(pack.file)}`)}">All (${pack.presets.length})</button>` : ""}
+                </summary>
+                <div class="preset-pack-items">${itemsHtml}</div>
+              </details>`);
           });
         } else if (presetState.status === "error") {
           if (presetState.isFileProtocolError) {
@@ -2964,6 +2992,8 @@
         }
         const packBtn = e.target.closest("[data-load-pack]");
         if (packBtn) {
+          e.preventDefault();
+          e.stopPropagation();
           addPresetPack(Number(packBtn.getAttribute("data-load-pack")));
           return;
         }
