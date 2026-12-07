@@ -1046,6 +1046,9 @@
             <button type="button" role="tab" aria-selected="${state.mode === "run"}" class="mode-btn ${state.mode === "run" ? "is-active" : ""}" data-set-mode="run">Run</button>
             <button type="button" role="tab" aria-selected="${state.mode === "edit"}" class="mode-btn ${state.mode === "edit" ? "is-active" : ""}" data-set-mode="edit">Edit Setup</button>
           </div>
+          ${state.mode === "run" ? `
+            <button type="button" class="btn btn-danger btn-sm" id="btn-delete-neg" title="Delete this negotiation">Delete</button>
+          ` : ""}
         </div>
       </header>`;
   }
@@ -2022,6 +2025,9 @@
       state.mode = "run";
       ui.editDraft = null;
       ui.selectedTarget = null;
+      ui.caughtInLie = false;
+      ui.isRepeatGeneric = false;
+      ui.pendingRevealRead = false;
       saveState();
       render();
       showToast(`Deleted ${neg.name}`);
