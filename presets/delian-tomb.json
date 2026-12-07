@@ -1,0 +1,178 @@
+{
+  "title": "The Delian Tomb",
+  "presets": [
+    {
+      "name": "Illwyth",
+      "subtitle": "Wode Elf Shadow — The Gilded Hand",
+      "nativeLanguage": "Yllric",
+      "impression": 1,
+      "initialInterest": 1,
+      "initialPatience": 3,
+      "motivations": [
+        {
+          "id": "greed",
+          "note": "Money isn't everything to Illwyth, but it's close. Pointing out that working with Queen Bargnot could cost her future coin or income appeals to this."
+        },
+        {
+          "id": "legacy",
+          "note": "Cares about her reputation and what folks say of her long after she's dead. Arguing that aiding Bargnot ruins her legacy appeals to this."
+        }
+      ],
+      "pitfalls": [
+        {
+          "id": "justice",
+          "note": "No interest in seeing the wicked punished for crimes. Arguing Bargnot or the Gilded Hand should be brought to justice invokes this pitfall."
+        }
+      ],
+      "notes": "Ending at Interest 3+ with a deal awards 1 Victory each.\nIf she doesn't join the heroes after giving the ring, she leaves Broadhurst and the Gilded Hand leaves to pursue her.\nIf she joins as a retainer (Interest 5), the Gilded Hand confronts them in the streets (Gilded Showdown).",
+      "customOffers": {
+        "5": "Gives the Delian Knight Commander's Ring, reveals the Jagged Edge are in Castle Andreas, and offers to join the heroes as a Retainer (her best possible offer).",
+        "4": "Gives the Delian Knight Commander's Ring and reveals the Jagged Edge are staying in Castle Andreas, expecting nothing in return.",
+        "3": "Gives the Ring and Castle Andreas location if heroes pay a combined 3 Wealth or trade a nonconsumable treasure (e.g., a Bloodbound Band).",
+        "2": "Won't give the Ring for fear of angering the Hand, but reveals the Gilded Hand can't unseal Tomb Level 2 and are closely watching the heroes.",
+        "1": "Won't give the heroes the Ring or help them.",
+        "0": "Refuses, decides the heroes know too much, ends negotiation, and plots with the Gilded Hand to take them out (Gilded Showdown)."
+      }
+    },
+    {
+      "name": "Murkik",
+      "subtitle": "Dwarf Merchant Leader — Kal Kalavar",
+      "nativeLanguage": "Zaliac",
+      "impression": 2,
+      "initialInterest": 2,
+      "initialPatience": 3,
+      "motivations": [
+        {
+          "id": "peace",
+          "note": "Wants to do business as normal. Pointing out that giving Vurkor the bag won't be the end of it—or that breaking deals hurts their reputation—appeals to this."
+        },
+        {
+          "id": "protection",
+          "note": "Wants to protect his merchants. Pointing out that Vurkor holds all the power and handing over Dunquat's bag doesn't guarantee their safety appeals to this."
+        }
+      ],
+      "pitfalls": [
+        {
+          "id": "greed",
+          "note": "Wants honest business and hates profiting off a bad situation. Arguing he'll make more money by working with the heroes invokes this pitfall."
+        }
+      ],
+      "notes": "Note: If heroes rolled 12–16 when pressing Murkik for the truth, reduce his starting Interest by 1 (to 1).\nEnding at Interest 4+ with a deal awards 1 Victory each.",
+      "customOffers": {
+        "5": "Honors the original stone deal with Dunquat, encourages the heroes to confront Vurkor, and gives them his Unbinder Boots.",
+        "4": "Agrees to honor the original stone deal with Dunquat.",
+        "3": "Agrees to honor the original deal with Dunquat if the heroes first free his friends from Vurkor (Mage Tower).",
+        "2": "Won't honor the original deal, but agrees to take only Dunquat's Quantum Satchel and no money (Dunquat begrudgingly accepts).",
+        "1": "Refuses to change the current terms offered to Dunquat.",
+        "0": "Refuses to budge and fears the heroes will get his captured friends killed. Attacks the heroes (Tavern Brawl)."
+      }
+    },
+    {
+      "name": "Thurston",
+      "subtitle": "Forsaken Wraiths Second-in-Command",
+      "nativeLanguage": "Vaslorian",
+      "impression": 3,
+      "initialInterest": 2,
+      "initialPatience": 3,
+      "motivations": [
+        {
+          "id": "freedom",
+          "note": "Tired of Aldiva's inept rule; wants legitimate power. Suggesting he could rise to lead Broadhurst or a legitimate enterprise appeals to this."
+        },
+        {
+          "id": "peace",
+          "note": "Banditry is hard work. Offering a clean way out—a cut of earnings, immunity, or a well-paying job in Broadhurst—appeals to this."
+        }
+      ],
+      "pitfalls": [
+        {
+          "id": "benevolence",
+          "note": "Wealth equals power; he refuses to give up his ill-gotten gains. Suggesting he sacrifice wealth or power invokes this pitfall."
+        },
+        {
+          "id": "justice",
+          "note": "Refuses to face imprisonment or punishment for his crimes (or for his loyalists). Suggesting surrender/justice invokes this pitfall."
+        }
+      ],
+      "notes": "Ending at Interest 4 or 5 awards 1 Victory each.\nThurston's Plot: Leads most bandits out to 'raid' Broadhurst and ambushes Aldiva's loyalists in the dark, leaving only Aldiva, Laesi, Berrick, Kora (and Brune if present) in the fort.",
+      "customOffers": {
+        "5": "Removes most bandits from Fort Forsaken that night (Thurston's Plot), leaving only Aldiva's inner circle, AND gives the heroes two Healing Potions.",
+        "4": "Removes most bandits from Fort Forsaken that night (Thurston's Plot), leaving the heroes to deal with Aldiva.",
+        "3": "Agrees to execute Thurston's Plot only if the heroes bring a signed pardon letter from Reeve Rosamund for him and his followers.",
+        "2": "Can't remove most bandits, but promises to leave with Skewra and the four raiders in his room and stay out of the heroes' way.",
+        "1": "Refuses to work with the heroes and tells them to leave. Attacks if he sees them again.",
+        "0": "Doesn't trust the heroes and attacks immediately (Encounter F1)."
+      }
+    },
+    {
+      "name": "Vurkor",
+      "subtitle": "Orc Elementalist — Ruined Mage Tower",
+      "nativeLanguage": "Kalliak",
+      "impression": 3,
+      "initialInterest": 1,
+      "initialPatience": 2,
+      "motivations": [
+        {
+          "id": "discovery",
+          "note": "Obsessed with uncovering the tower's secrets. Arguing that keeping captives paints a target on his back and slows his research appeals to this."
+        },
+        {
+          "id": "power",
+          "note": "Believes magic and knowledge are power. Offering to let Vurkor keep the tower in exchange for the prisoners appeals to this."
+        }
+      ],
+      "pitfalls": [
+        {
+          "id": "benevolence",
+          "note": "Cares nothing for the captives or their loved ones. Any appeal to empathy invokes this pitfall."
+        }
+      ],
+      "notes": "Ending at Interest 3+ awards 1 Victory each.\nReminder: If combat occurs and Vurkor dies, touching/removing his amulet triggers The Collapse montage test.",
+      "customOffers": {
+        "5": "Releases all prisoners, promises no further crimes, and gives the heroes a recipe (project source) for crafting Mirror Tokens.",
+        "4": "Agrees to release all prisoners and commit no further crimes.",
+        "3": "Releases all prisoners and commits no further crimes if the heroes give him a non-consumable treasure to help restore the tower.",
+        "2": "Releases only the human captives in exchange for a non-consumable treasure; refuses to release the dwarves.",
+        "1": "Refuses to release any captives.",
+        "0": "Attacks the heroes immediately with his six zombies (Mage Tower Fourth Level)."
+      }
+    },
+    {
+      "name": "Queen Bargnot",
+      "subtitle": "Goblin Monarch — Leader of the Jagged Edge",
+      "nativeLanguage": "Szetch",
+      "impression": 3,
+      "initialInterest": 2,
+      "initialPatience": 2,
+      "motivations": [
+        {
+          "id": "freedom",
+          "note": "Old and tired; willing to take a way to escape consequences and live out her life freely."
+        },
+        {
+          "id": "power",
+          "note": "Wants to keep the Cup of Iulius or secure land/rule so the Jagged Edge come away stronger and she looks strong in front of her people."
+        }
+      ],
+      "pitfalls": [
+        {
+          "id": "higher_authority",
+          "note": "Refuses to serve another ruler. Suggesting she serve a king or lord invokes this pitfall (she spits on the ground)."
+        },
+        {
+          "id": "justice",
+          "note": "Accepts no justice other than her own; won't accept prison or punishment for herself or any goblin."
+        }
+      ],
+      "notes": "Special: If the heroes currently have the Cup of Iulius, increase her starting Patience by +1.\nRoleplay tell: Shows fear in her eyes about the future and determination about her people; if she expresses zero emotion in her gaze, she is lying.\nEnding at Interest 4–5 awards 1 Victory each; Interest 5 grants the Voice of Peace title to heroes who made a successful argument.",
+      "customOffers": {
+        "5": "Leaves Dalrath with the Jagged Edge for a peaceful life. Hands over the Cup of Iulius if she has it—or gifts her Shrouded Memory armor if she doesn't.",
+        "4": "Agrees to leave Dalrath with the Jagged Edge and whatever she currently holds or has been promised (including the Cup).",
+        "3": "Leaves Dalrath only if given the Cup of Iulius—or, if she already has it, demands a permanent armor, implement, or weapon treasure.",
+        "2": "Refuses to leave Castle Andreas or hand over the Cup, but vows not to attack Broadhurst if left alone.",
+        "1": "Refuses to make a deal, tells the heroes to leave immediately, and promises they'll die next time.",
+        "0": "Queen Bargnot and her court attack the heroes."
+      }
+    }
+  ]
+}

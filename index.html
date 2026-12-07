@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Negotiation Ledger — Draw Steel Director Tool</title>
+  <meta name="description" content="Local-only Director tool to create, save, and run Draw Steel RPG negotiations with live Interest, Patience, Motivations, Pitfalls, and outcome previews.">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try {
+      var t = localStorage.getItem("draw-steel-negotiation-theme");
+      if (t === "dark" || t === "light") document.documentElement.classList.add("theme-" + t);
+    } catch (e) {}
+  </script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Saved negotiations">
+      <header class="brand">
+        <div class="brand-top">
+          <p class="brand-eyebrow">Draw Steel Director Tool</p>
+          <button type="button" id="btn-theme-toggle" class="theme-toggle-btn" title="Switch light / dark theme" aria-label="Switch light / dark theme">◐ Theme</button>
+        </div>
+        <h1 class="brand-title">Negotiation Ledger</h1>
+      </header>
+
+      <button type="button" id="btn-new-negotiation" class="btn btn-primary btn-block">
+        + New Negotiation
+      </button>
+
+      <div>
+        <div class="rail-section-header">
+          <h2 class="rail-label">Saved Negotiations</h2>
+          <span id="roster-count" class="rail-label">0</span>
+        </div>
+        <ul id="npc-list" class="npc-list" role="listbox" aria-label="Negotiation roster"></ul>
+      </div>
+
+      <details class="presets-box" id="presets-disclosure" open>
+        <summary>Presets <span id="preset-pack-count" class="preset-count"></span></summary>
+        <div id="preset-list" class="preset-list"></div>
+        <input type="file" id="preset-file-input" accept="application/json,.json" multiple hidden>
+      </details>
+
+      <footer class="rail-footer">
+        <button type="button" id="btn-export-json" class="btn btn-sm" title="Export all saved negotiations as JSON">Export</button>
+        <button type="button" id="btn-import-json" class="btn btn-sm" title="Import negotiations from JSON">Import</button>
+        <input type="file" id="import-file-input" accept="application/json,.json" hidden>
+      </footer>
+    </aside>
+
+    <main id="workspace" class="workspace" aria-live="polite"></main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
