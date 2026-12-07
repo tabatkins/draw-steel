@@ -724,6 +724,17 @@
     return PRESETS_BASE_DIR + file;
   }
 
+  function presetRelativePath(file) {
+    let p = String(file || "").trim().replace(/^\.\//, "");
+    if (p.startsWith(PRESETS_BASE_DIR)) p = p.slice(PRESETS_BASE_DIR.length);
+    return p;
+  }
+
+  function formatPresetTooltip(name, file) {
+    const rel = presetRelativePath(file);
+    return rel ? `${name}\n${rel}` : name;
+  }
+
   async function loadPresetsFromDirectory(showFeedback = false) {
     presetState.status = "loading";
     presetState.isFileProtocolError = false;
@@ -1779,28 +1790,31 @@
         const itemsHtml = [];
 
         if (hasParty) {
+          const partyLabel = `Pregen Heroes (${pack.party.length})`;
           itemsHtml.push(`
-            <button type="button" class="preset-btn" data-load-preset-party="${pIdx}">
-              <span>Pregen Heroes (${pack.party.length})</span>
+            <button type="button" class="preset-btn" data-load-preset-party="${pIdx}" title="${escapeHtml(formatPresetTooltip(partyLabel, pack.file))}">
+              <span>${escapeHtml(partyLabel)}</span>
               <span>+ Load</span>
             </button>`);
         }
         if (hasEncs) {
           pack.presets.forEach((p, idx) => {
+            const name = p.name || "Untitled";
             itemsHtml.push(`
-              <button type="button" class="preset-btn" data-load-preset="${pIdx}:${idx}">
-                <span title="${escapeHtml(p.name || "Untitled")}">${escapeHtml(p.name || "Untitled")}</span>
+              <button type="button" class="preset-btn" data-load-preset="${pIdx}:${idx}" title="${escapeHtml(formatPresetTooltip(name, pack.file))}">
+                <span>${escapeHtml(name)}</span>
                 <span>+ Add</span>
               </button>`);
           });
         }
 
         const isOpen = pIdx === 0 ? "open" : "";
+        const packTooltip = formatPresetTooltip(pack.title, pack.file);
         blocks.push(`
           <details class="preset-pack-group" ${isOpen}>
-            <summary>
-              <span class="preset-pack-title" title="${escapeHtml(pack.file)}">${escapeHtml(pack.title)}</span>
-              ${hasEncs && pack.presets.length > 1 ? `<button type="button" class="preset-load-all" data-load-pack="${pIdx}">All (${pack.presets.length})</button>` : ""}
+            <summary title="${escapeHtml(packTooltip)}">
+              <span class="preset-pack-title">${escapeHtml(pack.title)}</span>
+              ${hasEncs && pack.presets.length > 1 ? `<button type="button" class="preset-load-all" data-load-pack="${pIdx}" title="${escapeHtml(`Load all (${pack.presets.length}) from ${presetRelativePath(pack.file)}`)}">All (${pack.presets.length})</button>` : ""}
             </summary>
             <div class="preset-pack-items">${itemsHtml.join("")}</div>
           </details>`);

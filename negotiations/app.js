@@ -134,6 +134,17 @@
     return PRESETS_BASE_DIR + file;
   }
 
+  function presetRelativePath(file) {
+    let p = String(file || "").trim().replace(/^\.\//, "");
+    if (p.startsWith(PRESETS_BASE_DIR)) p = p.slice(PRESETS_BASE_DIR.length);
+    return p;
+  }
+
+  function formatPresetTooltip(name, file) {
+    const rel = presetRelativePath(file);
+    return rel ? `${name}\n${rel}` : name;
+  }
+
   async function loadPresetsFromDirectory(showFeedback = false) {
     presetState.status = "loading";
     presetState.isFileProtocolError = false;
@@ -805,18 +816,19 @@
     } else if (presetState.packs.length > 0) {
       presetState.packs.forEach((pack, pIdx) => {
         const itemsHtml = pack.presets
-          .map(
-            (p, idx) => `
-              <button type="button" class="preset-btn" data-load-preset="${pIdx}:${idx}">
-                <span>${escapeHtml(p.name || "Untitled")}</span>
+          .map((p, idx) => {
+            const name = p.name || "Untitled";
+            return `
+              <button type="button" class="preset-btn" data-load-preset="${pIdx}:${idx}" title="${escapeHtml(formatPresetTooltip(name, pack.file))}">
+                <span>${escapeHtml(name)}</span>
                 <span>+ Add</span>
-              </button>`
-          )
+              </button>`;
+          })
           .join("");
         blocks.push(`
           <div class="preset-pack">
             <div class="preset-pack-head">
-              <span class="preset-pack-title" title="${escapeHtml(pack.file)}">${escapeHtml(pack.title)}</span>
+              <span class="preset-pack-title" title="${escapeHtml(formatPresetTooltip(pack.title, pack.file))}">${escapeHtml(pack.title)}</span>
               ${pack.presets.length > 1 ? `<button type="button" class="preset-load-all" data-load-pack="${pIdx}">Load all (${pack.presets.length})</button>` : ""}
             </div>
             ${itemsHtml}
