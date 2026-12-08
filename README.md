@@ -1,6 +1,6 @@
 # Draw Steel Director Tools
 
-A collection of local-only, zero-dependency web apps for *Draw Steel* Directors, live at <https://tabatkins.github.io/draw-steel/>. Each tool runs directly in your browser (no installation required), saves state locally in `localStorage` with JSON import/export, includes undo and activity logging, supports light and dark themes, and includes presets for *The Delian Tomb*.
+A collection of local-only, zero-dependency web apps for *Draw Steel* Directors, live at <https://tabatkins.github.io/draw-steel/>. Each tool runs directly in your browser (no installation required), saves state locally in `localStorage` with a shared campaign switcher and JSON import/export, includes undo and activity logging, supports light and dark themes, and includes presets for *The Delian Tomb*.
 
 ## Tools
 

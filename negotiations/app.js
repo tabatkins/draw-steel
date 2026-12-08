@@ -3,6 +3,14 @@
 
   const STORAGE_KEY = "draw-steel-negotiation-ledger-v1";
   const THEME_STORAGE_KEY = "draw-steel-negotiation-theme";
+  const CAMPAIGNS_STORAGE_KEY = "draw-steel-campaigns-v1";
+  const ALL_TOOL_STORAGE_KEYS = [
+    "draw-steel-encounter-ledger-v1",
+    "draw-steel-negotiation-ledger-v1",
+    "draw-steel-respite-clocks-v1"
+  ];
+  const DEFAULT_CAMPAIGN_ID = "default";
+  const DEFAULT_CAMPAIGN_NAME = "Default Campaign";
 
   const CONCEPTS = [
     { id: "benevolence", name: "Benevolence", hint: "Sharing or helping people they care about" },
@@ -326,6 +334,111 @@
     return neg;
   }
 
+  function storageKeyForCampaign(baseKey, campaignId) {
+    return !campaignId || campaignId === DEFAULT_CAMPAIGN_ID
+      ? baseKey
+      : `${baseKey}::${campaignId}`;
+  }
+
+  function newCampaignId() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") {
+      return `cmp-${window.crypto.randomUUID()}`;
+    }
+    return `cmp-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+  }
+
+  function slugifyFilename(str) {
+    return String(str || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 40);
+  }
+
+  function loadCampaignRegistry() {
+    try {
+      const raw = localStorage.getItem(CAMPAIGNS_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.campaigns) && parsed.campaigns.length > 0) {
+          const seen = new Set();
+          const campaigns = [];
+          parsed.campaigns.forEach((c) => {
+            if (!c || typeof c !== "object") return;
+            const id = String(c.id || "").trim();
+            const name = String(c.name || "").trim() || "Untitled Campaign";
+            if (id && !seen.has(id)) {
+              seen.add(id);
+              campaigns.push({ id, name });
+            }
+          });
+          if (campaigns.length > 0) {
+            const activeId = campaigns.some((c) => c.id === parsed.activeId)
+              ? parsed.activeId
+              : campaigns[0].id;
+            return { activeId, campaigns };
+          }
+        }
+      }
+    } catch (err) {}
+    const initial = {
+      activeId: DEFAULT_CAMPAIGN_ID,
+      campaigns: [{ id: DEFAULT_CAMPAIGN_ID, name: DEFAULT_CAMPAIGN_NAME }]
+    };
+    try {
+      localStorage.setItem(CAMPAIGNS_STORAGE_KEY, JSON.stringify(initial));
+    } catch (err) {}
+    return initial;
+  }
+
+  let campaignRegistry = loadCampaignRegistry();
+
+  function saveCampaignRegistry() {
+    try {
+      localStorage.setItem(CAMPAIGNS_STORAGE_KEY, JSON.stringify(campaignRegistry));
+    } catch (err) {
+      showToast("Warning: localStorage save failed.");
+    }
+  }
+
+  function getActiveCampaign() {
+    return (
+      campaignRegistry.campaigns.find((c) => c.id === campaignRegistry.activeId) ||
+      campaignRegistry.campaigns[0]
+    );
+  }
+
+  function summarizeCampaignData(campaignId) {
+    const parts = [];
+    try {
+      const rawEnc = localStorage.getItem(storageKeyForCampaign(ALL_TOOL_STORAGE_KEYS[0], campaignId));
+      if (rawEnc) {
+        const d = JSON.parse(rawEnc);
+        const eCount = Array.isArray(d?.encounters) ? d.encounters.length : 0;
+        const pCount = Array.isArray(d?.party) ? d.party.length : 0;
+        if (eCount) parts.push(`${eCount} encounter${eCount === 1 ? "" : "s"}`);
+        if (pCount) parts.push(`${pCount} hero${pCount === 1 ? "" : "es"}`);
+      }
+    } catch (err) {}
+    try {
+      const rawNeg = localStorage.getItem(storageKeyForCampaign(ALL_TOOL_STORAGE_KEYS[1], campaignId));
+      if (rawNeg) {
+        const d = JSON.parse(rawNeg);
+        const nCount = Array.isArray(d?.negotiations) ? d.negotiations.length : 0;
+        if (nCount) parts.push(`${nCount} negotiation${nCount === 1 ? "" : "s"}`);
+      }
+    } catch (err) {}
+    try {
+      const rawClk = localStorage.getItem(storageKeyForCampaign(ALL_TOOL_STORAGE_KEYS[2], campaignId));
+      if (rawClk) {
+        const d = JSON.parse(rawClk);
+        const cCount = Array.isArray(d?.clocks) ? d.clocks.length : 0;
+        if (cCount) parts.push(`${cCount} clock${cCount === 1 ? "" : "s"}`);
+      }
+    } catch (err) {}
+    return parts.length ? parts.join(" · ") : "Empty";
+  }
+
   let state = loadState();
   // Ephemeral UI state (not persisted)
   let ui = {
@@ -333,12 +446,13 @@
     caughtInLie: false,
     isRepeatGeneric: false,
     pendingRevealRead: false, // after applying Read 17+, let DM pick which trait to mark revealed
-    editDraft: null
+    editDraft: null,
+    renamingCampaignId: null
   };
 
-  function loadState() {
+  function loadState(campaignId = campaignRegistry.activeId) {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(storageKeyForCampaign(STORAGE_KEY, campaignId));
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.negotiations)) {
@@ -369,11 +483,228 @@
 
   function saveState() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(
+        storageKeyForCampaign(STORAGE_KEY, campaignRegistry.activeId),
+        JSON.stringify(state)
+      );
     } catch (err) {
       console.warn("Could not save to localStorage:", err);
       showToast("Warning: localStorage save failed.");
     }
+  }
+
+  function resetUiForCampaignSwitch() {
+    ui.selectedTarget = null;
+    ui.caughtInLie = false;
+    ui.isRepeatGeneric = false;
+    ui.pendingRevealRead = false;
+    ui.editDraft = null;
+  }
+
+  function openDialog(id) {
+    const dlg = document.getElementById(id);
+    if (!dlg) return;
+    if (typeof dlg.showModal === "function") {
+      if (!dlg.open) dlg.showModal();
+    } else {
+      dlg.setAttribute("open", "open");
+    }
+  }
+
+  function closeDialog(id) {
+    const dlg = document.getElementById(id);
+    if (!dlg) return;
+    if (typeof dlg.close === "function" && dlg.open) dlg.close();
+    else dlg.removeAttribute("open");
+  }
+
+  function switchCampaign(targetId, silent = false) {
+    const target = campaignRegistry.campaigns.find((c) => c.id === targetId);
+    if (!target || target.id === campaignRegistry.activeId) return;
+    saveState();
+    campaignRegistry.activeId = target.id;
+    saveCampaignRegistry();
+    resetUiForCampaignSwitch();
+    state = loadState(target.id);
+    render();
+    refreshCampaignDialog();
+    if (!silent) showToast(`Switched to "${target.name}"`);
+  }
+
+  function createCampaign(rawName) {
+    const name = String(rawName || "").trim();
+    if (!name) {
+      showToast("Enter a campaign name");
+      return null;
+    }
+    saveState();
+    const id = newCampaignId();
+    campaignRegistry.campaigns.push({ id, name });
+    campaignRegistry.activeId = id;
+    saveCampaignRegistry();
+    resetUiForCampaignSwitch();
+    state = loadState(id);
+    saveState();
+    render();
+    refreshCampaignDialog();
+    showToast(`Created campaign "${name}"`);
+    return id;
+  }
+
+  function renameCampaign(targetId, rawName) {
+    const target = campaignRegistry.campaigns.find((c) => c.id === targetId);
+    const name = String(rawName || "").trim();
+    if (!target || !name) return;
+    target.name = name;
+    ui.renamingCampaignId = null;
+    saveCampaignRegistry();
+    renderCampaignSwitcher();
+    refreshCampaignDialog();
+    showToast(`Renamed campaign to "${name}"`);
+  }
+
+  function duplicateCampaign(sourceId) {
+    const src = campaignRegistry.campaigns.find((c) => c.id === sourceId);
+    if (!src) return;
+    if (sourceId === campaignRegistry.activeId) saveState();
+    const existingNames = new Set(campaignRegistry.campaigns.map((c) => c.name.toLowerCase()));
+    let copyName = `${src.name} (Copy)`;
+    let n = 2;
+    while (existingNames.has(copyName.toLowerCase())) {
+      copyName = `${src.name} (Copy ${n})`;
+      n += 1;
+    }
+    const newId = newCampaignId();
+    ALL_TOOL_STORAGE_KEYS.forEach((baseKey) => {
+      try {
+        const raw = localStorage.getItem(storageKeyForCampaign(baseKey, sourceId));
+        if (raw != null) {
+          localStorage.setItem(storageKeyForCampaign(baseKey, newId), raw);
+        }
+      } catch (err) {}
+    });
+    const srcIdx = campaignRegistry.campaigns.findIndex((c) => c.id === sourceId);
+    campaignRegistry.campaigns.splice(srcIdx + 1, 0, { id: newId, name: copyName });
+    campaignRegistry.activeId = newId;
+    ui.renamingCampaignId = null;
+    saveCampaignRegistry();
+    resetUiForCampaignSwitch();
+    state = loadState(newId);
+    render();
+    refreshCampaignDialog();
+    showToast(`Duplicated "${src.name}" as "${copyName}"`);
+  }
+
+  function deleteCampaign(targetId) {
+    if (campaignRegistry.campaigns.length <= 1) {
+      showToast("Cannot delete the only campaign");
+      return;
+    }
+    const idx = campaignRegistry.campaigns.findIndex((c) => c.id === targetId);
+    if (idx < 0) return;
+    const target = campaignRegistry.campaigns[idx];
+    const summary = summarizeCampaignData(targetId);
+    if (
+      !window.confirm(
+        `Delete campaign "${target.name}" (${summary})? This removes its saved data across Encounters, Negotiations, and Clocks and cannot be undone.`
+      )
+    ) {
+      return;
+    }
+    ALL_TOOL_STORAGE_KEYS.forEach((baseKey) => {
+      try {
+        localStorage.removeItem(storageKeyForCampaign(baseKey, targetId));
+      } catch (err) {}
+    });
+    campaignRegistry.campaigns.splice(idx, 1);
+    if (ui.renamingCampaignId === targetId) ui.renamingCampaignId = null;
+    const deletedActive = campaignRegistry.activeId === targetId;
+    if (deletedActive) {
+      const next = campaignRegistry.campaigns[Math.max(0, idx - 1)] || campaignRegistry.campaigns[0];
+      campaignRegistry.activeId = next.id;
+      saveCampaignRegistry();
+      resetUiForCampaignSwitch();
+      state = loadState(next.id);
+      render();
+    } else {
+      saveCampaignRegistry();
+      renderCampaignSwitcher();
+    }
+    refreshCampaignDialog();
+    showToast(`Deleted campaign "${target.name}"`);
+  }
+
+  function openCampaignDialog(focusNew = false) {
+    ui.renamingCampaignId = null;
+    saveState();
+    renderCampaignDialogContent();
+    openDialog("campaign-dialog");
+    if (focusNew) {
+      const inp = document.getElementById("campaign-new-name");
+      if (inp && typeof inp.focus === "function") inp.focus();
+    }
+  }
+
+  function refreshCampaignDialog() {
+    const dlg = document.getElementById("campaign-dialog");
+    if (dlg && dlg.open) {
+      renderCampaignDialogContent();
+    }
+  }
+
+  function renderCampaignDialogContent() {
+    const el = document.getElementById("campaign-dialog-content");
+    if (!el) return;
+    const canDelete = campaignRegistry.campaigns.length > 1;
+    const rowsHtml = campaignRegistry.campaigns
+      .map((c) => {
+        const isActive = c.id === campaignRegistry.activeId;
+        const isRenaming = ui.renamingCampaignId === c.id;
+        const summary = summarizeCampaignData(c.id);
+        if (isRenaming) {
+          return `
+            <div class="campaign-row ${isActive ? "is-active" : ""}">
+              <form class="campaign-rename-form" data-campaign-rename-form="${escapeHtml(c.id)}">
+                <input type="text" data-campaign-rename-input value="${escapeHtml(c.name)}" required aria-label="Campaign name">
+                <button type="submit" class="btn btn-primary btn-xs">Save</button>
+                <button type="button" class="btn btn-xs" data-campaign-rename-cancel>Cancel</button>
+              </form>
+            </div>`;
+        }
+        return `
+          <div class="campaign-row ${isActive ? "is-active" : ""}">
+            <div class="campaign-row-main">
+              <div class="campaign-row-title-line">
+                <span class="campaign-row-name" title="${escapeHtml(c.name)}">${escapeHtml(c.name)}</span>
+                ${isActive ? `<span class="campaign-active-pill">Active</span>` : ""}
+              </div>
+              <span class="campaign-row-meta">${escapeHtml(summary)}</span>
+            </div>
+            <div class="campaign-row-actions">
+              ${!isActive ? `<button type="button" class="btn btn-primary btn-xs" data-campaign-switch="${escapeHtml(c.id)}">Switch</button>` : ""}
+              <button type="button" class="btn btn-xs" data-campaign-rename="${escapeHtml(c.id)}">Rename</button>
+              <button type="button" class="btn btn-xs" data-campaign-dup="${escapeHtml(c.id)}" title="Clone all saved data for this campaign across all tools">Duplicate</button>
+              <button type="button" class="btn btn-xs btn-danger" data-campaign-delete="${escapeHtml(c.id)}" ${canDelete ? "" : `disabled title="Cannot delete the only campaign"`}>Delete</button>
+            </div>
+          </div>`;
+      })
+      .join("");
+
+    el.innerHTML = `
+      <div class="dialog-header">
+        <div>
+          <h2 id="campaign-dialog-title" class="dialog-title">Campaigns</h2>
+          <p class="dialog-sub">Switch, create, or organize campaigns. Shared across Encounters, Negotiations, and Clocks.</p>
+        </div>
+        <button type="button" class="btn btn-sm btn-ghost" data-close-dialog="campaign-dialog" aria-label="Close">✕</button>
+      </div>
+      <div class="dialog-body">
+        <form id="campaign-create-form" class="campaign-create-form">
+          <input type="text" id="campaign-new-name" placeholder="New campaign name (e.g. Delian Tomb, Tuesday Group)…" required>
+          <button type="submit" class="btn btn-primary btn-sm">+ Create</button>
+        </form>
+        <div class="campaign-list">${rowsHtml}</div>
+      </div>`;
   }
 
   function getActive() {
@@ -813,7 +1144,20 @@
     showToast(clean ? `Moved "${neg.name}" to "${clean}"` : `Removed "${neg.name}" from group`);
   }
 
+  function renderCampaignSwitcher() {
+    const sel = document.getElementById("campaign-select");
+    if (!sel) return;
+    sel.innerHTML = campaignRegistry.campaigns
+      .map(
+        (c) =>
+          `<option value="${escapeHtml(c.id)}" ${c.id === campaignRegistry.activeId ? "selected" : ""}>${escapeHtml(c.name)}</option>`
+      )
+      .join("");
+    sel.value = campaignRegistry.activeId;
+  }
+
   function renderSidebar() {
+    renderCampaignSwitcher();
     const listEl = document.getElementById("npc-list");
     const countEl = document.getElementById("roster-count");
     countEl.textContent = String(state.negotiations.length);
@@ -1643,6 +1987,89 @@
   }
 
   // Sidebar click events
+  document.getElementById("campaign-select")?.addEventListener("change", (e) => {
+    switchCampaign(e.target.value);
+  });
+  document.getElementById("btn-campaign-new")?.addEventListener("click", () => openCampaignDialog(true));
+  document.getElementById("btn-campaign-manage")?.addEventListener("click", () => openCampaignDialog(false));
+
+  document.getElementById("campaign-dialog")?.addEventListener("click", (e) => {
+    if (e.target === e.currentTarget) {
+      ui.renamingCampaignId = null;
+      closeDialog("campaign-dialog");
+      return;
+    }
+    if (e.target.closest("[data-close-dialog]")) {
+      ui.renamingCampaignId = null;
+      closeDialog("campaign-dialog");
+      return;
+    }
+    const sw = e.target.closest("[data-campaign-switch]");
+    if (sw) {
+      switchCampaign(sw.getAttribute("data-campaign-switch"));
+      closeDialog("campaign-dialog");
+      return;
+    }
+    const ren = e.target.closest("[data-campaign-rename]");
+    if (ren) {
+      ui.renamingCampaignId = ren.getAttribute("data-campaign-rename");
+      renderCampaignDialogContent();
+      const inp = document.querySelector("#campaign-dialog [data-campaign-rename-input]");
+      if (inp && typeof inp.focus === "function") {
+        inp.focus();
+        if (typeof inp.select === "function") inp.select();
+      }
+      return;
+    }
+    if (e.target.closest("[data-campaign-rename-cancel]")) {
+      ui.renamingCampaignId = null;
+      renderCampaignDialogContent();
+      return;
+    }
+    const dup = e.target.closest("[data-campaign-dup]");
+    if (dup) {
+      duplicateCampaign(dup.getAttribute("data-campaign-dup"));
+      return;
+    }
+    const del = e.target.closest("[data-campaign-delete]");
+    if (del) {
+      deleteCampaign(del.getAttribute("data-campaign-delete"));
+    }
+  });
+  document.getElementById("campaign-dialog")?.addEventListener("submit", (e) => {
+    if (e.target.id === "campaign-create-form") {
+      e.preventDefault();
+      const inp = document.getElementById("campaign-new-name");
+      if (inp && createCampaign(inp.value)) {
+        closeDialog("campaign-dialog");
+      }
+      return;
+    }
+    const renameId = e.target.getAttribute("data-campaign-rename-form");
+    if (renameId) {
+      e.preventDefault();
+      const inp = e.target.querySelector("[data-campaign-rename-input]");
+      if (inp) renameCampaign(renameId, inp.value);
+    }
+  });
+
+  window.addEventListener("storage", (e) => {
+    if (e.key !== CAMPAIGNS_STORAGE_KEY) return;
+    const prevActiveId = campaignRegistry.activeId;
+    campaignRegistry = loadCampaignRegistry();
+    if (campaignRegistry.activeId !== prevActiveId) {
+      resetUiForCampaignSwitch();
+      state = loadState(campaignRegistry.activeId);
+      render();
+      refreshCampaignDialog();
+      const active = getActiveCampaign();
+      if (active) showToast(`Switched to "${active.name}"`);
+    } else {
+      renderCampaignSwitcher();
+      refreshCampaignDialog();
+    }
+  });
+
   document.getElementById("btn-new-negotiation").addEventListener("click", createAndEditNew);
 
   document.getElementById("npc-list").addEventListener("click", (e) => {
@@ -1711,11 +2138,12 @@
 
   // Export / Import JSON
   document.getElementById("btn-export-json").addEventListener("click", () => {
+    const slug = slugifyFilename(getActiveCampaign()?.name);
     const blob = new Blob([JSON.stringify(state.negotiations, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "draw-steel-negotiations.json";
+    a.download = `draw-steel-negotiations${slug ? `-${slug}` : ""}.json`;
     a.click();
     URL.revokeObjectURL(url);
     showToast("Exported negotiations JSON");

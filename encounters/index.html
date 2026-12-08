@@ -25,6 +25,17 @@
         <h1 class="brand-title">Encounter Ledger</h1>
       </header>
 
+      <section class="campaign-box" aria-label="Campaign switcher">
+        <div class="campaign-box-head">
+          <label class="rail-label" for="campaign-select">Campaign</label>
+          <div class="campaign-head-actions">
+            <button type="button" id="btn-campaign-new" class="campaign-mini-btn" title="Create a new campaign">+ New</button>
+            <button type="button" id="btn-campaign-manage" class="campaign-mini-btn" title="Rename, duplicate, or delete campaigns">Manage</button>
+          </div>
+        </div>
+        <select id="campaign-select" class="campaign-select" aria-label="Active campaign"></select>
+      </section>
+
       <div class="rail-primary-actions">
         <button type="button" id="btn-new-encounter" class="btn btn-primary btn-block">
           + New Encounter
@@ -85,6 +96,11 @@
   <!-- Merge Encounters Modal -->
   <dialog id="merge-dialog" class="ledger-dialog" aria-labelledby="merge-dialog-title">
     <div id="merge-dialog-content"></div>
+  </dialog>
+
+  <!-- Campaign Switcher & Manager Modal -->
+  <dialog id="campaign-dialog" class="ledger-dialog" aria-labelledby="campaign-dialog-title">
+    <div id="campaign-dialog-content"></div>
   </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
