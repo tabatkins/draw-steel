@@ -42,105 +42,56 @@
     }
   ];
 
-  const DELIAN_TOMB_PREGENS = [
+  const EXAMPLE_HEROES = [
     {
-      name: "Dwarf Fury",
+      name: "Bramwell Stone",
       ancestry: "Dwarf",
-      heroClass: "Fury (Berserker)",
-      stats: { M: 2, A: 2, R: -1, I: 1, P: 1 },
-      stability: 3,
-      maxStamina: 33,
-      speed: 6,
-      starter: true,
-      notes: "Size 1M · Recoveries 10 (11) · Resource: Ferocity · Panther Kit · Grounded (+1 stab), Spark Off Your Skin (+6 Stamina)."
-    },
-    {
-      name: "High Elf Tactician",
-      ancestry: "High Elf",
       heroClass: "Tactician (Vanguard)",
       stats: { M: 2, A: 1, R: 2, I: -1, P: 1 },
-      stability: 1,
-      maxStamina: 33,
-      speed: 6,
-      starter: true,
-      notes: "Size 1M · Recoveries 10 (11) · Resource: Focus · Mark grants edge to allies in line of effect."
-    },
-    {
-      name: "Orc Conduit",
-      ancestry: "Orc",
-      heroClass: "Conduit (Life & Sun)",
-      stats: { M: 1, A: -1, R: 1, I: 2, P: 2 },
-      stability: 1,
-      maxStamina: 18,
-      speed: 5,
-      starter: true,
-      notes: "Size 1M · Recoveries 8 (6) · Resource: Piety · Healing Grace (R12 maneuver: spend Recovery; +1 Piety for extra target / end condition / stand up)."
-    },
-    {
-      name: "Polder Elementalist",
-      ancestry: "Polder",
-      heroClass: "Elementalist (Fire)",
-      stats: { M: -1, A: 1, R: 2, I: 2, P: 1 },
-      stability: 0,
-      maxStamina: 18,
-      speed: 5,
-      starter: true,
-      notes: "Size 1S · Recoveries 8 (6) · Resource: Essence · Acolyte of Fire (+1 rolled fire/magic dmg) · Viscous Fire (R10: 6/9/11 fire + push 2/3/4)."
-    },
-    {
-      name: "Polder Shadow",
-      ancestry: "Polder",
-      heroClass: "Shadow (Black Ash)",
-      stats: { M: -1, A: 2, R: 2, I: 1, P: 1 },
-      stability: 0,
-      maxStamina: 21,
-      speed: 7,
-      starter: true,
-      notes: "Size 1S · Recoveries 8 (7) · Disengage 3 · Resource: Insight · Heroic abilities cost 1 less Insight with an edge."
-    },
-    {
-      name: "Human Censor",
-      ancestry: "Human",
-      heroClass: "Censor (Paragon)",
-      stats: { M: 2, A: -1, R: 1, I: 1, P: 2 },
-      stability: 1,
+      stability: 2,
       maxStamina: 30,
       speed: 5,
-      starter: false,
-      notes: "Size 1M · Recoveries 14 (10) · Resource: Wrath · Judgment free triggered actions (stop shift, impose bane, -1 potency, taunt)."
+      notes: "Size 1M · Resource: Focus · Example frontline leader who marks targets and sets up flanking allies."
     },
     {
-      name: "Human Null",
-      ancestry: "Human",
-      heroClass: "Null (Metakinetic)",
-      stats: { M: 1, A: 2, R: 0, I: 2, P: 0 },
+      name: "Seraphina Vale",
+      ancestry: "High Elf",
+      heroClass: "Elementalist (Earth)",
+      stats: { M: -1, A: 1, R: 2, I: 2, P: 1 },
       stability: 1,
-      maxStamina: 27,
-      speed: 7,
-      starter: false,
-      notes: "Size 1M · Recoveries 10 (9) · Disengage 3 · Resource: Discipline · Gains +1 Discipline first time Director spends Malice each round."
-    },
-    {
-      name: "Human Talent",
-      ancestry: "Human",
-      heroClass: "Talent (Telepath)",
-      stats: { M: -1, A: 1, R: 2, I: 1, P: 2 },
-      stability: 0,
       maxStamina: 18,
       speed: 5,
-      starter: false,
-      notes: "Size 1M · Recoveries 10 (6) · Resource: Clarity (can go down to -3 Strained) · Kinetic Grip (R12 slide 4/6/8)."
+      notes: "Size 1M · Resource: Essence · Example ranged controller shaping terrain and dealing area damage."
     },
     {
-      name: "Wode Elf Troubadour",
-      ancestry: "Wode Elf",
-      heroClass: "Troubadour (Virtuoso)",
-      stats: { M: 1, A: 2, R: 1, I: -1, P: 2 },
+      name: "Korrak Ashhand",
+      ancestry: "Orc",
+      heroClass: "Fury (Reaver)",
+      stats: { M: 2, A: 2, R: -1, I: 1, P: 1 },
+      stability: 2,
+      maxStamina: 30,
+      speed: 6,
+      notes: "Size 1M · Resource: Ferocity · Example melee striker who charges into enemy clusters."
+    },
+    {
+      name: "Tamsin Wick",
+      ancestry: "Polder",
+      heroClass: "Shadow (Harlequin)",
+      stats: { M: -1, A: 2, R: 1, I: 1, P: 2 },
       stability: 0,
       maxStamina: 21,
-      speed: 9,
-      starter: false,
-      notes: "Size 1M · Recoveries 8 (7) · Disengage 2 · Resource: Drama · Swashbuckler Kit."
+      speed: 7,
+      notes: "Size 1S · Resource: Insight · Example nimble skirmisher who slips past guards to strike backline foes."
+    },
+    {
+      name: "Oren Bell",
+      ancestry: "Human",
+      heroClass: "Conduit (Sun)",
+      stats: { M: 1, A: -1, R: 1, I: 2, P: 2 },
+      stability: 1,
+      maxStamina: 21,
+      speed: 5,
+      notes: "Size 1M · Resource: Piety · Example support hero providing healing and condition removal."
     }
   ];
 
@@ -1966,7 +1917,7 @@
       listEl.innerHTML =
         runningEncs.length > 0
           ? `<p class="empty-roster">All encounters are currently running above.</p>`
-          : `<p class="empty-roster">No saved encounters yet. Create one or load a Delian Tomb preset below.</p>`;
+          : `<p class="empty-roster">No saved encounters yet. Create one or load a preset below.</p>`;
     } else {
       const ungrouped = [];
       const folderOrder = [];
@@ -2051,7 +2002,7 @@
         const itemsHtml = [];
 
         if (hasParty) {
-          const partyLabel = `Pregen Heroes (${pack.party.length})`;
+          const partyLabel = `Party Preset (${pack.party.length})`;
           itemsHtml.push(`
             <button type="button" class="preset-btn" data-load-preset-party="${pIdx}" title="${escapeHtml(formatPresetTooltip(partyLabel, pack.file))}">
               <span>${escapeHtml(partyLabel)}</span>
@@ -2192,7 +2143,7 @@
 
     const cardsHtml =
       state.party.length === 0
-        ? `<div class="card"><p class="empty-roster">No heroes in your party yet. Add your PCs manually or load the official Delian Tomb pregenerated heroes below.</p></div>`
+        ? `<div class="card"><p class="empty-roster">No heroes in your party yet. Add your PCs manually or load the example heroes below.</p></div>`
         : `<div class="party-grid">
             ${state.party
               .map((pc) => {
@@ -2238,11 +2189,11 @@
     const pregenHtml = `
       <details class="card" ${state.party.length === 0 ? "open" : ""}>
         <summary style="cursor:pointer;font-family:var(--font-display);font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:10px;">
-          <span>Delian Tomb Pregenerated Heroes (Level 1)</span>
-          <button type="button" class="btn btn-sm btn-accent" data-add-starter-party>Add Starter 5</button>
+          <span>Example Heroes (Level 1)</span>
+          <button type="button" class="btn btn-sm btn-accent" data-add-starter-party>Add All ${EXAMPLE_HEROES.length}</button>
         </summary>
         <div class="pregen-grid">
-          ${DELIAN_TOMB_PREGENS.map(
+          ${EXAMPLE_HEROES.map(
             (pg, idx) => `
             <div class="pregen-tile">
               <div class="pregen-tile-info">
@@ -2592,15 +2543,15 @@
           <div class="form-grid-3">
             <div class="field">
               <label for="enc-name">Encounter Name</label>
-              <input type="text" id="enc-name" data-draft-enc="name" required value="${escapeHtml(draft.name)}" placeholder="e.g., Encounter D14.1 — Cup of Iulius">
+              <input type="text" id="enc-name" data-draft-enc="name" required value="${escapeHtml(draft.name)}" placeholder="e.g., Courtyard Watch">
             </div>
             <div class="field">
               <label for="enc-folder">Sidebar Group (Optional)</label>
-              <input type="text" id="enc-folder" list="saved-group-datalist" data-draft-enc="folder" value="${escapeHtml(draft.folder || "")}" placeholder="e.g., Part 1: Into the Tomb">
+              <input type="text" id="enc-folder" list="saved-group-datalist" data-draft-enc="folder" value="${escapeHtml(draft.folder || "")}" placeholder="e.g., Act 1: The Brass Bell Foundry">
             </div>
             <div class="field">
               <label for="enc-subtitle">Location / Act (Optional)</label>
-              <input type="text" id="enc-subtitle" data-draft-enc="subtitle" value="${escapeHtml(draft.subtitle)}" placeholder="e.g., Delian Tomb · Level 3">
+              <input type="text" id="enc-subtitle" data-draft-enc="subtitle" value="${escapeHtml(draft.subtitle)}" placeholder="e.g., Foundry Smelting Hall">
             </div>
           </div>
           <datalist id="saved-group-datalist">
@@ -2710,7 +2661,7 @@
             No party members configured yet. You can still launch with 0 heroes, or add heroes right now:
           </div>
           <div class="ws-actions">
-            <button type="button" class="btn btn-sm btn-accent" data-add-starter-party-and-select>Add Starter 5 Delian Pregens</button>
+            <button type="button" class="btn btn-sm btn-accent" data-add-starter-party-and-select>Add ${EXAMPLE_HEROES.length} Example Heroes</button>
             <button type="button" class="btn btn-sm" data-goto-party>Open Party Roster</button>
           </div>`
         : `
@@ -3460,7 +3411,7 @@
       ws.innerHTML = `
         <div class="welcome-empty">
           <h2>Encounter Ledger</h2>
-          <p>Set up your adventuring party once, build or load Draw Steel encounters from the Delian Tomb presets, and track alternating turns, Malice, Minion squads, Captains, Solos, and Villain Actions at the table.</p>
+          <p>Set up your adventuring party once, build or load Draw Steel encounters from presets, and track alternating turns, Malice, Minion squads, Captains, Solos, and Villain Actions at the table.</p>
           <div class="welcome-actions">
             <button type="button" class="btn btn-primary" data-welcome-new>+ New Encounter</button>
             <button type="button" class="btn btn-accent" data-goto-party>Set Up Party (${state.party.length})</button>
@@ -3579,7 +3530,7 @@
       </div>
       <div class="dialog-body">
         <form id="campaign-create-form" class="campaign-create-form">
-          <input type="text" id="campaign-new-name" placeholder="New campaign name (e.g. Delian Tomb, Tuesday Group)…" required>
+          <input type="text" id="campaign-new-name" placeholder="New campaign name (e.g. Friday Group, Homebrew Arc)…" required>
           <button type="submit" class="btn btn-primary btn-sm">+ Create</button>
         </form>
         <div class="campaign-list">${rowsHtml}</div>
@@ -4541,9 +4492,8 @@
   }
 
   function addStarterParty(selectInLaunch = false) {
-    const starters = DELIAN_TOMB_PREGENS.filter((p) => p.starter);
     let added = 0;
-    starters.forEach((pg) => {
+    EXAMPLE_HEROES.forEach((pg) => {
       if (!state.party.some((p) => p.name.toLowerCase() === pg.name.toLowerCase())) {
         const pc = addPregenPc(pg, true);
         if (selectInLaunch && ui.launchDraft) ui.launchDraft.selectedPcIds.add(pc.id);
@@ -4552,7 +4502,7 @@
     });
     saveState();
     render();
-    showToast(added > 0 ? `Added ${added} Delian Tomb starter heroes` : "Starter heroes are already in your party");
+    showToast(added > 0 ? `Added ${added} example hero(es)` : "Example heroes are already in your party");
   }
 
   function startNewEncounter() {
@@ -4946,7 +4896,7 @@
     }
     const addPregen = e.target.closest("[data-add-pregen]");
     if (addPregen) {
-      const pg = DELIAN_TOMB_PREGENS[Number(addPregen.getAttribute("data-add-pregen"))];
+      const pg = EXAMPLE_HEROES[Number(addPregen.getAttribute("data-add-pregen"))];
       if (pg) addPregenPc(pg, false);
       return;
     }

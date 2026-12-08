@@ -1,0 +1,55 @@
+{
+  "title": "Example — Sample Party (Lvl 1)",
+  "party": [
+    {
+      "name": "Bramwell Stone",
+      "ancestry": "Dwarf",
+      "heroClass": "Tactician (Vanguard)",
+      "stats": { "M": 2, "A": 1, "R": 2, "I": -1, "P": 1 },
+      "stability": 2,
+      "maxStamina": 30,
+      "speed": 5,
+      "notes": "Size 1M · Resource: Focus · Example frontline leader who marks targets and sets up flanking allies."
+    },
+    {
+      "name": "Seraphina Vale",
+      "ancestry": "High Elf",
+      "heroClass": "Elementalist (Earth)",
+      "stats": { "M": -1, "A": 1, "R": 2, "I": 2, "P": 1 },
+      "stability": 1,
+      "maxStamina": 18,
+      "speed": 5,
+      "notes": "Size 1M · Resource: Essence · Example ranged controller shaping terrain and dealing area damage."
+    },
+    {
+      "name": "Korrak Ashhand",
+      "ancestry": "Orc",
+      "heroClass": "Fury (Reaver)",
+      "stats": { "M": 2, "A": 2, "R": -1, "I": 1, "P": 1 },
+      "stability": 2,
+      "maxStamina": 30,
+      "speed": 6,
+      "notes": "Size 1M · Resource: Ferocity · Example melee striker who charges into enemy clusters."
+    },
+    {
+      "name": "Tamsin Wick",
+      "ancestry": "Polder",
+      "heroClass": "Shadow (Harlequin)",
+      "stats": { "M": -1, "A": 2, "R": 1, "I": 1, "P": 2 },
+      "stability": 0,
+      "maxStamina": 21,
+      "speed": 7,
+      "notes": "Size 1S · Resource: Insight · Example nimble skirmisher who slips past guards to strike backline foes."
+    },
+    {
+      "name": "Oren Bell",
+      "ancestry": "Human",
+      "heroClass": "Conduit (Sun)",
+      "stats": { "M": 1, "A": -1, "R": 1, "I": 2, "P": 2 },
+      "stability": 1,
+      "maxStamina": 21,
+      "speed": 5,
+      "notes": "Size 1M · Resource: Piety · Example support hero providing healing and condition removal."
+    }
+  ]
+}

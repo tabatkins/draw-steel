@@ -1,8 +1,4 @@
 [
-  "delian-tomb-pregens.json",
-  "delian-tomb-part1.json",
-  "delian-tomb-broadhurst.json",
-  "delian-tomb-tomb.json",
-  "delian-tomb-sandbox.json",
-  "delian-tomb-part3.json"
+  "example-party.json",
+  "example-encounters.json"
 ]

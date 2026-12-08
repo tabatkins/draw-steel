@@ -1,0 +1,69 @@
+{
+  "title": "Example — Sample Clocks",
+  "presets": [
+    {
+      "name": "Foundry Pressure Buildup",
+      "total": 6,
+      "current": 0,
+      "status": "active",
+      "finishNote": "The main steam boiler ruptures, flooding the lower foundry tunnels with scalding mist and waking the Iron Bell Automaton.",
+      "tickNotes": [
+        {
+          "tick": 3,
+          "note": "Foreshadow: Pipes rattle across the artisan quarter; smiths complain about whistling vents and soot-stained laundry."
+        },
+        {
+          "tick": 5,
+          "note": "Escalate: Minor tremors crack cobbles outside the Brass Bell Foundry; watch patrols cordon off the eastern gate."
+        }
+      ],
+      "notes": "Resolve by venting the pressure regulators in the Smelting Hall or convincing Guildmaster Zola to shut down the kiln."
+    },
+    {
+      "name": "The Harbor Blockade",
+      "total": 4,
+      "current": 0,
+      "status": "active",
+      "finishNote": "Harbor Watch seals the inner piers completely; supply prices double and smuggling routes become heavily patrolled.",
+      "tickNotes": [
+        {
+          "tick": 2,
+          "note": "Escalate: Captain Reed institutes dusk-to-dawn lantern checks along the docks."
+        }
+      ],
+      "notes": "Resolve by exposing the contraband ledger or negotiating watch clearance."
+    },
+    {
+      "name": "Comet of the Pale Lantern",
+      "total": 8,
+      "current": 0,
+      "status": "active",
+      "finishNote": "The comet reaches zenith; dormant star-metal relics awaken across the valley and midnight tides surge over the seawall.",
+      "tickNotes": [
+        {
+          "tick": 4,
+          "note": "Foreshadow: A faint silver streak becomes visible at twilight; astrologers gather on the bell tower roof."
+        },
+        {
+          "tick": 7,
+          "note": "Escalate: Nights glow pale blue; compasses spin erratically and unshielded metal hums softly."
+        }
+      ],
+      "notes": "Long-running seasonal backdrop clock; cannot be stopped directly, only prepared for."
+    },
+    {
+      "name": "Smugglers' Retaliation",
+      "total": 3,
+      "current": 0,
+      "status": "paused",
+      "finishNote": "Rival syndicate agents ambush the heroes' inn at night and raid the harbor warehouse before vanishing by boat.",
+      "tickNotes": [
+        {
+          "tick": 1,
+          "note": "Warning sign: A chalk lantern mark appears on the doorframe of the party's lodgings."
+        }
+      ],
+      "notes": "Unpause if the heroes cross Mirella Dusk or seize a syndicate shipment without covering their tracks."
+    }
+  ]
+}

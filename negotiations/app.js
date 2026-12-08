@@ -700,7 +700,7 @@
       </div>
       <div class="dialog-body">
         <form id="campaign-create-form" class="campaign-create-form">
-          <input type="text" id="campaign-new-name" placeholder="New campaign name (e.g. Delian Tomb, Tuesday Group)…" required>
+          <input type="text" id="campaign-new-name" placeholder="New campaign name (e.g. Friday Group, Homebrew Arc)…" required>
           <button type="submit" class="btn btn-primary btn-sm">+ Create</button>
         </form>
         <div class="campaign-list">${rowsHtml}</div>
@@ -1780,7 +1780,7 @@
             </div>
             <div class="field">
               <label for="inp-folder">Sidebar Group (optional)</label>
-              <input type="text" id="inp-folder" list="saved-group-datalist" value="${escapeHtml(draft.folder || "")}" placeholder="e.g. The Delian Tomb">
+              <input type="text" id="inp-folder" list="saved-group-datalist" value="${escapeHtml(draft.folder || "")}" placeholder="e.g. Brass Bell Foundry">
             </div>
             <div class="field">
               <label for="inp-subtitle">Role / Faction (optional)</label>

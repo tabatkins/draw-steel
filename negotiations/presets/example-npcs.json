@@ -1,0 +1,108 @@
+{
+  "title": "Example — Sample NPCs",
+  "presets": [
+    {
+      "name": "Zola Honeycut",
+      "subtitle": "Guildmaster of the Brass Bell",
+      "nativeLanguage": "Caelian",
+      "impression": 2,
+      "initialInterest": 2,
+      "initialPatience": 3,
+      "motivations": [
+        {
+          "id": "discovery",
+          "note": "Fascinated by lost clockwork schematics and rare resonant alloys. Promising access to ancient blueprints appeals to this."
+        },
+        {
+          "id": "legacy",
+          "note": "Wants the foundry guild remembered as master artisans for generations. Highlighting the prestige of aiding the heroes appeals to this."
+        }
+      ],
+      "pitfalls": [
+        {
+          "id": "greed",
+          "note": "Deeply offended by blatant bribes or treating craft as mere coin-grubbing."
+        }
+      ],
+      "notes": "Example Neutral NPC (I:2 / P:3).\nRoleplay cue: Constantly taps a brass tuning fork against her desk while thinking.",
+      "customOffers": {
+        "5": "Grants full access to the foundry vaults, assigns two apprentices to assist, and gifts a rare clockwork schematic.",
+        "4": "Grants full access to the foundry vaults on the heroes' terms.",
+        "3": "Grants access in exchange for recovering an old guild bell-mold from the lower tunnels.",
+        "2": "Refuses vault access, but shares a partial floor plan of the lower foundry.",
+        "1": "Refuses to help and asks the heroes to leave the guildhall.",
+        "0": "Ends the meeting immediately and alerts the foundry watch to bar the heroes from the district."
+      }
+    },
+    {
+      "name": "Captain Halvar Reed",
+      "subtitle": "Harbor Watch Commander",
+      "nativeLanguage": "Vaslorian",
+      "impression": 3,
+      "initialInterest": 2,
+      "initialPatience": 2,
+      "motivations": [
+        {
+          "id": "protection",
+          "note": "Fiercely devoted to keeping dockworkers and watch patrols safe. Showing how the heroes' plan lowers civilian risk appeals to this."
+        },
+        {
+          "id": "justice",
+          "note": "Wants smugglers and corrupt factors answered for openly under harbor law."
+        }
+      ],
+      "pitfalls": [
+        {
+          "id": "higher_authority",
+          "note": "Resents noble meddling and name-dropping; invoking high council edicts immediately sours him."
+        },
+        {
+          "id": "vengeance",
+          "note": "Refuses to sanction vigilante reprisals or personal vendettas."
+        }
+      ],
+      "notes": "Example Suspicious NPC (I:2 / P:2).\nRoleplay cue: Speaks in clipped sentences and checks his pocket watch whenever interrupted.",
+      "customOffers": {
+        "5": "Lifts the harbor curfew for the heroes, lends a cutter crew, and provides sealed watch warrants.",
+        "4": "Grants the heroes official watch clearance to inspect the quarantined piers.",
+        "3": "Grants clearance only if one of his sergeants accompanies the party as an observer.",
+        "2": "Won't issue warrants, but quietly tells the heroes which warehouse guards change shift at midnight.",
+        "1": "Denies the request and warns the heroes not to interfere with watch business.",
+        "0": "Orders the heroes escorted off the docks and places a watch tail on them."
+      }
+    },
+    {
+      "name": "Mirella Dusk",
+      "subtitle": "Relic Broker — The Sunken Market",
+      "nativeLanguage": "Szetch",
+      "impression": 1,
+      "initialInterest": 3,
+      "initialPatience": 3,
+      "motivations": [
+        {
+          "id": "greed",
+          "note": "Always looking for profitable exclusives, trade monopolies, or rare salvage rights."
+        },
+        {
+          "id": "freedom",
+          "note": "Hates being tied down by guild tariffs or magistrate oversight. Offering an unobstructed route or clean escape appeals to this."
+        }
+      ],
+      "pitfalls": [
+        {
+          "id": "benevolence",
+          "note": "Scoffs at appeals to charity or doing the right thing for free."
+        }
+      ],
+      "notes": "Example Open NPC (I:3 / P:3).\nRoleplay cue: Appraises every visible item the heroes wear while smiling warmly.",
+      "customOffers": {
+        "5": "Hands over the cipher ledger at cost, waives her finder's fee, and throws in two smoke vials.",
+        "4": "Sells the cipher ledger at a fair price and vouches for the heroes in the Sunken Market.",
+        "3": "Trades the cipher ledger only if the heroes promise her first bid on any relics they recover.",
+        "2": "Keeps the ledger, but identifies the buyer who purchased a matching seal last week.",
+        "1": "Declines to deal and closes her stall shutters.",
+        "0": "Cancels the deal and tips off rival bidders to intercept the heroes."
+      }
+    }
+  ]
+}

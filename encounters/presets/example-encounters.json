@@ -1,0 +1,242 @@
+{
+  "title": "Example — The Brass Bell Foundry",
+  "presets": [
+    {
+      "name": "Courtyard Watch",
+      "subtitle": "Foundry Outer Yard (Example)",
+      "notes": "Example skirmish showcasing Minion squads, an attached Captain, Reinforcements, hero-count scaling, and encounter Malice moves.\n• Terrain — Cooling Trough: Shallow water channel splitting the yard (difficult terrain, extinguishes burning effects).\n• Tactics: Skitterers screen for the Brass Overseer while Soot Hounds flank isolated heroes. Crossbowmen arrive on the upper catwalk in Round 2.",
+      "maliceMoves": [
+        {
+          "name": "Steam Vent",
+          "cost": "3",
+          "effect": "Valves along the foundry wall hiss open in a 3-cube cloud until the end of the round, granting concealment to constructs inside and pushing adjacent enemies 2 squares."
+        },
+        {
+          "name": "Tolling Resonance",
+          "cost": "5",
+          "effect": "The courtyard bell rings out; each enemy construct gains +2 speed and deals +1 rolled damage on strikes until the end of the round."
+        }
+      ],
+      "groups": [
+        {
+          "id": "ex-cw-skitterers",
+          "kind": "minion",
+          "name": "Clockwork Skitterers",
+          "count": 4,
+          "perMinionStamina": 5,
+          "withCaptain": "+1 damage bonus to strikes",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Example Minion Squad · Size 1S | Speed 6 | Stability 0 | Free Strike 1\n• Signature — Gear Snap (Melee 1): 2 / 4 / 5 damage; pushes 1 on Tier 3."
+        },
+        {
+          "id": "ex-cw-overseer",
+          "kind": "single",
+          "name": "Brass Overseer",
+          "role": "Captain · Controller",
+          "stamina": 28,
+          "isSolo": false,
+          "isCaptain": true,
+          "attachedToGroupId": "ex-cw-skitterers",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [
+            {
+              "name": "Redirect Gears",
+              "trigger": "A hero within 5 squares moves adjacent to an allied minion.",
+              "effect": "Two allied minions within 5 squares may shift up to 2 squares."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "Overwind Lash",
+              "cost": "2",
+              "effect": "Melee 2 strike (5 / 7 / 9 damage) that pulls the target 2 squares and imposes Slowed (EoT)."
+            }
+          ],
+          "villainActions": [],
+          "notes": "Example Captain leading the Clockwork Skitterers · Size 1M | Speed 5 | Stability 1 | Free Strike 3."
+        },
+        {
+          "id": "ex-cw-hounds",
+          "kind": "normal",
+          "name": "Soot Hounds",
+          "count": 2,
+          "stamina": 16,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Example Normal Group · Size 1M | Speed 7 | Stability 0 | Free Strike 2\n• Signature — Cinder Bite (Melee 1): 4 / 6 / 8 fire damage."
+        },
+        {
+          "id": "ex-cw-crossbows",
+          "kind": "normal",
+          "name": "Catwalk Crossbowmen",
+          "count": 2,
+          "stamina": 14,
+          "isReinforcement": true,
+          "reinforcementNote": "Start of Round 2: deploy on the east foundry catwalk (elevation +2).",
+          "notes": "Example Reinforcements · Size 1M | Speed 5 | Stability 0 | Free Strike 2\n• Signature — Heavy Bolt (Ranged 10): 4 / 6 / 7 damage."
+        },
+        {
+          "id": "ex-cw-extra",
+          "kind": "minion",
+          "name": "Reserve Skitterers (5+ Heroes)",
+          "count": 4,
+          "perMinionStamina": 5,
+          "withCaptain": "+1 speed",
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "minHeroes": 5,
+          "notes": "Example hero-count scaling group: automatically deployed when 5+ heroes participate."
+        }
+      ]
+    },
+    {
+      "name": "The Kiln Bridge",
+      "subtitle": "Foundry Smelting Hall (Example)",
+      "notes": "Example mid-tier encounter over a narrow stone bridge flanking molten slag channels.\n• Hazard — Slag Channel: Entering or starting a turn in the molten trench deals 4 fire damage.\n• Tactics: Slag Bruisers try to shove heroes toward the trench while Cinder Acolytes lob fire from behind iron pillars.",
+      "maliceMoves": [
+        {
+          "name": "Furnace Flare",
+          "cost": "3",
+          "effect": "All squares adjacent to the slag channel erupt in sparks; enemies there take 3 fire damage unless they shift 1 square back."
+        }
+      ],
+      "groups": [
+        {
+          "id": "ex-kb-bruisers",
+          "kind": "normal",
+          "name": "Slag Bruisers",
+          "count": 2,
+          "stamina": 22,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Example Normal Group (can be split into singles if needed) · Size 1L | Speed 5 | Stability 2 | Free Strike 3\n• Signature — Crucible Hammer (Melee 1): 5 / 7 / 9 damage and Push 2 / 3 / 4."
+        },
+        {
+          "id": "ex-kb-acolytes",
+          "kind": "normal",
+          "name": "Cinder Acolytes",
+          "count": 2,
+          "stamina": 15,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "notes": "Example Ranged Group · Size 1M | Speed 5 | Stability 0 | Free Strike 2\n• Signature — Ember Arc (Ranged 8): 4 / 6 / 8 fire damage."
+        },
+        {
+          "id": "ex-kb-warden",
+          "kind": "single",
+          "name": "Furnace Warden",
+          "role": "Leader · Brute",
+          "stamina": 44,
+          "isSolo": false,
+          "isCaptain": false,
+          "endEffectDamage": 5,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [
+            {
+              "name": "Quench Guard",
+              "trigger": "The Warden takes cold or water damage.",
+              "effect": "A burst of steam obscures the Warden, imposing a bane on the next strike against them."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "Molten Sweep",
+              "cost": "3",
+              "effect": "2-burst around the Warden: 5 / 7 / 9 fire damage and Push 2."
+            }
+          ],
+          "villainActions": [],
+          "notes": "Example Single Enemy with End Effect damage (5) · Size 1L | Speed 5 | Stability 3 | Fire Immunity 3."
+        },
+        {
+          "id": "ex-kb-sparks",
+          "kind": "minion",
+          "name": "Ember Sparks",
+          "count": 4,
+          "perMinionStamina": 4,
+          "withCaptain": "+1 fire damage",
+          "isReinforcement": true,
+          "reinforcementNote": "Deploy when the Furnace Warden becomes Winded.",
+          "notes": "Example Minion Reinforcements · Size 1T | Speed 7 (Fly) | Stability 0."
+        }
+      ]
+    },
+    {
+      "name": "The Iron Bell Automaton",
+      "subtitle": "Grand Belfry Chamber (Example)",
+      "notes": "Example Solo boss fight showcasing multiple Solo turns per round, End Effect damage, Villain Actions, and Malice moves.\n• Terrain — Bell Ropes & Counterweights: Cutting a counterweight drops a heavy iron block (3-square line, 6 damage, Prone) and opens a shortcut to the upper gallery.",
+      "maliceMoves": [
+        {
+          "name": "Resonant Shockwave",
+          "cost": "3",
+          "effect": "Each enemy within 4 squares of the Automaton is pushed 2 squares and Dazed until end of next turn on a failed Might test."
+        },
+        {
+          "name": "Heat Venting",
+          "cost": "5",
+          "effect": "The chamber floor glows red-hot in a 5-cube zone until end of round; enemies entering or ending their turn there take 4 fire damage."
+        }
+      ],
+      "groups": [
+        {
+          "id": "ex-boss-automaton",
+          "kind": "single",
+          "name": "The Iron Bell Automaton",
+          "role": "Level 2 Solo Brute",
+          "stamina": 140,
+          "isSolo": true,
+          "isCaptain": false,
+          "endEffectDamage": 10,
+          "isReinforcement": false,
+          "reinforcementNote": "",
+          "reactions": [
+            {
+              "name": "Clapper Counter",
+              "trigger": "An adjacent enemy deals damage to the Automaton with a melee strike.",
+              "effect": "The Automaton rings violently, dealing 4 sonic damage and pushing the attacker 2 squares."
+            }
+          ],
+          "maliceMoves": [
+            {
+              "name": "Crushing Chime",
+              "cost": "3",
+              "effect": "Melee 2 strike (7 / 10 / 13 sonic damage) that knocks the target Prone and slides them 3 squares."
+            }
+          ],
+          "villainActions": [
+            {
+              "order": 1,
+              "name": "Deafening Peal",
+              "effect": "Every enemy in the belfry hears the opening toll: 4 / 6 / 8 sonic damage and weakened (save ends) in a 5-burst."
+            },
+            {
+              "order": 2,
+              "name": "Pendulum Slam",
+              "effect": "The Automaton shifts up to 6 squares through enemies (dealing 5 damage and knocking them aside) before slamming the ground in a 2-burst."
+            },
+            {
+              "order": 3,
+              "name": "Cracked Core Overdrive",
+              "effect": "When Winded or Round 3+: vents white-hot steam in a 4-burst (7 / 10 / 12 fire damage) and summons Scrap Drones from the rafters."
+            }
+          ],
+          "notes": "Example Solo Boss · Size 2 | Speed 5 | Stability 4 | Free Strike 4 | Poison Immunity 5.\n• Takes 2 turns each round; can spend 10 Stamina at end of turn to end one save-ends effect."
+        },
+        {
+          "id": "ex-boss-drones",
+          "kind": "minion",
+          "name": "Scrap Drones",
+          "count": 4,
+          "perMinionStamina": 5,
+          "withCaptain": "+2 speed",
+          "isReinforcement": true,
+          "reinforcementNote": "Drops from the belfry rafters when Villain Action 3 (Cracked Core Overdrive) triggers.",
+          "notes": "Example Reinforcing Minions · Size 1S | Speed 6 (Fly) | Stability 0."
+        }
+      ]
+    }
+  ]
+}
